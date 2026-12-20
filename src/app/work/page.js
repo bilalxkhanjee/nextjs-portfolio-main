@@ -1,3 +1,5 @@
+import { apps } from "./data/apps";
+import { posts } from "./data/posts";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import WorkHeader, { WorkFooter } from "./WorkHeader";
@@ -15,8 +17,8 @@ const services = [
   { slug: "websites", title: "Websites", count: `${sites.length} live demo sites`, text: "Working websites for real industries, each with a full case study and a live link.", cover: img(sites[0].photos[0], 900), ready: true },
   { slug: "ui-ux", title: "UI/UX & app design", count: `${projects.length} design projects`, text: "Web and mobile app designs from Figma: dashboards, booking flows and landing pages.", cover: "/images/work/32.webp", ready: true },
   { slug: "ai-automations", title: "AI automations", count: `${automations.length} n8n workflows`, text: "n8n workflows with diagrams and importable JSON for lead capture, bookings and follow-ups.", ready: true },
-  { slug: "mobile-apps", title: "Mobile app case studies", count: "Coming soon", text: "End-to-end app case studies from research to high-fidelity screens.", ready: false },
-  { slug: "marketing", title: "Marketing", count: "Coming soon", text: "Social media designs, campaigns and SEO work for each industry.", ready: false },
+  { slug: "mobile-apps", title: "Mobile app case studies", count: `${apps.length} app case studies`, text: "Concept app case studies with problem, user flow, key screens and design system.", cover: img(apps[0].photo, 900), ready: true },
+  { slug: "marketing", title: "Marketing", count: `${posts.length} social posts`, text: "On-brand Instagram post designs and captions for every industry.", cover: img(sites[8].photos[0], 900), ready: true },
 ];
 
 export default function WorkPage() {

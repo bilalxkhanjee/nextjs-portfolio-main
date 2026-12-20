@@ -1,6 +1,7 @@
 import { sitesA } from "./sites-a";
 import { sitesB } from "./sites-b";
 import { DIRECTION, DIRECTION_INFO } from "../../demos/content";
+import { FLAG_INFO } from "../../demos/flag/info";
 
 // Which sites have a three.js scene (see demos/dirs)
 const THREE_D = {
@@ -74,9 +75,10 @@ const templateInfo = {
 };
 
 export const sites = [...sitesA, ...sitesB].map((s) => {
+  const flag = FLAG_INFO[s.slug];
   const [dir, v] = DIRECTION[s.slug] || [];
-  const info = DIRECTION_INFO[dir] || templateInfo[s.template];
-  const d3 = has3D(dir, v);
+  const info = flag ? { ...flag, pages: ["Home"] } : DIRECTION_INFO[dir] || templateInfo[s.template];
+  const d3 = !flag && has3D(dir, v);
   return {
     ...s,
     direction: info.name,

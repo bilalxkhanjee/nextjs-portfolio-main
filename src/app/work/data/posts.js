@@ -8,7 +8,7 @@ export const posts = sites.flatMap((s, i) => {
   const svc = s.services || s.features || [];
   const priced = (s.services || []).find((x) => x.p && /\d/.test(x.p)) || svc[0] || { t: s.type, p: "" };
   const items = svc.length ? svc : (s.listings || s.products || []).map((x) => ({ t: x.t || x.n }));
-  const base = { site: s.slug, brand: s.name, industry: s.industry, theme: s.theme, cta: s.cta.split(" ").slice(0, 3).join(" ") };
+  const base = { site: s.slug, brand: s.name, industry: s.industry, theme: s.theme, cta: s.cta };
   const two = [layouts[i % 4], layouts[(i + 2) % 4]];
   return two.map((layout, k) => ({
     ...base,

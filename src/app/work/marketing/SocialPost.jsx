@@ -21,7 +21,7 @@ function PostInner({ p }) {
         <p className="absolute left-[6cqw] top-[6cqw] text-[4cqw] font-semibold text-white" style={head}>{p.brand}</p>
         <div className="absolute inset-x-[6cqw] bottom-[6cqw] text-white">
           <p className="text-[9cqw]" style={head}>{p.headline}</p>
-          <span className="mt-[4cqw] inline-block rounded-full px-[4cqw] py-[2cqw] text-[3.4cqw] font-bold" style={{ background: t.ac, color: onAc }}>{p.cta}</span>
+          <span className="mt-[4cqw] inline-block whitespace-nowrap rounded-full px-[4cqw] py-[2cqw] text-[3.4cqw] font-bold" style={{ background: t.ac, color: onAc }}>{p.cta}</span>
         </div>
       </div>
     );
@@ -33,9 +33,9 @@ function PostInner({ p }) {
         <img src={img(p.photo, 900)} alt="" loading="lazy" className="h-[52%] w-full object-cover" />
         <div className="flex flex-1 flex-col justify-between p-[6cqw]">
           <p className="text-[7.5cqw]" style={head}>{p.headline}</p>
-          <div className="flex items-center justify-between">
-            <span className="text-[3.6cqw] font-semibold" style={{ color: t.ac }}>{p.brand}</span>
-            <span className="rounded-full px-[3.5cqw] py-[1.6cqw] text-[3.2cqw] font-bold" style={{ background: t.ac, color: onAc }}>{p.cta}</span>
+          <div className="flex items-center justify-between gap-[3cqw]">
+            <span className="min-w-0 truncate text-[3.6cqw] font-semibold" style={{ color: t.ac }}>{p.brand}</span>
+            <span className="shrink-0 whitespace-nowrap rounded-full px-[3.5cqw] py-[1.6cqw] text-[3.2cqw] font-bold" style={{ background: t.ac, color: onAc }}>{p.cta}</span>
           </div>
         </div>
       </div>
@@ -70,7 +70,7 @@ function PostInner({ p }) {
       </div>
       <div className="mt-auto">
         <p className="text-[6cqw] font-bold" style={{ color: t.ac, fontFamily: t.hf }}>{p.price}</p>
-        <span className="mt-[2cqw] inline-block rounded-full px-[3.5cqw] py-[1.6cqw] text-[3.2cqw] font-bold" style={{ background: t.ac, color: onAc }}>{p.cta}</span>
+        <span className="mt-[2cqw] inline-block whitespace-nowrap rounded-full px-[3.5cqw] py-[1.6cqw] text-[3.2cqw] font-bold" style={{ background: t.ac, color: onAc }}>{p.cta}</span>
       </div>
     </div>
   );

@@ -10,7 +10,7 @@ export const navLinks = [
   { title: "About", href: "#about" },
   { title: "Services", href: "#services" },
   { title: "Work", href: "#work" },
-  { title: "Reviews", href: "#reviews" },
+  { title: "Portfolio", href: "/work" },
   { title: "Contact", href: "#contact" },
 ];
 
@@ -51,25 +51,4 @@ export const projects = [
   { id: 16, title: "Sign-In", description: "Sign-in screen design for a website.", image: "/images/work/24.webp", tag: "Web" },
   { id: 17, title: "Appnality", description: "Website for a mobile app development service.", image: "/images/work/121.webp", tag: "Web" },
   { id: 18, title: "Assignment Mentor", description: "UK-based online assignment help website.", image: "/images/work/296.webp", tag: "Web" },
-];
-
-export const testimonials = [
-  {
-    quote:
-      "Working with Zynter Soft on our account management completely streamlined how we handle client operations. Everything runs smoother, faster, and with zero dropped balls.",
-    name: "Matthew Zelitt",
-    role: "Founder & CEO, Polymathic Industries",
-  },
-  {
-    quote:
-      "They overhauled our website and built our AI automation from the ground up. Our online presence looks sharper, and client onboarding saves hours every single week.",
-    name: "Kaine Meredith ATT",
-    role: "Owner, Fortis & Sol",
-  },
-  {
-    quote:
-      "From our website redesign to CRM and backend automation, they connected every piece of our growth engine into a cohesive system that keeps our pipeline moving.",
-    name: "Cory Neubauer",
-    role: "CEO & Co-Founder, EOI NOW",
-  },
 ];

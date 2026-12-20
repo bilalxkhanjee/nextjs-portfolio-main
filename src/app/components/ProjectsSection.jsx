@@ -79,6 +79,9 @@ const ProjectsSection = () => {
               ))}
             </AnimatePresence>
           </motion.ul>
+          <div className="mt-14 flex justify-center">
+            <a href="/work" className="rounded-full bg-bolt px-7 py-3.5 text-sm font-semibold text-white">Explore all work by service &amp; industry →</a>
+          </div>
         </div>
       </div>
       <ImageModal isOpen={!!open} closeModal={() => setOpen(null)} project={open} />

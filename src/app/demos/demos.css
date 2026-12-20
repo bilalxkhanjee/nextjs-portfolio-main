@@ -1,0 +1,28 @@
+/* Shared styles for every concept site. Each site sets its own CSS variables. */
+.dm { background: var(--bg); color: var(--ink); font-family: var(--bf); min-height: 100vh; }
+.dh { font-family: var(--hf); letter-spacing: var(--ls, -0.02em); line-height: 1.04; font-weight: 700; }
+.dh.up { text-transform: uppercase; }
+.dmut { color: var(--mt); }
+.dac { color: var(--ac); }
+.dsf { background: var(--sf); }
+.dwrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.dsec { padding: 88px 0; }
+@media (max-width: 640px) { .dsec { padding: 64px 0; } }
+.dline { border-color: color-mix(in srgb, var(--ink) 12%, transparent); }
+.dbtn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; background: var(--ac); color: var(--on); border-radius: var(--r); padding: .85rem 1.4rem; font-weight: 600; transition: filter .2s, transform .2s; }
+.dbtn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.dbtn2 { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 1.5px solid currentColor; border-radius: var(--r); padding: .8rem 1.35rem; font-weight: 600; transition: background .2s; }
+.dbtn2:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.dcard { background: var(--sf); border-radius: var(--r); }
+.dimg { border-radius: var(--r); object-fit: cover; width: 100%; height: 100%; display: block; }
+.dinput { width: 100%; border-radius: min(var(--r), 14px); border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); background: var(--bg); color: var(--ink); padding: .8rem 1rem; font-size: 16px; outline: none; }
+.dinput:focus { border-color: var(--ac); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 25%, transparent); }
+.dpill { display: inline-flex; align-items: center; gap: .4rem; border-radius: 999px; padding: .35rem .8rem; font-size: .8rem; font-weight: 600; background: color-mix(in srgb, var(--ac) 14%, transparent); color: var(--ac); }
+.dfaq summary { cursor: pointer; list-style: none; }
+.dfaq summary::-webkit-details-marker { display: none; }
+.dfaq[open] .dplus { transform: rotate(45deg); }
+.dplus { transition: transform .2s; }
+.ddots { flex: 1; border-bottom: 1px dotted color-mix(in srgb, var(--ink) 30%, transparent); transform: translateY(-5px); margin: 0 .6rem; }
+@keyframes dmarq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.dmarq { animation: dmarq 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .dmarq { animation: none; } .dbtn:hover { transform: none; } }

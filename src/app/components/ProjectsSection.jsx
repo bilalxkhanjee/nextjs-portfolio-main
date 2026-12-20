@@ -1,235 +1,87 @@
 "use client";
-import React, { useState, useRef } from "react";
-import ProjectCard from "./ProjectCard";
-import ProjectTag from "./ProjectTag";
-import { motion, useInView } from "framer-motion";
+import { useState } from "react";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
+import ImageModal from "./ImageModel";
+import Reveal from "./Reveal";
+import { projects } from "../data";
 
-const projectsData = [
-  {
-    id: 1,
-    title: "Travelogram",
-    description: "It is a travel agency landing page design where you can book an Hotel, Flight Tickets & can Rent a Car",
-    image: "/images/projects/32.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 2,
-    title: "Imagine",
-    description: "This is a car website where you can see the details of a car by searching it.",
-    image: "/images/projects/33.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 3,
-    title: "Doctor Online Appointment",
-    description: "These are the screen designs where patient can doctor can communicate with each other.",
-    image: "/images/projects/30.png",
-    tag: ["All", "Mobile"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 4,
-    title: "AT Care",
-    description: "HealthCare Consultation app Doctor Portal designed to access the record of the patients.",
-    image: "/images/projects/28.png",
-    tag: ["All", "Mobile"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 5,
-    title: "Pak Travel",
-    description: "Pak Railway is a Web app, designed to book tickets of the train.",
-    image: "/images/projects/35.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 6,
-    title: "Homestead-Connect",
-    description: "It is a home service mobile app design where you can hire a person to do work for you.",
-    image: "/images/projects/19.png",
-    tag: ["All", "Mobile"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 7,
-    title: "Car Clinic",
-    description: "This is a website design that is used to communicate with the car service company.",
-    image: "/images/projects/25.jpg",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 8,
-    title: "New Beginning",
-    description: "HealthCare Consultation website where you can schedule a meeting with a doctor",
-    image: "/images/projects/17.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 9,
-    title: "BK Bank",
-    description: "A Banking Mobile App design where you can put your money virtually",
-    image: "/images/projects/36.png",
-    tag: ["All", "Mobile"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 10,
-    title: "Auto Repair Shop",
-    description: "Auto Repair Shop ner me where you can find a shop on the map",
-    image: "/images/projects/21.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 11,
-    title: "Flipping Cards",
-    description: "Multiple flipping cards animations the can be used in websites",
-    image: "/images/projects/18.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 12,
-    title: "Online Interview",
-    description: "Web App where you can take an interview online of a person",
-    image: "/images/projects/113.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 13,
-    title: "Freelancing Platform",
-    description: "Freelancing Gig Platform App for posting jobs and getting hired",
-    image: "/images/projects/14.png",
-    tag: ["All", "Mobile"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  
-  {
-    id: 14,
-    title: "Portfolio Website",
-    description: "Creative UI Designer portfolio website for showcasing your projects",
-    image: "/images/projects/23.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 15,
-    title: "Health Website",
-    description: "Health Care Website for communication between doctor and patient",
-    image: "/images/projects/12.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 16,
-    title: "Sign-In",
-    description: "Sign-In screen website design",
-    image: "/images/projects/24.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 17,
-    title: "Appnality",
-    description: "It is a mobile app development service website",
-    image: "/images/projects/121.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-  {
-    id: 18,
-    title: "Assignment Mentor",
-    description: "A UK based Assignment help onlne website",
-    image: "/images/projects/296.png",
-    tag: ["All", "Web"],
-    gitUrl: "/",
-    previewUrl: "/",
-  },
-];
+const filters = ["All", "Web", "Mobile"];
 
 const ProjectsSection = () => {
   const [tag, setTag] = useState("All");
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-
-  const handleTagChange = (newTag) => {
-    setTag(newTag);
-  };
-
-  const filteredProjects = projectsData.filter((project) =>
-    project.tag.includes(tag)
-  );
-
-  const cardVariants = {
-    initial: { y: 50, opacity: 0 },
-    animate: { y: 0, opacity: 1 },
-  };
+  const [open, setOpen] = useState(null);
+  const shown = projects.filter((p) => tag === "All" || p.tag === tag);
 
   return (
-    <section id="projects">
-      <h2 className="text-center text-4xl font-bold text-white mt-4 mb-8 md:mb-12">
-        My Projects
-      </h2>
-      <div className="text-white flex flex-row justify-center items-center gap-2 py-6">
-        <ProjectTag
-          onClick={handleTagChange}
-          name="All"
-          isSelected={tag === "All"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Web"
-          isSelected={tag === "Web"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Mobile"
-          isSelected={tag === "Mobile"}
-        />
+    <section id="work" className="px-2 sm:px-3">
+      <div className="rounded-[28px] bg-ink px-5 py-16 text-white sm:px-8 lg:px-12 lg:py-24">
+        <div className="mx-auto max-w-[1400px]">
+          <Reveal className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">✦ Portfolio</p>
+              <h2 className="mt-5 text-5xl font-extrabold uppercase leading-[0.92] tracking-[-0.03em] sm:text-6xl lg:text-[80px]">
+                Selected <span className="bolt-text">work</span>
+              </h2>
+            </div>
+            <div className="flex gap-1 self-start rounded-full bg-white/5 p-1 ring-1 ring-white/10 md:self-auto">
+              {filters.map((f) => (
+                <button
+                  key={f}
+                  onClick={() => setTag(f)}
+                  className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
+                    tag === f ? "bg-bolt text-white" : "text-white/60 hover:text-white"
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
+          </Reveal>
+
+          <motion.ul layout className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <AnimatePresence mode="popLayout">
+              {shown.map((p) => (
+                <motion.li
+                  layout
+                  key={p.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35 }}
+                >
+                  <button
+                    onClick={() => setOpen(p)}
+                    className="group block w-full text-left"
+                    aria-label={`Open ${p.title}`}
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5">
+                      <Image
+                        src={p.image}
+                        alt={`${p.title} design`}
+                        fill
+                        sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+                        className="object-cover transition duration-700 group-hover:scale-[1.04]"
+                      />
+                      <span className="absolute inset-0 bg-brand-900/0 transition group-hover:bg-brand-900/40" />
+                      <span className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white text-brand-800 opacity-0 transition group-hover:opacity-100">
+                        <ArrowsPointingOutIcon className="h-4 w-4" />
+                      </span>
+                      <span className="absolute left-3 top-3 rounded-full bg-ink/70 px-3 py-1 text-xs font-medium backdrop-blur">
+                        {p.tag}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-lg font-semibold">{p.title}</h3>
+                    <p className="mt-1 text-sm text-white/55">{p.description}</p>
+                  </button>
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </motion.ul>
+        </div>
       </div>
-      <ul ref={ref} className="grid md:grid-cols-3 gap-8 md:gap-12">
-        {filteredProjects.map((project, index) => (
-          <motion.li
-            key={index}
-            variants={cardVariants}
-            initial="initial"
-            animate={isInView ? "animate" : "initial"}
-            transition={{ duration: 0.3, delay: index * 0.4 }}
-          >
-            <ProjectCard
-              key={project.id}
-              title={project.title}
-              description={project.description}
-              imgUrl={project.image}
-              gitUrl={project.gitUrl}
-              previewUrl={project.previewUrl}
-            />
-          </motion.li>
-        ))}
-      </ul>
+      <ImageModal isOpen={!!open} closeModal={() => setOpen(null)} project={open} />
     </section>
   );
 };

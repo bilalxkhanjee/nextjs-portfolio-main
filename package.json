@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@headlessui/react": "^2.0.3",
     "@heroicons/react": "^2.0.18",
     "@vercel/speed-insights": "^1.0.11",

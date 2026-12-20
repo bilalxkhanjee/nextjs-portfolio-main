@@ -1,75 +1,136 @@
 "use client";
-import React from "react";
 import Image from "next/image";
-import { TypeAnimation } from "react-type-animation";
 import { motion } from "framer-motion";
-import Link from "next/link";
+import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
+import Navbar from "./Navbar";
+import { contact } from "../data";
+
+const ease = [0.22, 1, 0.36, 1];
 
 const HeroSection = () => {
   return (
-    <section className="lg:py-16">
-      <div className="grid grid-cols-1 sm:grid-cols-12">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="col-span-8 place-self-center text-center sm:text-left justify-self-start"
-        >
-          <h1 className="text-white mb-4 text-4xl sm:text-5xl lg:text-8xl lg:leading-normal font-extrabold">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-secondary-600">
-              Hello, I&apos;m{" "}
+    <section id="top" className="p-2 sm:p-3">
+      <div className="bolt-panel grain relative flex min-h-[720px] flex-col overflow-hidden rounded-[28px] text-white lg:min-h-[calc(100vh-24px)] lg:max-h-[980px]">
+        <Navbar />
+
+        {/* Top row: intro + floating project card */}
+        <div className="relative z-30 grid gap-6 px-5 pt-10 sm:px-8 lg:grid-cols-12 lg:px-10 lg:pt-14">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease }}
+            className="lg:col-span-4"
+          >
+            <span className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium">
+              <span className="h-2 w-2 rounded-full bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.25)]" />
+              Available for new projects
             </span>
-            <br></br>
-            <TypeAnimation
-              sequence={[
-                "Muhammad Bilal",
-                1000,
-               
-                "UI/UX Designer",
-                1000,
-              ]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-            />
-          </h1>
-          <p className="text-[#ADB7BE] text-base sm:text-lg mb-6 lg:text-xl">
-            Welcome to my Portfolio Website here you can see all my Details & Projects
-          </p>
-          <div>
-            <Link
-              href="/#contact"
-              className="px-6 inline-block py-3 w-full sm:w-fit rounded-full mr-4 bg-gradient-to-br from-primary-500 to-secondary-500 hover:bg-slate-200 text-white"
-            >
-              Hire Me
-            </Link>
-            <Link
-              href="/images/projects/M.Bilal(Resume).pdf" target="_blank"
-              className="px-1 inline-block py-1 w-full sm:w-fit rounded-full bg-gradient-to-br from-primary-500 to-secondary-500 hover:bg-slate-800 text-white mt-3"
-            >
-              <span className="block bg-[#121212] hover:bg-slate-800 rounded-full px-5 py-2">
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/90 sm:text-base">
+              I design and build clean, conversion-focused websites and apps for startups and
+              growing brands.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <a
+                href="#work"
+                className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-800 transition hover:bg-brand-50"
+              >
+                See my work
+              </a>
+              <a
+                href={contact.cv}
+                target="_blank"
+                rel="noreferrer"
+                className="glass rounded-full px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/25"
+              >
                 Download CV
-                
+              </a>
+            </div>
+          </motion.div>
+
+          <motion.a
+            href="#work"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.25, ease }}
+            className="glass group hidden w-60 justify-self-end rounded-2xl p-2 lg:col-span-3 lg:col-start-10 lg:block"
+          >
+            <div className="relative h-36 overflow-hidden rounded-xl">
+              <Image
+                src="/images/work/32.webp"
+                alt="Travelogram landing page design"
+                fill
+                sizes="240px"
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div className="flex items-center justify-between px-1.5 pb-1 pt-2.5">
+              <div>
+                <p className="text-[11px] uppercase tracking-widest text-white/70">Latest work</p>
+                <p className="text-sm font-semibold">Travelogram</p>
+              </div>
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-brand-800">
+                <ArrowUpRightIcon className="h-4 w-4" />
               </span>
-            </Link>
-          </div>
-        </motion.div>
+            </div>
+          </motion.a>
+        </div>
+
+        {/* Portrait */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="col-span-4 place-self-center mt-4 lg:mt-0"
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.1, ease }}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto h-[62%] w-[300px] sm:h-[68%] sm:w-[380px] lg:left-[47%] lg:right-auto lg:mx-0 lg:h-[84%] lg:w-[460px]"
         >
-          <div className="rounded-full  w-[250px] h-[250px] lg:w-[400px] lg:h-[400px] relative">
-            <Image
-              src="/images/hero1.jpeg"
-              alt="hero image"
-              className="absolute transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2  rounded-full"
-              width={500}
-              height={500}
-            />
-          </div>
+          <Image
+            src="/images/bilal-cutout.webp"
+            alt="Muhammad Bilal"
+            fill
+            priority
+            sizes="(min-width: 1024px) 460px, 380px"
+            className="object-contain object-bottom drop-shadow-[0_30px_60px_rgba(1,29,28,0.45)]"
+          />
         </motion.div>
+
+        {/* Name */}
+        <div className="relative z-20 mt-auto px-4 pb-4 sm:px-8 lg:px-10 lg:pb-6">
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="mb-2 text-xs font-medium uppercase tracking-[0.3em] text-white/85 sm:text-sm"
+          >
+            UI/UX Designer &amp; Developer
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 60 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.2, ease }}
+            className="select-none text-[25vw] font-extrabold uppercase leading-[0.78] tracking-[-0.035em] text-white lg:text-[19vw] 2xl:text-[300px]"
+          >
+            Bilal
+          </motion.h1>
+        </div>
+
+        {/* Bottom-right founder card */}
+        <motion.a
+          href="#contact"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.5, ease }}
+          className="absolute bottom-6 right-6 z-30 hidden items-center gap-3 rounded-2xl bg-brand-950/80 p-2.5 pr-3 backdrop-blur-md transition hover:bg-brand-950 md:flex lg:bottom-8 lg:right-10"
+        >
+          <span className="relative h-11 w-11 overflow-hidden rounded-xl">
+            <Image src="/images/hero1.jpeg" alt="" fill sizes="44px" className="object-cover object-top" />
+          </span>
+          <span className="pr-2">
+            <span className="block text-sm font-semibold">Muhammad Bilal</span>
+            <span className="block text-xs text-white/70">Founder, Zynter Soft</span>
+          </span>
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-white text-brand-800">
+            <ArrowUpRightIcon className="h-4 w-4" />
+          </span>
+        </motion.a>
       </div>
     </section>
   );

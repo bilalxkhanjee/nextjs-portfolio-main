@@ -1,88 +1,64 @@
 "use client";
 import Link from "next/link";
-import Image from "next/image";
-import React, { useState, useEffect } from "react";
-import Pic from '../../../public/images/1112.png';
-import NavLink from "./NavLink";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
-import MenuOverlay from "./MenuOverlay";
-
-const navLinks = [
-  {
-    title: "About",
-    path: "#about",
-  },
-  {
-    title: "Projects",
-    path: "#projects",
-  },
-  {
-    title: "Contact",
-    path: "#contact",
-  },
-];
+import { useState } from "react";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import { navLinks } from "../data";
 
 const Navbar = () => {
-  const [navbarOpen, setNavbarOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = document.querySelectorAll("section");
-      const scrollPosition = window.scrollY + window.innerHeight / 2;
-
-      sections.forEach((section) => {
-        if (
-          section.offsetTop <= scrollPosition &&
-          section.offsetTop + section.offsetHeight > scrollPosition
-        ) {
-          setActiveSection(`#${section.id}`);
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll();
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed mx-auto border border-[#33353F] top-0 left-0 right-0 z-10 bg-[#121212] bg-opacity-100">
-      <div className="flex container lg:py-4 flex-wrap items-center justify-between mx-auto px-4 py-2">
-        <Link href={"/"} className="text-1xl md:text-3xl text-white font-semibold">
-          <Image src={Pic} alt="Logo" height={100} width={100} />
+    <nav className="relative z-40 px-5 pt-5 sm:px-8 lg:px-10">
+      <div className="flex items-center justify-between gap-4">
+        <Link href="/" className="text-xl font-extrabold tracking-tight text-white">
+          Bilal<sup className="ml-0.5 text-xs font-medium">®</sup>
         </Link>
-        <div className="mobile-menu block md:hidden">
-          {!navbarOpen ? (
-            <button
-              onClick={() => setNavbarOpen(true)}
-              className="flex items-center px-3 py-2 border rounded border-slate-200 text-slate-200 hover:text-white hover:border-white"
-            >
-              <Bars3Icon className="h-5 w-5" />
-            </button>
-          ) : (
-            <button
-              onClick={() => setNavbarOpen(false)}
-              className="flex items-center px-3 py-2 border rounded border-slate-200 text-slate-200 hover:text-white hover:border-white"
-            >
-              <XMarkIcon className="h-5 w-5" />
-            </button>
-          )}
-        </div>
-        <div className="menu hidden md:block md:w-auto" id="navbar">
-          <ul className="flex p-4 md:p-0 md:flex-row md:space-x-8 mt-0">
-            {navLinks.map((link, index) => (
-              <li key={index}>
-                <NavLink href={link.path} title={link.title} isActive={activeSection === link.path} />
-              </li>
-            ))}
-          </ul>
+
+        <ul className="glass hidden items-center gap-1 rounded-full px-2 py-1.5 md:flex">
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                className="block rounded-full px-4 py-1.5 text-sm text-white/85 transition hover:bg-white hover:text-brand-800"
+              >
+                {l.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="#contact"
+            className="hidden rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-800 transition hover:bg-brand-50 sm:inline-block"
+          >
+            Let&apos;s talk
+          </a>
+          <button
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(!open)}
+            className="glass grid h-10 w-10 place-items-center rounded-full text-white md:hidden"
+          >
+            {open ? <XMarkIcon className="h-5 w-5" /> : <Bars3Icon className="h-5 w-5" />}
+          </button>
         </div>
       </div>
-      {navbarOpen ? <MenuOverlay links={navLinks} /> : null}
+
+      {open && (
+        <ul className="glass mt-3 flex flex-col rounded-2xl p-2 md:hidden">
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="block rounded-xl px-4 py-3 text-white hover:bg-white/15"
+              >
+                {l.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </nav>
   );
 };

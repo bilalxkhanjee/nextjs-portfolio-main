@@ -35,14 +35,14 @@ const ImpactSection = () => {
           <Sparkle className="mb-4 hidden h-12 w-12 shrink-0 text-brand-600 sm:block" />
           <div className="relative h-56 w-full max-w-[300px] overflow-hidden rounded-3xl sm:h-64">
             <Image
-              src="/images/work/33.webp"
-              alt="Imagine car website design"
+              src="/images/work/14.webp"
+              alt="Freelancing platform app design"
               fill
               sizes="300px"
               className="object-cover"
             />
             <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-brand-800">
-              Imagine — Web
+              Freelancing Platform — Mobile app
             </span>
           </div>
         </Reveal>

@@ -1,7 +1,13 @@
 import Image from "next/image";
 import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import Reveal from "./Reveal";
-import { services } from "../data";
+import Link from "next/link";
+import { services, projects } from "../data";
+import { sites } from "../work/data/sites";
+import { apps } from "../work/data/apps";
+import { automations } from "../work/data/automations";
+
+const total = sites.length + apps.length + projects.length + automations.length;
 
 const ResultsSection = () => {
   return (
@@ -21,7 +27,7 @@ const ResultsSection = () => {
               <p className="mt-1 text-sm text-ink/60">Years designing products</p>
             </div>
             <div className="rounded-2xl bg-paper p-5">
-              <p className="text-4xl font-extrabold tracking-tight">18</p>
+              <p className="text-4xl font-extrabold tracking-tight">{total}</p>
               <p className="mt-1 text-sm text-ink/60">Projects in this portfolio</p>
             </div>
           </div>
@@ -32,9 +38,11 @@ const ResultsSection = () => {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/80">Services</p>
           <ul className="mt-5 divide-y divide-white/20">
             {services.map((s) => (
-              <li key={s} className="flex items-center justify-between py-3 text-lg font-semibold">
-                {s}
-                <ArrowUpRightIcon className="h-4 w-4 opacity-70" />
+              <li key={s.title}>
+                <Link href={s.href} className="group flex items-center justify-between gap-3 py-3 text-lg font-semibold">
+                  {s.title}
+                  <ArrowUpRightIcon className="h-4 w-4 shrink-0 opacity-70 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100" />
+                </Link>
               </li>
             ))}
           </ul>

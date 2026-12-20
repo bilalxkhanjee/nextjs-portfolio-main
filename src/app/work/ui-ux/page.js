@@ -2,15 +2,15 @@ import WorkHeader, { WorkFooter } from "../WorkHeader";
 import ProjectsSection from "../../components/ProjectsSection";
 
 export const metadata = {
-  title: "UI/UX & app design · Muhammad Bilal",
-  description: "Web and mobile app designs by Muhammad Bilal.",
+  title: "Mobile app UI designs · Muhammad Bilal",
+  description: "Mobile app UI designs by Muhammad Bilal.",
 };
 
 export default function UiUxPage() {
   return (
     <main className="min-h-screen bg-paper">
       <WorkHeader />
-      <div className="pt-6"><ProjectsSection /></div>
+      <div className="pt-6"><ProjectsSection only="Mobile app" /></div>
       <WorkFooter />
     </main>
   );

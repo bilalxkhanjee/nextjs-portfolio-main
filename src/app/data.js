@@ -24,31 +24,18 @@ export const brands = [
 ];
 
 export const services = [
-  "UI/UX Design",
-  "Website Design & Development",
-  "Mobile App Design",
-  "Wireframing & Prototyping",
-  "Visual Design & Branding",
-  "Webflow",
+  { title: "UI/UX & App Design", href: "/work/ui-ux" },
+  { title: "Website Design & Development", href: "/work/websites" },
+  { title: "Mobile App Case Studies", href: "/work/mobile-apps" },
+  { title: "AI Automation (n8n)", href: "/work/ai-automations" },
+  { title: "Social Media & Marketing Design", href: "/work/marketing" },
+  { title: "Branding & Visual Design", href: "/work/marketing" },
 ];
 
 export const projects = [
-  { id: 1, title: "Travelogram", description: "Travel agency landing page to book hotels, flights and rental cars.", image: "/images/work/32.webp", tag: "Web" },
-  { id: 2, title: "Imagine", description: "Car website where you can search any car and see its details.", image: "/images/work/33.webp", tag: "Web" },
   { id: 3, title: "Doctor Online Appointment", description: "App screens where patients and doctors talk to each other.", image: "/images/work/30.webp", tag: "Mobile" },
   { id: 4, title: "AT Care", description: "Healthcare consultation app with a doctor portal for patient records.", image: "/images/work/28.webp", tag: "Mobile" },
-  { id: 5, title: "Pak Travel", description: "Web app for booking Pakistan Railway train tickets.", image: "/images/work/35.webp", tag: "Web" },
   { id: 6, title: "Homestead Connect", description: "Home services app to hire someone for jobs around the house.", image: "/images/work/19.webp", tag: "Mobile" },
-  { id: 7, title: "Car Clinic", description: "Website for booking and talking to a car service company.", image: "/images/work/25.webp", tag: "Web" },
-  { id: 8, title: "New Beginning", description: "Healthcare website for scheduling a meeting with a doctor.", image: "/images/work/17.webp", tag: "Web" },
   { id: 9, title: "BK Bank", description: "Banking app for managing your money digitally.", image: "/images/work/36.webp", tag: "Mobile" },
-  { id: 10, title: "Auto Repair Shop", description: "Find an auto repair shop near you on the map.", image: "/images/work/21.webp", tag: "Web" },
-  { id: 11, title: "Flipping Cards", description: "A set of flipping card animations for websites.", image: "/images/work/18.webp", tag: "Web" },
-  { id: 12, title: "Online Interview", description: "Web app for interviewing candidates online.", image: "/images/work/113.webp", tag: "Web" },
   { id: 13, title: "Freelancing Platform", description: "Gig platform app for posting jobs and getting hired.", image: "/images/work/14.webp", tag: "Mobile" },
-  { id: 14, title: "Portfolio Website", description: "Creative portfolio website for a UI designer.", image: "/images/work/23.webp", tag: "Web" },
-  { id: 15, title: "Health Website", description: "Healthcare website connecting doctors and patients.", image: "/images/work/12.webp", tag: "Web" },
-  { id: 16, title: "Sign-In", description: "Sign-in screen design for a website.", image: "/images/work/24.webp", tag: "Web" },
-  { id: 17, title: "Appnality", description: "Website for a mobile app development service.", image: "/images/work/121.webp", tag: "Web" },
-  { id: 18, title: "Assignment Mentor", description: "UK-based online assignment help website.", image: "/images/work/296.webp", tag: "Web" },
 ];

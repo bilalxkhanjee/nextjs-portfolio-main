@@ -42,7 +42,7 @@ function Pro({ site }) {
               </div>
             </div>
             <div className="relative">
-              {v === "playful" && <div className="absolute -right-6 -top-6 h-40 w-40 rounded-full" style={{ background: "var(--alt)" }} />}
+              {v === "playful" && <div className="absolute -right-2 -top-4 h-32 w-32 rounded-full sm:-right-6 sm:-top-6 sm:h-40 sm:w-40" style={{ background: "var(--alt)" }} />}
               {v === "playful" && <div className="absolute -bottom-6 -left-6 h-28 w-28 rounded-full" style={{ background: "var(--ac)", opacity: 0.85 }} />}
               <div className="relative h-[360px] overflow-hidden sm:h-[540px]" style={{ borderRadius: "calc(var(--r) * 1.6)" }}>
                 <Img id={site.photos[0]} alt={`${site.name} ${site.type}`} />

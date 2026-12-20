@@ -5,11 +5,11 @@ import { motion, useScroll, useTransform } from "framer-motion";
 
 // "How I work": dark-glass pill cards that stack as you scroll, over a moving wave (zyntersoft.com "how we build").
 const steps = [
-  ["01", "idea", "discovery", "A short call to understand your business, users and goals.", "/images/work/17.webp"],
-  ["02", "clear", "planning", "Sitemap, user flows and a timeline you can hold me to.", "/images/work/23.webp"],
-  ["03", "user-first", "design", "Wireframes, then polished UI in Figma, tested with real users.", "/images/work/32.webp"],
+  ["01", "idea", "discovery", "A short call to understand your business, users and goals.", "/images/work/30.webp"],
+  ["02", "clear", "planning", "Sitemap, user flows and a timeline you can hold me to.", "/images/work/19.webp"],
+  ["03", "user-first", "design", "Wireframes, then polished UI in Figma, tested with real users.", "/images/work/14.webp"],
   ["04", "fast", "build", "Responsive Next.js or Webflow build, with automations wired in.", "/images/work/28.webp"],
-  ["05", "tested", "launch", "QA on every device, launch, and support after go-live.", "/images/work/35.webp"],
+  ["05", "tested", "launch", "QA on every device, launch, and support after go-live.", "/images/work/36.webp"],
 ];
 
 function Card({ step, i, total, progress }) {

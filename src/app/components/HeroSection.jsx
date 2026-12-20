@@ -5,6 +5,10 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
 import SiteNav from "./SiteNav";
 import { contact } from "../data";
+import { sites } from "../work/data/sites";
+import { img } from "../work/data/photos";
+
+const latest = sites[0];
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -55,25 +59,20 @@ const HeroSection = () => {
           </motion.div>
 
           <motion.a
-            href="#work"
+            href={`/work/websites/${latest.slug}`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.25, ease }}
             className="glass sheen group hidden w-60 justify-self-end rounded-2xl p-2 lg:col-span-3 lg:col-start-10 lg:block"
           >
             <div className="relative h-36 overflow-hidden rounded-xl">
-              <Image
-                src="/images/work/32.webp"
-                alt="Travelogram landing page design"
-                fill
-                sizes="240px"
-                className="object-cover transition duration-500 group-hover:scale-105"
-              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={img(latest.photos[0], 500)} alt={`${latest.name} website concept`} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
             </div>
             <div className="flex items-center justify-between px-1.5 pb-1 pt-2.5">
               <div>
                 <p className="text-[11px] uppercase tracking-widest text-white/70">Latest work</p>
-                <p className="text-sm font-semibold">Travelogram</p>
+                <p className="text-sm font-semibold">{latest.name}</p>
               </div>
               <span className="grid h-8 w-8 place-items-center rounded-full bg-white text-brand-800">
                 <ArrowUpRightIcon className="h-4 w-4" />

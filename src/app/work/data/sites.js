@@ -1,5 +1,19 @@
 import { sitesA } from "./sites-a";
 import { sitesB } from "./sites-b";
+import { DIRECTION, DIRECTION_INFO } from "../../demos/content";
+
+// Which sites have a three.js scene (see demos/dirs)
+const THREE_D = {
+  editorial: "Liquid chrome 3D blob (three.js shader) behind the pull quote",
+  kinetic: "Orbiting 3D rings in the hero that react to the mouse and scroll",
+  product: "3D particle field in the hero and floating glass shapes in the final call-to-action",
+  estate: "Live 3D terrain behind the hero search",
+  local: "Floating 3D glass shapes in the call-to-action band",
+  shop: "Liquid 3D orb that re-colours with the selected product colour",
+  playful: "Floating 3D glass shapes around the hero photo",
+  stay: "Calm 3D ocean scene (or a breathing orb for yoga) between sections",
+};
+const has3D = (dir, v) => THREE_D[dir] && !(dir === "kinetic" && v === 1) && !(dir === "estate" && v === 1);
 
 const challenges = {
   healthcare: "Patients judge a clinic by its website before they ever call. Most local practices still send people to outdated pages where booking means phoning during office hours.",
@@ -60,16 +74,19 @@ const templateInfo = {
 };
 
 export const sites = [...sitesA, ...sitesB].map((s) => {
-  const info = templateInfo[s.template];
+  const [dir, v] = DIRECTION[s.slug] || [];
+  const info = DIRECTION_INFO[dir] || templateInfo[s.template];
+  const d3 = has3D(dir, v);
   return {
     ...s,
+    direction: info.name,
     caseStudy: {
       challenge: challenges[s.industry],
       solution: info.solution,
-      features: info.features,
+      features: d3 ? [THREE_D[dir], ...info.features] : info.features,
       pages: info.pages,
       role: "UI/UX design & development",
-      tools: ["Figma", "Next.js", "Tailwind CSS"],
+      tools: ["Figma", "Next.js", "Tailwind CSS", "Framer Motion", ...(d3 ? ["Three.js / WebGL"] : [])],
     },
   };
 });

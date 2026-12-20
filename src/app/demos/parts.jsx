@@ -47,7 +47,7 @@ function ConceptBadge({ slug }) {
   return (
     <a
       href={`/work/websites/${slug}`}
-      className="fixed bottom-4 left-4 z-[60] flex items-center gap-2 rounded-full bg-[#0B1413] px-4 py-2.5 text-xs font-semibold text-white shadow-xl ring-1 ring-white/10 transition hover:bg-[#024C4B]"
+      className="fixed bottom-4 right-4 z-[60] flex items-center gap-2 rounded-full bg-[#0B1413] px-4 py-2.5 text-xs font-semibold text-white shadow-xl ring-1 ring-white/10 transition hover:bg-[#024C4B]"
       style={{ fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}
     >
       <span className="h-2 w-2 rounded-full bg-[#58AFA9]" />

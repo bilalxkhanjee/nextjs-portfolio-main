@@ -791,7 +791,24 @@ function Shop({ site }) {
 
 export const templates = { pro: Pro, bold: Bold, editorial: Editorial, restaurant: Restaurant, listings: Listings, local: Local, saas: Saas, shop: Shop };
 
+import { DIRECTION } from "./content";
+import Cinema from "./dirs/Cinema";
+import EditorialDir from "./dirs/Editorial";
+import Kinetic from "./dirs/Kinetic";
+import MenuDir from "./dirs/Menu";
+import ProductDir from "./dirs/Product";
+import EstateDir from "./dirs/Estate";
+import LocalDir from "./dirs/Local";
+import ShopDir from "./dirs/Shop";
+import PlayfulDir from "./dirs/Playful";
+import StayDir from "./dirs/Stay";
+
+const directions = { cinema: Cinema, editorial: EditorialDir, kinetic: Kinetic, menu: MenuDir, product: ProductDir, estate: EstateDir, local: LocalDir, shop: ShopDir, playful: PlayfulDir, stay: StayDir };
+
 export function Demo({ site }) {
+  const [dir, v] = DIRECTION[site.slug] || [];
+  const D = directions[dir];
+  if (D) return <Shell site={site}><D site={site} v={v} /></Shell>;
   const T = templates[site.template];
   return <T site={site} />;
 }

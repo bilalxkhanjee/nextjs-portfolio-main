@@ -6,7 +6,7 @@ import WorkHeader, { WorkFooter } from "./WorkHeader";
 import { sites } from "./data/sites";
 import { projects } from "../data";
 import { img } from "./data/photos";
-import { automations } from "./data/automations";
+import { workflows as automations } from "./data/workflows";
 
 export const metadata = {
   title: "Work by service · Muhammad Bilal",
@@ -16,7 +16,7 @@ export const metadata = {
 const services = [
   { slug: "websites", title: "Websites", count: `${sites.length} live demo sites`, text: "Working websites for real industries, each with a full case study and a live link.", cover: img(sites[0].photos[0], 900), ready: true },
   { slug: "ui-ux", title: "App UI design", count: `${projects.length} app designs`, text: "Mobile app UI designs from Figma: booking flows, banking, healthcare and marketplaces.", cover: "/images/work/30.webp", ready: true },
-  { slug: "ai-automations", title: "AI automations", count: `${automations.length} n8n workflows`, text: "n8n workflows with diagrams and importable JSON for lead capture, bookings and follow-ups.", ready: true },
+  { slug: "ai-automations", title: "AI automations", count: `${automations.length} n8n workflows`, text: "Big n8n workflows with AI agents, shown in the editor, with importable JSON.", ready: true },
   { slug: "mobile-apps", title: "Mobile app case studies", count: `${apps.length} app case studies`, text: "Concept app case studies with problem, user flow, key screens and design system.", cover: img(apps[0].photo, 900), ready: true },
   { slug: "marketing", title: "Marketing", count: `${posts.length} social posts`, text: "On-brand Instagram post designs and captions for every industry.", cover: img(sites[8].photos[0], 900), ready: true },
 ];

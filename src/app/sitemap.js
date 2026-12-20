@@ -1,6 +1,6 @@
 import { sites } from "./work/data/sites";
 import { apps } from "./work/data/apps";
-import { automations } from "./work/data/automations";
+import { workflows as automations } from "./work/data/workflows";
 
 const BASE = "https://bilalxkhanjee.vercel.app";
 

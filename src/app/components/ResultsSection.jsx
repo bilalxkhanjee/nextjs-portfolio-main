@@ -5,7 +5,7 @@ import Link from "next/link";
 import { services, projects } from "../data";
 import { sites } from "../work/data/sites";
 import { apps } from "../work/data/apps";
-import { automations } from "../work/data/automations";
+import { workflows as automations } from "../work/data/workflows";
 
 const total = sites.length + apps.length + projects.length + automations.length;
 

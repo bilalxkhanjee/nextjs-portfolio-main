@@ -1,4 +1,5 @@
 "use client";
+import { BackPill } from "./flag/kit";
 import { useState } from "react";
 import { img } from "../work/data/photos";
 
@@ -44,16 +45,7 @@ export function Shell({ site, children }) {
 }
 
 function ConceptBadge({ slug }) {
-  return (
-    <a
-      href={`/work/websites/${slug}`}
-      className="fixed bottom-4 right-4 z-[60] flex items-center gap-2 rounded-full bg-[#0B1413] px-4 py-2.5 text-xs font-semibold text-white shadow-xl ring-1 ring-white/10 transition hover:bg-[#024C4B]"
-      style={{ fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}
-    >
-      <span className="h-2 w-2 rounded-full bg-[#58AFA9]" />
-      Concept site by Bilal · View case study
-    </a>
-  );
+  return <BackPill slug={slug} />;
 }
 
 export function Nav({ site, links = ["Services", "About", "Contact"], dark = false, transparent = false }) {

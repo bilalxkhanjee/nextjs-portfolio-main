@@ -792,6 +792,7 @@ function Shop({ site }) {
 export const templates = { pro: Pro, bold: Bold, editorial: Editorial, restaurant: Restaurant, listings: Listings, local: Local, saas: Saas, shop: Shop };
 
 import { DIRECTION } from "./content";
+import { FLAGS } from "./flag";
 import Cinema from "./dirs/Cinema";
 import EditorialDir from "./dirs/Editorial";
 import Kinetic from "./dirs/Kinetic";
@@ -806,6 +807,8 @@ import StayDir from "./dirs/Stay";
 const directions = { cinema: Cinema, editorial: EditorialDir, kinetic: Kinetic, menu: MenuDir, product: ProductDir, estate: EstateDir, local: LocalDir, shop: ShopDir, playful: PlayfulDir, stay: StayDir };
 
 export function Demo({ site }) {
+  const F = FLAGS[site.slug];
+  if (F) return <F site={site} />;
   const [dir, v] = DIRECTION[site.slug] || [];
   const D = directions[dir];
   if (D) return <Shell site={site}><D site={site} v={v} /></Shell>;

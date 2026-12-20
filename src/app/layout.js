@@ -1,3 +1,4 @@
+import SmoothScroll from "./components/SmoothScroll";
 import "@fontsource-variable/inter-tight";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
@@ -13,7 +14,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }

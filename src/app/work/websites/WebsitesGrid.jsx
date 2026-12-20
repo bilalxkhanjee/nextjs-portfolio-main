@@ -32,7 +32,7 @@ export default function WebsitesGrid({ cards }) {
 
   return (
     <section className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-      <div className="sticky top-16 z-30 -mx-5 border-b border-ink/10 bg-paper/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+      <div className="sticky top-[76px] z-30 lg:top-[80px] -mx-5 border-b border-ink/10 bg-paper/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
         <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
           {[{ slug: "all", label: "All industries" }, ...industries].map((i) => (
             <button

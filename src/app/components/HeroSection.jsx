@@ -1,17 +1,24 @@
 "use client";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRightIcon } from "@heroicons/react/24/outline";
-import Navbar from "./Navbar";
+import SiteNav from "./SiteNav";
 import { contact } from "../data";
 
 const ease = [0.22, 1, 0.36, 1];
 
 const HeroSection = () => {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const portraitY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const nameY = useTransform(scrollYProgress, [0, 1], ["0%", "-35%"]);
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
   return (
-    <section id="top" className="p-2 sm:p-3">
+    <section ref={ref} id="top" className="p-2 sm:p-3">
       <div className="bolt-panel grain relative flex min-h-[720px] flex-col overflow-hidden rounded-[28px] text-white lg:min-h-[calc(100vh-24px)] lg:max-h-[980px]">
-        <Navbar />
+        <SiteNav />
+        <div className="h-16 lg:h-20" aria-hidden="true" />
 
         {/* Top row: intro + floating project card */}
         <div className="relative z-30 grid gap-6 px-5 pt-10 sm:px-8 lg:grid-cols-12 lg:px-10 lg:pt-14">
@@ -52,7 +59,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.25, ease }}
-            className="glass group hidden w-60 justify-self-end rounded-2xl p-2 lg:col-span-3 lg:col-start-10 lg:block"
+            className="glass sheen group hidden w-60 justify-self-end rounded-2xl p-2 lg:col-span-3 lg:col-start-10 lg:block"
           >
             <div className="relative h-36 overflow-hidden rounded-xl">
               <Image
@@ -76,6 +83,7 @@ const HeroSection = () => {
         </div>
 
         {/* Portrait */}
+        <motion.div style={{ y: portraitY }} className="pointer-events-none absolute inset-0 z-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -91,9 +99,10 @@ const HeroSection = () => {
             className="object-contain object-bottom drop-shadow-[0_30px_60px_rgba(1,29,28,0.45)]"
           />
         </motion.div>
+        </motion.div>
 
         {/* Name */}
-        <div className="relative z-20 mt-auto px-4 pb-4 sm:px-8 lg:px-10 lg:pb-6">
+        <motion.div style={{ y: nameY, opacity: fade }} className="relative z-20 mt-auto px-4 pb-4 sm:px-8 lg:px-10 lg:pb-6">
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -110,7 +119,7 @@ const HeroSection = () => {
           >
             Bilal
           </motion.h1>
-        </div>
+        </motion.div>
 
         {/* Bottom-right founder card */}
         <motion.a
@@ -118,7 +127,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.5, ease }}
-          className="absolute bottom-6 right-6 z-30 hidden items-center gap-3 rounded-2xl bg-brand-950/80 p-2.5 pr-3 backdrop-blur-md transition hover:bg-brand-950 md:flex lg:bottom-8 lg:right-10"
+          className="absolute bottom-6 right-6 z-30 hidden items-center gap-3 rounded-2xl glass sheen p-2.5 pr-3 transition hover:bg-white/20 md:flex lg:bottom-8 lg:right-10"
         >
           <span className="relative h-11 w-11 overflow-hidden rounded-xl">
             <Image src="/images/bilal-avatar.webp" alt="" fill sizes="44px" className="object-cover" />

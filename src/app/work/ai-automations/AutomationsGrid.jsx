@@ -19,7 +19,7 @@ export default function AutomationsGrid({ cards }) {
 
   return (
     <section className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-      <div className="sticky top-16 z-30 -mx-5 border-b border-ink/10 bg-paper/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
+      <div className="sticky top-[76px] z-30 lg:top-[80px] -mx-5 border-b border-ink/10 bg-paper/95 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
         <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
           {[{ slug: "all", label: "All industries" }, ...industries.filter((i) => counts[i.slug] > 0)].map((i) => (
             <button key={i.slug} onClick={() => choose(i.slug)} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${active === i.slug ? "bg-bolt text-white" : "bg-white text-ink/70 hover:text-ink"}`}>

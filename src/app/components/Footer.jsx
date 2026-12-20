@@ -1,12 +1,11 @@
 import { contact, navLinks } from "../data";
+import Logo from "./Logo";
 
 const Footer = () => {
   return (
     <footer className="mx-auto max-w-[1400px] px-5 pb-8 pt-16 sm:px-8 lg:px-12">
       <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-        <p className="bolt-text select-none text-[22vw] font-extrabold uppercase leading-[0.8] tracking-[-0.05em] md:text-[12vw] 2xl:text-[200px]">
-          Bilal
-        </p>
+        <Logo className="text-[30vw] md:text-[16vw] 2xl:text-[260px]" />
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-ink/70 md:pb-4">
           {navLinks.map((l) => (
             <a key={l.href} href={l.href} className="hover:text-brand-700">

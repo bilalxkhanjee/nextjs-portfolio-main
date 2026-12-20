@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { navLinks } from "../data";
+import Logo from "./Logo";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -10,8 +11,8 @@ const Navbar = () => {
   return (
     <nav className="relative z-40 px-5 pt-5 sm:px-8 lg:px-10">
       <div className="flex items-center justify-between gap-4">
-        <Link href="/" className="text-xl font-extrabold tracking-tight text-white">
-          Bilal<sup className="ml-0.5 text-xs font-medium">®</sup>
+        <Link href="/" aria-label="Bilal, home">
+          <Logo tone="light" className="text-[40px]" />
         </Link>
 
         <ul className="glass hidden items-center gap-1 rounded-full px-2 py-1.5 md:flex">

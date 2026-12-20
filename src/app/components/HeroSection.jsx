@@ -80,14 +80,14 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1, ease }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto h-[62%] w-[300px] sm:h-[68%] sm:w-[380px] lg:left-[47%] lg:right-auto lg:mx-0 lg:h-[84%] lg:w-[460px]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 mx-auto h-[52%] w-[min(100%,440px)] sm:h-[60%] sm:w-[560px] lg:left-[38%] lg:right-auto lg:mx-0 lg:h-[80%] lg:w-[760px]"
         >
           <Image
-            src="/images/bilal-cutout.webp"
+            src="/images/bilal-portrait.webp"
             alt="Muhammad Bilal"
             fill
             priority
-            sizes="(min-width: 1024px) 460px, 380px"
+            sizes="(min-width: 1024px) 760px, 560px"
             className="object-contain object-bottom drop-shadow-[0_30px_60px_rgba(1,29,28,0.45)]"
           />
         </motion.div>
@@ -121,7 +121,7 @@ const HeroSection = () => {
           className="absolute bottom-6 right-6 z-30 hidden items-center gap-3 rounded-2xl bg-brand-950/80 p-2.5 pr-3 backdrop-blur-md transition hover:bg-brand-950 md:flex lg:bottom-8 lg:right-10"
         >
           <span className="relative h-11 w-11 overflow-hidden rounded-xl">
-            <Image src="/images/hero1.jpeg" alt="" fill sizes="44px" className="object-cover object-top" />
+            <Image src="/images/bilal-avatar.webp" alt="" fill sizes="44px" className="object-cover" />
           </span>
           <span className="pr-2">
             <span className="block text-sm font-semibold">Muhammad Bilal</span>

@@ -17,6 +17,13 @@ import Support from "./Support";
 import Roofing from "./Roofing";
 import Vet from "./Vet";
 import Travel from "./Travel";
+import Consulting from "./Consulting";
+import Accounting from "./Accounting";
+import Skincare from "./Skincare";
+import Detailing from "./Detailing";
+import Courses from "./Courses";
+import Derm from "./Derm";
+import Yoga from "./Yoga";
 // Hand-built flagship sites, one file each. Slug → component.
 export const FLAGS = {
   "brightline-dental": Dental,
@@ -38,4 +45,11 @@ export const FLAGS = {
   "summit-roofing": Roofing,
   "paws-and-co-vet": Vet,
   "wanderly-travel": Travel,
+  "northstar-consulting": Consulting,
+  "ledgerly-accounting": Accounting,
+  "dewdrop-skincare": Skincare,
+  "glossworks-detailing": Detailing,
+  "skillforge-academy": Courses,
+  "lumiere-skin-studio": Derm,
+  "sola-yoga": Yoga,
 };

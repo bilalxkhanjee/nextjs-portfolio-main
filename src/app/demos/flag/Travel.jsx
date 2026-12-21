@@ -36,7 +36,7 @@ export default function Travel({ site }) {
       </header>
 
       {/* layered hero */}
-      <DepthHero id="top" src={img("1774192894413-9e16a8a84434", 2400)} cut={54} className="h-[100svh] min-h-[680px]" textClass="top-[15%] text-center text-white" overlay="linear-gradient(180deg, rgba(20,24,30,.35), transparent 40%)">
+      <DepthHero id="top" src={img("1774192894413-9e16a8a84434", 2400)} cut={66} className="h-[100svh] min-h-[680px]" textClass="top-[13%] text-center text-white" overlay="linear-gradient(180deg, rgba(20,24,30,.35), transparent 40%)">
         <motion.p initial={{ opacity: 0, letterSpacing: "0.8em" }} animate={{ opacity: 1, letterSpacing: "0.4em" }} transition={{ duration: 1.4, ease }} className="text-[12px] uppercase sm:text-[14px]">The world&rsquo;s most</motion.p>
         <motion.h1 initial={{ opacity: 0, y: 60, scale: 1.05 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.6, ease, delay: 0.15 }} className="mt-3 text-[19vw] font-light uppercase leading-[0.82] tracking-[0.02em] sm:text-[17vw]" style={serif}>
           Extra<br />ordinary

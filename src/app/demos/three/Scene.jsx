@@ -106,6 +106,46 @@ export default function Scene({ kind = "blob", className = "", intensity = 1, co
       update = (t) => { mat.uniforms.t.value = t; mat.uniforms.mx.value.set(mouse.x, -mouse.y); };
     }
 
+    if (kind === "wire") {
+      const geo = track(new THREE.IcosahedronGeometry(1.7, 24));
+      const mat = track(new THREE.ShaderMaterial({
+        wireframe: true, transparent: true,
+        uniforms: { t: { value: 0 }, a: { value: ac }, amp: { value: 0.45 * intensity } },
+        vertexShader: `${noise} uniform float t,amp; varying float vD;
+          void main(){ float d=snoise(normal*1.1+vec3(t*.18,0.,t*.12))*amp; vD=d; vec3 p=position*(1.+d*.6)+normal*d*.4; p.y*=1.15;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.); }`,
+        fragmentShader: `uniform vec3 a; varying float vD; void main(){ gl_FragColor=vec4(a*(.75+vD*.8),.9); }`,
+      }));
+      const mesh = new THREE.Mesh(geo, mat); scene.add(mesh);
+      update = (t, sp) => { mat.uniforms.t.value = t; mesh.rotation.y = t * 0.15 + mouse.x * 0.6; mesh.rotation.z = 0.3 + mouse.y * 0.3; mesh.rotation.x = sp * 1.5; };
+    }
+
+    if (kind === "ribbons") {
+      scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+      const d1 = new THREE.DirectionalLight(0xffffff, 2.4); d1.position.set(-3, 4, 5); scene.add(d1);
+      const d2 = new THREE.DirectionalLight(alt, 1.2); d2.position.set(4, -2, 3); scene.add(d2);
+      const N = 46, group = new THREE.Group(); scene.add(group);
+      const mat = track(new THREE.MeshStandardMaterial({ color: ac, roughness: 0.38, metalness: 0.25 }));
+      const tubes = [];
+      for (let i = 0; i < N; i++) {
+        const pts = Array.from({ length: 40 }, (_, k) => new THREE.Vector3((k / 39 - 0.5) * 16, 0, 0));
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const g = new THREE.TubeGeometry(curve, 120, 0.11, 10, false); track(g);
+        const m = new THREE.Mesh(g, mat); m.position.y = (i - N / 2) * 0.24; m.position.z = -Math.abs(i - N / 2) * 0.03; group.add(m);
+        tubes.push({ m, base: g.attributes.position.array.slice(), i });
+      }
+      group.rotation.set(-0.5, 0.25, -0.35);
+      camera.position.set(0, 0, 8);
+      update = (t) => {
+        tubes.forEach(({ m, base, i }) => {
+          const arr = m.geometry.attributes.position.array;
+          for (let k = 0; k < arr.length; k += 3) { const x = base[k]; arr[k + 1] = base[k + 1] + Math.sin(x * 0.55 + t * 0.6 + i * 0.18) * 0.55 + Math.sin(x * 0.2 - t * 0.3) * 0.3 + mouse.y * 0.1; arr[k + 2] = base[k + 2] + Math.cos(x * 0.4 + t * 0.5 + i * 0.12) * 0.4; }
+          m.geometry.attributes.position.needsUpdate = true;
+        });
+        group.rotation.y = 0.25 + mouse.x * 0.15;
+      };
+    }
+
     if (kind === "glass" || kind === "rings") {
       scene.add(new THREE.AmbientLight(0xffffff, 0.6));
       const l1 = new THREE.PointLight(ac, 40, 20); l1.position.set(3, 3, 4); scene.add(l1);

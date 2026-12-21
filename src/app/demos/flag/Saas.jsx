@@ -4,6 +4,7 @@ import "@fontsource/instrument-sans/400.css";
 import "@fontsource/instrument-sans/500.css";
 import "@fontsource/instrument-sans/600.css";
 import "@fontsource/geist-mono/400.css";
+import { LightBeam, Spotlight } from "./fx";
 import { In, BackPill, ease } from "./kit";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -28,21 +29,26 @@ export default function Saas({ site }) {
   const upd = (i, k, v) => setItems(items.map((x, j) => (j === i ? x.map((y, z) => (z === k ? (k ? Math.max(0, +v || 0) : v) : y)) : x)));
 
   return (
-    <div className="min-h-screen" style={{ background: C.paper, color: C.ink, fontFamily: '"Instrument Sans", system-ui, sans-serif' }}>
-      <header className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 sm:px-8">
+    <div className="min-h-screen" style={{ background: `linear-gradient(#07070A 0 720px, ${C.paper} 720px)`, color: C.ink, fontFamily: '"Instrument Sans", system-ui, sans-serif' }}>
+      <header className="relative z-20 mx-auto flex h-16 max-w-[1200px] items-center justify-between px-5 text-white sm:px-8">
         <a href="#top" className="flex items-center gap-2 text-[17px] font-semibold"><span className="grid h-6 w-6 place-items-center rounded-[6px] text-[12px] text-white" style={{ background: C.ink }}>i</span>Invoicely</a>
-        <nav className="hidden gap-7 text-[14px] md:flex" style={{ color: C.mute }}><a href="#try">Try it</a><a href="#changelog">Changelog</a><a href="#pricing">Pricing</a><a href="#letter">Why</a></nav>
-        <div className="flex items-center gap-4 text-[14px]"><a href="#pricing" className="hidden sm:inline" style={{ color: C.mute }}>Log in</a><a href="#pricing" className="rounded-[8px] px-4 py-2 font-medium text-white" style={{ background: C.ink }}>Start free</a></div>
+        <nav className="hidden gap-7 text-[14px] opacity-70 md:flex"><a href="#try">Try it</a><a href="#changelog">Changelog</a><a href="#pricing">Pricing</a><a href="#letter">Why</a></nav>
+        <div className="flex items-center gap-4 text-[14px]"><a href="#pricing" className="hidden opacity-70 sm:inline">Log in</a><a href="#pricing" className="rounded-[8px] border border-white/20 px-4 py-2 font-medium">Start free</a></div>
       </header>
 
-      <section id="top" className="mx-auto max-w-[1200px] px-5 pb-10 pt-14 sm:px-8 sm:pt-20">
-        <In><p className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[13px]" style={{ borderColor: C.line, color: C.mute }}><span className="h-1.5 w-1.5 rounded-full" style={{ background: C.tomato }} />New: late fees, Dec 18</p></In>
-        <In d={0.06}><h1 className="mt-6 max-w-[900px] text-[12vw] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-[76px] lg:text-[88px]">Invoices for people who&rsquo;d rather be doing the work.</h1></In>
-        <In d={0.12}><p className="mt-6 max-w-[560px] text-[18px] leading-relaxed" style={{ color: C.mute }}>Make one in about a minute, send it, and get a ping when it&rsquo;s opened and when it&rsquo;s paid. Used by 18,000 freelancers and small studios. Built by three people in Portland.</p></In>
+      <section id="top" className="relative -mt-16 overflow-hidden pb-44 pt-36 text-center" style={{ background: "#07070A", color: "#F5F3EE" }}>
+        <LightBeam color="#FF6A3D" />
+        <Spotlight color="rgba(255,106,61,.10)" />
+        <div className="relative mx-auto max-w-[1000px] px-5">
+          <In><p className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-[13px] text-white/70"><span className="h-1.5 w-1.5 rounded-full" style={{ background: C.tomato }} />New: late fees, Dec 18</p></In>
+          <In d={0.06}><h1 className="mt-6 text-[12vw] font-semibold leading-[0.95] tracking-[-0.045em] sm:text-[76px] lg:text-[92px]">Invoices for people who&rsquo;d rather be doing the work.</h1></In>
+          <In d={0.12}><p className="mx-auto mt-6 max-w-[560px] text-[18px] leading-relaxed text-white/60">Make one in a minute, send it, get a ping when it&rsquo;s opened and when it&rsquo;s paid. 18,000 freelancers and small studios. Built by three people in Portland.</p></In>
+          <In d={0.18}><a href="#try" className="mt-9 inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-medium" style={{ background: "linear-gradient(180deg,#fff,#E9E4DA)", color: C.ink, boxShadow: "0 0 40px rgba(255,106,61,.55)" }}>Try it below — no signup →</a></In>
+        </div>
       </section>
 
       {/* live builder — signature */}
-      <section id="try" className="mx-auto max-w-[1200px] px-5 pb-24 sm:px-8">
+      <section id="try" className="relative z-10 mx-auto -mt-32 max-w-[1200px] px-5 pb-24 sm:px-8">
         <div className="grid overflow-hidden rounded-[16px] border lg:grid-cols-[1fr_1.05fr]" style={{ borderColor: C.line, background: C.white }}>
           <div className="border-b p-6 sm:p-8 lg:border-b-0 lg:border-r" style={{ borderColor: C.line }}>
             <p className="text-[12px] uppercase tracking-[0.12em]" style={{ ...mono, color: C.mute }}>Try it — nothing is saved</p>

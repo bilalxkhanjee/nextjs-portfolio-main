@@ -3,6 +3,7 @@ import { useState } from "react";
 import "@fontsource/tenor-sans/400.css";
 import "@fontsource/dm-mono/400.css";
 import { img } from "../../work/data/photos";
+import { Float } from "./fx";
 import { In, Unmask, BackPill, ease } from "./kit";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -44,17 +45,26 @@ export default function Fashion({ site }) {
         </div>
       </header>
 
-      <section id="top" className="grid lg:grid-cols-2">
-        <div className="relative aspect-[4/5] lg:aspect-auto lg:min-h-[calc(100svh-90px)]">
-          <motion.img initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }} src={img("1540221652346-e5dd6b50f3e7", 1600)} alt="Waxed field coat on the beach at Hvide Sande" className="absolute inset-0 h-full w-full object-cover" />
-          <p className="absolute bottom-4 left-4 text-[11px] uppercase tracking-[0.2em] text-white" style={mono}>Hvide Sande, October</p>
-        </div>
-        <div className="flex flex-col justify-between p-6 sm:p-10 lg:p-14">
-          <p className="text-[11px] uppercase tracking-[0.25em]" style={{ ...mono, color: C.mute }}>Collection 07 — Coastline · Autumn/Winter 2026</p>
-          <In><h1 className="my-12 text-[13vw] uppercase leading-[0.95] tracking-[0.02em] sm:text-[72px] lg:text-[84px]">Clothes for the west coast in November.</h1></In>
-          <div className="grid gap-6 border-t pt-6 text-[14px] leading-relaxed sm:grid-cols-2" style={{ borderColor: C.line, color: C.mute }}>
-            <p>Eleven pieces, made in small runs in Porto, Kaunas and Copenhagen. Heavy wool, waxed cotton, nothing you need to dry-clean.</p>
-            <a href="#shop" className="self-end justify-self-start border-b pb-1 uppercase tracking-[0.2em]" style={{ borderColor: C.ink, color: C.ink }}>Shop the collection</a>
+      <section id="top" className="p-3 sm:p-6" style={{ background: "linear-gradient(135deg,#F28C28,#F6B34A 60%,#F2C46B)" }}>
+        <div className="relative overflow-hidden rounded-[28px] px-5 pb-10 pt-8 text-white sm:px-10" style={{ background: "radial-gradient(ellipse at 40% 30%, #6B4128 0%, #3A2216 60%, #24150E 100%)", boxShadow: "0 40px 90px -30px rgba(60,25,0,.7)" }}>
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.2fr_.8fr]">
+            <div className="order-2 lg:order-1">
+              <p className="text-[11px] uppercase tracking-[0.25em] opacity-70" style={mono}>No. 03 / 11 · Waxed field coat</p>
+              <In><h1 className="mt-4 text-[52px] uppercase leading-[0.95] sm:text-[64px]">Built for the west coast in November.</h1></In>
+              <p className="mt-5 max-w-sm text-[14px] leading-relaxed opacity-75">Halley Stevensons waxed cotton, seams sealed by hand in Kaunas. Re-wax it every winter and it lasts twenty.</p>
+              <a href="#product" className="mt-7 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-[12px] uppercase tracking-[0.2em]" style={{ color: C.ink }}>Get the coat →</a>
+            </div>
+            <div className="relative order-1 h-[420px] sm:h-[520px] lg:order-2">
+              <Float amp={14} dur={7} className="absolute left-[8%] top-[4%] w-[62%]"><img src={img("1540221652346-e5dd6b50f3e7", 1000)} alt="Waxed field coat in olive" className="aspect-[3/4] w-full rounded-[22px] object-cover shadow-[0_50px_80px_-30px_rgba(0,0,0,.8)]" /></Float>
+              <Float d={0.4} amp={10} dur={6} className="absolute bottom-[2%] right-[4%] w-[40%]"><img src={img("1567401893414-76b7b1e5a7a5", 700)} alt="Fisherman crewneck" className="aspect-square w-full rounded-[18px] object-cover shadow-[0_40px_60px_-24px_rgba(0,0,0,.8)]" /></Float>
+            </div>
+            <div className="order-3 text-left lg:text-right">
+              <p className="text-[56px] leading-none" style={mono}>{cur === "DKK" ? "3.200 kr." : "€430"}</p>
+              <p className="mt-1 text-[22px] line-through opacity-40" style={mono}>{cur === "DKK" ? "3.900 kr." : "€525"}</p>
+              <p className="mt-8 text-[11px] uppercase tracking-[0.2em] opacity-70" style={mono}>Choose your size</p>
+              <div className="mt-3 flex gap-2 lg:justify-end">{["S", "M", "L"].map((s2) => <button key={s2} type="button" onClick={() => setSize(s2)} className="grid h-12 w-12 place-items-center rounded-full text-[13px] transition" style={size === s2 ? { background: "#fff", color: C.ink } : { background: "rgba(255,255,255,.12)" }}>{s2}</button>)}</div>
+              <p className="mt-8 text-[13px] opacity-70">Confidence, wrapped in wax.</p>
+            </div>
           </div>
         </div>
       </section>

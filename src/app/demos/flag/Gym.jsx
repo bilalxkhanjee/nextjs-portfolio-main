@@ -4,6 +4,7 @@ import "@fontsource/anton/400.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import { img } from "../../work/data/photos";
+import { DepthHero } from "./fx";
 import { In, BackPill, ease } from "./kit";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 
@@ -47,27 +48,14 @@ export default function Gym({ site }) {
       </header>
 
       {/* hero */}
-      <section id="top" className="border-b" style={{ borderColor: C.ink }}>
-        <div className="grid lg:grid-cols-[1.3fr_1fr]">
-          <div className="flex flex-col justify-between border-b p-5 sm:p-8 lg:border-b-0 lg:border-r" style={{ borderColor: C.ink }}>
-            <p className="text-[12px] uppercase">EST. 2019 · 2211 E. Indian School Rd · Phoenix AZ</p>
-            <h1 className="my-10 text-[23vw] uppercase leading-[0.82] lg:text-[13.5vw]" style={display}>
-              {["Lift", "heavy.", "Go", "home."].map((w, i) => (
-                <motion.span key={w} className="block" initial={{ y: "100%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.1 + i * 0.08, duration: 0.7, ease }} style={i === 1 ? { color: C.red } : {}}>{w}</motion.span>
-              ))}
-            </h1>
-            <p className="max-w-md text-[14px] leading-relaxed">A barbell gym with no mirrors on the platforms, no music you didn&rsquo;t choose, and coaches who have actually competed. 340 members. Most of them deadlift more than you&rsquo;d expect.</p>
-          </div>
-          <div className="relative min-h-[420px] overflow-hidden">
-            <motion.img initial={{ scale: 1.2, filter: "grayscale(1) contrast(1.2)" }} animate={{ scale: 1 }} transition={{ duration: 1.6, ease }} src={img("1517836357463-d25dfeac3438", 1400)} alt="Member deadlifting on platform 4" className="absolute inset-0 h-full w-full object-cover" style={{ filter: "grayscale(1) contrast(1.15)" }} />
-            <span className="absolute left-4 top-4 bg-black px-2 py-1 text-[11px] uppercase text-white">Platform 04 · 6:12 am</span>
-            <span className="absolute bottom-4 right-4 px-2 py-1 text-[11px] uppercase text-white" style={{ background: C.red }}>227.5 kg × 3</span>
-          </div>
-        </div>
-        <div className="flex overflow-hidden border-t py-3 text-[13px] uppercase" style={{ borderColor: C.ink, background: C.ink, color: C.con }}>
-          <motion.div className="flex shrink-0 gap-10 pr-10" animate={{ x: ["0%", "-50%"] }} transition={{ repeat: Infinity, duration: 30, ease: "linear" }}>
-            {Array.from({ length: 2 }).flatMap((_, k) => ["No contracts", "Cancel by text", "Chalk allowed", "Drop-in $25", "Kids under 14 Sat 9am", "Meet Feb 14", "Open 24/7"].map((t) => <span key={k + t} className="whitespace-nowrap">● {t}</span>))}
-          </motion.div>
+      <section id="top" className="relative border-b" style={{ borderColor: C.ink, background: "radial-gradient(ellipse at 50% 110%, #2B2B2B 0%, #0B0B0A 60%)" }}>
+        <DepthHero src={img("1517836357463-d25dfeac3438", 2000)} mask="radial-gradient(ellipse 26% 60% at 50% 66%, black 60%, transparent 72%)" className="h-[92svh] min-h-[620px]" textClass="top-[8%] text-center" overlay="rgba(11,11,10,.55)" imgClass="grayscale contrast-125">
+          <h1 className="text-[27vw] uppercase leading-[0.8] sm:text-[23vw]" style={{ ...display, color: C.con }}>Lift<br /><span style={{ color: C.red }}>heavy</span></h1>
+        </DepthHero>
+        <div className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-end justify-between gap-6 p-5 text-[12px] uppercase sm:p-8" style={{ color: C.con }}>
+          <p className="max-w-xs normal-case leading-relaxed">A barbell gym with no mirrors on the platforms and coaches who&rsquo;ve competed. 340 members. 2211 E. Indian School Rd, Phoenix.</p>
+          <div className="flex gap-2"><span className="bg-black/60 px-3 py-2 backdrop-blur">Platform 04 · 6:12 am</span><span className="px-3 py-2 text-white" style={{ background: C.red }}>227.5 kg × 3</span></div>
+          <a href="#membership" className="px-6 py-3 text-white" style={{ background: C.red }}>Free week →</a>
         </div>
       </section>
 

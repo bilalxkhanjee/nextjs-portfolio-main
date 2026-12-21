@@ -10,6 +10,13 @@ import Coffee from "./Coffee";
 import Plumber from "./Plumber";
 import Preschool from "./Preschool";
 import Landscape from "./Landscape";
+import Spa from "./Spa";
+import Barber from "./Barber";
+import Pizza from "./Pizza";
+import Support from "./Support";
+import Roofing from "./Roofing";
+import Vet from "./Vet";
+import Travel from "./Travel";
 // Hand-built flagship sites, one file each. Slug → component.
 export const FLAGS = {
   "brightline-dental": Dental,
@@ -24,4 +31,11 @@ export const FLAGS = {
   "flowfix-plumbing": Plumber,
   "little-oaks-preschool": Preschool,
   "greenline-landscapes": Landscape,
+  "stillwater-spa": Spa,
+  "kings-cut-barbers": Barber,
+  "forno-rosso": Pizza,
+  "replyflow-ai": Support,
+  "summit-roofing": Roofing,
+  "paws-and-co-vet": Vet,
+  "wanderly-travel": Travel,
 };

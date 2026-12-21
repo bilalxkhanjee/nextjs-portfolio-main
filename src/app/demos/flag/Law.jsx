@@ -6,6 +6,7 @@ import "@fontsource/ibm-plex-serif/300-italic.css";
 import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
 import { img } from "../../work/data/photos";
+import { Halftone } from "./fx";
 import { In, BackPill, ease } from "./kit";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -38,7 +39,7 @@ export default function Law({ site }) {
   const done = ans.length === QS.length;
   return (
     <div className="min-h-screen" style={{ background: C.paper, color: C.ink, fontFamily: '"IBM Plex Sans", system-ui, sans-serif' }}>
-      <header className="border-b" style={{ borderColor: C.line }}>
+      <header className="border-b" style={{ borderColor: "rgba(245,245,240,.12)", background: "#0A0A0A", color: "#F5F5F0" }}>
         <div className="mx-auto grid h-16 max-w-[1280px] grid-cols-2 items-center px-5 sm:px-8 md:grid-cols-4">
           <a href="#top" className="text-[17px]" style={serif}>Whitmore <span style={{ color: C.ox }}>&</span> Reyes</a>
           <nav className="hidden gap-6 text-[13px] md:col-span-2 md:flex"><a href="#practice">Practice</a><a href="#results">Results</a><a href="#people">People</a><a href="#fees">Fees</a></nav>
@@ -46,15 +47,17 @@ export default function Law({ site }) {
         </div>
       </header>
 
-      <section id="top" className="mx-auto max-w-[1280px] px-5 sm:px-8">
-        <div className="grid border-b py-16 md:grid-cols-4 md:py-24" style={{ borderColor: C.line }}>
-          <p className="mb-8 text-[13px] md:mb-0" style={{ color: C.mute }}>Trial lawyers<br />Boston, since 2009</p>
-          <In className="md:col-span-3"><h1 className="text-[11vw] font-light leading-[1] tracking-[-0.025em] sm:text-[76px] lg:text-[92px]" style={serif}>We take fewer cases, <em className="italic" style={{ color: C.ox }}>and take them to the end.</em></h1></In>
-        </div>
-        <div className="grid gap-8 py-10 text-[14px] md:grid-cols-4" style={{ color: C.mute }}>
-          <p className="md:col-start-2">Nine lawyers, one office on State Street. About 60 active matters at a time, so a partner reads every file.</p>
-          <p>We go to trial about four times a year. Most firms our size go once every few years. The other side knows it.</p>
-          <p className="text-[13px]">75 State Street, Suite 1400<br />Boston, MA 02109<br />(617) 742-3380</p>
+      <section id="top" className="relative overflow-hidden" style={{ background: "#0A0A0A", color: "#F5F5F0" }}>
+        <Halftone src={img("1568992687947-868a62a9f521", 1200)} cols={120} color="#E9E6DC" className="absolute right-0 top-0 h-[78vh] w-full opacity-80 md:w-[62%]" />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(90deg,#0A0A0A 25%, transparent 70%), linear-gradient(0deg,#0A0A0A 8%, transparent 40%)" }} />
+        <div className="relative mx-auto max-w-[1280px] px-5 pb-24 pt-[34vh] sm:px-8">
+          <In><h1 className="max-w-[900px] text-[11vw] font-light leading-[1] tracking-[-0.025em] sm:text-[72px] lg:text-[88px]" style={serif}>We take fewer cases.<br /><em className="italic" style={{ color: "#C9A8AD" }}>And take them to the end.</em></h1></In>
+          <div className="mt-16 grid gap-8 border-t pt-8 text-[14px] md:grid-cols-4" style={{ borderColor: "rgba(245,245,240,.15)", color: "rgba(245,245,240,.6)" }}>
+            <p className="text-[12px] uppercase tracking-[0.2em]" style={{ fontFamily: "IBM Plex Sans" }}>Trial lawyers<br />Boston, since 2009</p>
+            <p>Nine lawyers, one office on State Street. About 60 active matters at a time, so a partner reads every file.</p>
+            <p>We go to trial about four times a year. Most firms our size go once every few years. The other side knows it.</p>
+            <p>75 State Street, Suite 1400<br />Boston, MA 02109<br />(617) 742-3380</p>
+          </div>
         </div>
       </section>
 

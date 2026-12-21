@@ -99,15 +99,15 @@ export default function Salon({ site }) {
   const imgS = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
   return (
     <div className="min-h-screen" style={{ background: "#D9BFA6", color: C.text, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
-      <div className="mx-auto max-w-[1320px] p-2 sm:p-4">
-        <div className="overflow-hidden rounded-[28px] bg-white">
+      <div className="mx-auto max-w-[1760px] p-1.5 sm:p-2.5">
+        <div className="overflow-hidden rounded-[24px] bg-white">
           {/* 1 · HERO */}
           <section ref={heroRef} id="top" className="relative h-[100svh] min-h-[680px] max-h-[920px] overflow-hidden" style={{ background: `linear-gradient(160deg, ${C.o1}, ${C.o2} 55%, ${C.o3})` }}>
             <motion.img style={{ y: imgY, scale: imgS, filter: "grayscale(1) contrast(1.35)", mixBlendMode: "multiply" }} src={img(P.flip, 2200)} alt="Hair in motion, coloured at The Velvet Room" className="absolute inset-0 h-full w-full object-cover object-[60%_center]" />
             <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 20% 15%, rgba(255,214,120,.6), transparent 50%)", mixBlendMode: "screen" }} />
             <div className="absolute inset-x-0 bottom-0 h-[40%]" style={{ background: "linear-gradient(transparent, rgba(18,8,4,.85))" }} />
             <Nav />
-            <div className="absolute inset-x-0 top-[17%] px-5 sm:px-10">
+            <div className="absolute inset-x-0 top-[17%] px-4 sm:px-8 lg:px-12">
               <motion.h1 initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease, delay: 0.1 }} className="max-w-[900px] text-[12vw] text-white sm:text-[84px] lg:text-[104px]" style={H}>Colour that<br />grows out<br />beautifully</motion.h1>
             </div>
             <div className="absolute inset-x-0 bottom-0 grid items-end gap-4 px-5 pb-6 sm:px-10 sm:pb-10 lg:grid-cols-[auto_1fr_auto]">
@@ -140,7 +140,7 @@ export default function Salon({ site }) {
           {/* 3 · REAL RESULTS */}
           <section id="work" className="px-5 py-24 sm:px-10">
             <Heading a="Real hair" pill={P.blue} b="with honest results" sub="Every photo here is a client, shot in the salon, no filters. Ask any stylist to show you more on their phone." />
-            <div className="mx-auto mt-14 grid max-w-[1000px] items-center gap-4 md:grid-cols-3">
+            <div className="mx-auto mt-14 grid max-w-[1240px] items-center gap-4 md:grid-cols-3">
               {WORK.map((w, i) => (
                 <Reveal key={w.t} d={i * 0.08}>
                   <a href="#book" className={`group relative block overflow-hidden rounded-[22px] ${w.big ? "md:-my-6 md:scale-[1.04]" : ""}`} style={w.big ? { boxShadow: `0 0 0 3px ${C.o1}, 0 30px 60px -20px rgba(232,52,12,.5)` } : {}}>
@@ -155,7 +155,7 @@ export default function Salon({ site }) {
           </section>
 
           {/* 4 · SERVICES PANEL */}
-          <section id="services" className="px-3 sm:px-6">
+          <section id="services" className="px-2 sm:px-3">
             <div className="relative overflow-hidden rounded-[34px] px-5 py-20 sm:px-12" style={{ background: `radial-gradient(ellipse at 90% 100%, ${C.o2}cc, transparent 55%), radial-gradient(ellipse at 0% 0%, #3a1406, transparent 50%), ${C.ink}` }}>
               <Logo className="pointer-events-none absolute -right-10 top-1/2 h-[420px] w-[420px] -translate-y-1/2 opacity-[0.06]" color="#fff" />
               <Heading light a="Everything your hair" b="actually needs" sub="No upsells at the basin. If you don't need a treatment, nobody will mention one." />
@@ -203,7 +203,7 @@ export default function Salon({ site }) {
           {/* 8 · FIRST VISIT */}
           <section className="px-5 py-24 sm:px-10">
             <Heading a="Your first visit," b="step by step" pill={P.s2} />
-            <div className="mx-auto mt-14 grid max-w-[1100px] gap-3 md:grid-cols-4">
+            <div className="mx-auto mt-14 grid max-w-[1400px] gap-3 md:grid-cols-4">
               {[["15 min", "Consultation", "We look at your hair in daylight, talk about your routine, and agree on a plan and a price."], ["5 min", "Patch test", "For colour, at least 48 hours before. Pop in, or we post you a kit."], ["The day", "Your appointment", "Coffee from Allpress next door, phone charger at every chair, no small talk unless you want it."], ["7 days", "Free fixes", "If anything isn't right within a week, we sort it. No questions."]].map(([k, t, d], i) => (
                 <Reveal key={t} d={i * 0.07}><div className="relative h-full rounded-[22px] p-6" style={{ background: i === 0 ? `linear-gradient(150deg, ${C.o1}, ${C.o2})` : C.soft, color: i === 0 ? C.white : C.text }}><p className="text-[12px] font-bold uppercase opacity-70" style={{ fontFamily: "Archivo Variable" }}>Step {i + 1} · {k}</p><p className="mt-10 text-[22px]" style={H}>{t}</p><p className="mt-3 text-[13px] leading-relaxed opacity-75">{d}</p></div></Reveal>
               ))}
@@ -321,7 +321,7 @@ function Stylists() {
 function Prices() {
   const [tab, setTab] = useState("Colour");
   return (
-    <section id="prices" className="px-3 sm:px-6">
+    <section id="prices" className="px-2 sm:px-3">
       <div className="grid gap-10 rounded-[34px] p-6 sm:p-12 lg:grid-cols-[.9fr_1.1fr]" style={{ background: C.soft }}>
         <div>
           <Heading center={false} small a="Prices," b="no surprises" sub="Every price includes consultation, wash and finish. Senior stylists are 15% more; we'll always tell you before." />

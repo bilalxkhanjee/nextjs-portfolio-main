@@ -5,20 +5,19 @@ import "@fontsource/ibm-plex-serif/400.css";
 import "@fontsource/ibm-plex-serif/300-italic.css";
 import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
+import { motion, AnimatePresence } from "framer-motion";
 import { img } from "../../work/data/photos";
 import { Halftone } from "./fx";
-import { In, BackPill, ease } from "./kit";
-import { motion, AnimatePresence } from "framer-motion";
+import { Pro, Marquee, Sec, Heading, Services, Steps, Team, Plans, Reviews, Faq, Contact, Btn, Reveal, useT, heading } from "./pro";
+import { ease } from "./kit";
 
-const C = { paper: "#FAFAF7", ink: "#111111", mute: "#666660", ox: "#7A1F2B", line: "rgba(17,17,17,.14)" };
-const serif = { fontFamily: '"IBM Plex Serif", Georgia, serif' };
-
-const AREAS = [
-  ["01", "Employment", "Wrongful termination, unpaid wages, discrimination and non-competes. We represent employees, not companies.", "Sofia Reyes"],
-  ["02", "Business disputes", "Partnership break-ups, breach of contract, shareholder claims for companies with 5 to 500 people.", "James Whitmore"],
-  ["03", "Real estate", "Commercial leases, landlord–tenant litigation, construction defects and title disputes across Massachusetts.", "Aaron Feld"],
-  ["04", "Appeals", "Massachusetts Appeals Court and the SJC. Often brought in by other firms after trial.", "James Whitmore"],
-];
+const T = {
+  page: "#E2E0DA", paper: "#FAFAF7", ink: "#111111", mute: "#666660", soft: "#F1EFE9", line: "rgba(17,17,17,.13)",
+  a: "#7A1F2B", a2: "#C9A8AD", a3: "#5A1520", dark: "#0A0A0A", hl: "#7A1F2B", em: true,
+  hf: '"IBM Plex Serif", Georgia, serif', hw: 300, up: false, ls: "-0.025em", lh: 1, bf: '"IBM Plex Sans", system-ui, sans-serif',
+  r: 8, pill: false, star: "§",
+  panel: "radial-gradient(ellipse at 90% 100%, rgba(122,31,43,.6), transparent 55%), #0A0A0A",
+};
 const RESULTS = [
   ["2026", "Employment", "Wrongful termination, biotech research lead", "$1.4M settlement"],
   ["2025", "Business", "Breach of shareholder agreement, restaurant group", "$2.1M jury verdict"],
@@ -33,139 +32,114 @@ const QS = [
 ];
 const ROUTE = ["Sofia Reyes", "James Whitmore", "Aaron Feld", "James Whitmore"];
 
-export default function Law({ site }) {
-  const [open, setOpen] = useState(0);
-  const [ans, setAns] = useState([]);
-  const done = ans.length === QS.length;
+function HalftoneHero() {
+  const T = useT();
   return (
-    <div className="min-h-screen" style={{ background: C.paper, color: C.ink, fontFamily: '"IBM Plex Sans", system-ui, sans-serif' }}>
-      <header className="border-b" style={{ borderColor: "rgba(245,245,240,.12)", background: "#0A0A0A", color: "#F5F5F0" }}>
-        <div className="mx-auto grid h-16 max-w-[1280px] grid-cols-2 items-center px-5 sm:px-8 md:grid-cols-4">
-          <a href="#top" className="text-[17px]" style={serif}>Whitmore <span style={{ color: C.ox }}>&</span> Reyes</a>
-          <nav className="hidden gap-6 text-[13px] md:col-span-2 md:flex"><a href="#practice">Practice</a><a href="#results">Results</a><a href="#people">People</a><a href="#fees">Fees</a></nav>
-          <a href="#consult" className="justify-self-end text-[13px] underline decoration-1 underline-offset-4">Free 30-min consultation</a>
+    <section id="top" className="relative overflow-hidden" style={{ background: T.dark, color: "#F5F5F0" }}>
+      <Halftone src={img("1568992687947-868a62a9f521", 1200)} cols={120} color="#E9E6DC" className="absolute right-0 top-0 h-[82vh] w-full opacity-80 md:w-[62%]" />
+      <div className="absolute inset-0" style={{ background: "linear-gradient(90deg,#0A0A0A 25%, transparent 70%), linear-gradient(0deg,#0A0A0A 8%, transparent 40%)" }} />
+      <div className="relative px-4 pb-20 pt-[32vh] sm:px-8 lg:px-12">
+        <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease }} className="max-w-[960px] text-[11vw] sm:text-[76px] lg:text-[96px]" style={heading(T)}>We take fewer cases.<br /><em style={{ color: T.a2 }}>And take them to the end.</em></motion.h1>
+        <div className="mt-10 flex flex-wrap gap-3"><Btn href="#consult">Free 30-min consultation</Btn><Btn href="#results" solid={false} light>See results</Btn></div>
+        <div className="mt-16 grid gap-8 border-t pt-8 text-[14px] md:grid-cols-4" style={{ borderColor: "rgba(245,245,240,.15)", color: "rgba(245,245,240,.6)" }}>
+          <p className="text-[12px] uppercase tracking-[0.2em]">Trial lawyers<br />Boston, since 2009</p>
+          <p>Nine lawyers, one office on State Street. About 60 active matters, so a partner reads every file.</p>
+          <p>We go to trial about four times a year. Most firms our size go once every few years. The other side knows it.</p>
+          <p>75 State Street, Suite 1400<br />Boston, MA 02109<br />(617) 742-3380</p>
         </div>
-      </header>
-
-      <section id="top" className="relative overflow-hidden" style={{ background: "#0A0A0A", color: "#F5F5F0" }}>
-        <Halftone src={img("1568992687947-868a62a9f521", 1200)} cols={120} color="#E9E6DC" className="absolute right-0 top-0 h-[78vh] w-full opacity-80 md:w-[62%]" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(90deg,#0A0A0A 25%, transparent 70%), linear-gradient(0deg,#0A0A0A 8%, transparent 40%)" }} />
-        <div className="relative mx-auto max-w-[1280px] px-5 pb-24 pt-[34vh] sm:px-8">
-          <In><h1 className="max-w-[900px] text-[11vw] font-light leading-[1] tracking-[-0.025em] sm:text-[72px] lg:text-[88px]" style={serif}>We take fewer cases.<br /><em className="italic" style={{ color: "#C9A8AD" }}>And take them to the end.</em></h1></In>
-          <div className="mt-16 grid gap-8 border-t pt-8 text-[14px] md:grid-cols-4" style={{ borderColor: "rgba(245,245,240,.15)", color: "rgba(245,245,240,.6)" }}>
-            <p className="text-[12px] uppercase tracking-[0.2em]" style={{ fontFamily: "IBM Plex Sans" }}>Trial lawyers<br />Boston, since 2009</p>
-            <p>Nine lawyers, one office on State Street. About 60 active matters at a time, so a partner reads every file.</p>
-            <p>We go to trial about four times a year. Most firms our size go once every few years. The other side knows it.</p>
-            <p>75 State Street, Suite 1400<br />Boston, MA 02109<br />(617) 742-3380</p>
-          </div>
+      </div>
+    </section>
+  );
+}
+function Results() {
+  const T = useT(); const [f, setF] = useState("All"); const rows = RESULTS.filter((r) => f === "All" || r[1] === f);
+  return (
+    <Sec id="results">
+      <div className="mx-auto max-w-[1300px]">
+        <div className="flex flex-wrap items-end justify-between gap-6"><Heading center={false} a="Results," b="with outcomes" sub="A sample of recent matters. Names withheld." /><div className="flex flex-wrap gap-2">{["All", "Employment", "Business", "Real estate", "Appeals"].map((x) => <button key={x} type="button" onClick={() => setF(x)} className="px-4 py-2 text-[13px]" style={{ borderRadius: 999, ...(f === x ? { background: T.ink, color: T.paper } : { background: T.soft }) }}>{x}</button>)}</div></div>
+        <div className="mt-12">
+          <AnimatePresence initial={false}>{rows.map(([y, a, d, o]) => (
+            <motion.div key={d} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="grid grid-cols-[60px_1fr] gap-x-6 gap-y-1 border-t py-6 sm:grid-cols-[80px_140px_1fr_auto]" style={{ borderColor: T.line }}>
+              <span className="text-[14px]" style={{ color: T.mute }}>{y}</span><span className="text-[13px] uppercase tracking-[0.1em]" style={{ color: T.a }}>{a}</span><span className="col-span-2 text-[18px] sm:col-span-1">{d}</span><span className="col-span-2 text-[26px] sm:col-span-1 sm:text-right" style={heading(T)}>{o}</span>
+            </motion.div>))}</AnimatePresence>
+          <p className="border-t pt-5 text-[12px]" style={{ borderColor: T.line, color: T.mute }}>Prior results do not guarantee a similar outcome. Attorney advertising.</p>
         </div>
-      </section>
+      </div>
+    </Sec>
+  );
+}
+function Intake() {
+  const T = useT(); const [ans, setAns] = useState([]); const done = ans.length === QS.length;
+  return (
+    <section id="consult" className="px-2 py-2 sm:px-3">
+      <div className="grid gap-10 px-5 py-20 text-white sm:px-12 lg:grid-cols-[.7fr_1.3fr]" style={{ background: T.panel, borderRadius: T.r + 10 }}>
+        <Heading light center={false} kicker="Free consultation" a="Two questions," b="the right lawyer" sub="Everything you tell us is confidential, even if we don't take the case." />
+        <AnimatePresence mode="wait">
+          {!done ? (
+            <motion.div key={ans.length} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.4, ease }}>
+              <p className="text-[13px] opacity-60">Question {ans.length + 1} of {QS.length}</p>
+              <h3 className="mt-3 text-[40px] sm:text-[56px]" style={heading(T)}>{QS[ans.length][0]}</h3>
+              <div className="mt-8 grid gap-2 sm:grid-cols-2">{QS[ans.length][1].map((o, k) => <button key={o} type="button" onClick={() => setAns([...ans, k])} className="p-6 text-left text-[17px] transition hover:bg-white hover:text-black" style={{ borderRadius: T.r, background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)" }}>{o}</button>)}</div>
+            </motion.div>
+          ) : (
+            <motion.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+              <h3 className="text-[40px] sm:text-[56px]" style={heading(T)}>You&rsquo;d speak with <em style={{ color: T.a2 }}>{ROUTE[ans[0]]}</em>.</h3>
+              {ans[1] === 2 && <p className="mt-4 max-w-xl text-[15px]" style={{ color: T.a2 }}>Some claims have a three-year limit in Massachusetts. Call us today rather than filling in the form.</p>}
+              <form onSubmit={(e) => e.preventDefault()} className="mt-8 grid max-w-2xl gap-6 sm:grid-cols-2">
+                {["Name", "Phone or email"].map((l) => <input key={l} placeholder={l} className="border-b bg-transparent py-3 text-[17px] outline-none placeholder:text-white/40" style={{ borderColor: "rgba(255,255,255,.3)" }} />)}
+                <textarea rows={2} placeholder="In a sentence or two, what happened?" className="border-b bg-transparent py-3 text-[17px] outline-none placeholder:text-white/40 sm:col-span-2" style={{ borderColor: "rgba(255,255,255,.3)" }} />
+                <div className="flex items-center gap-6 sm:col-span-2"><button className="px-8 py-4 text-[14px]" style={{ background: "#fff", color: T.ink, borderRadius: T.r }}>Request a call back</button><button type="button" onClick={() => setAns([])} className="text-[13px] underline opacity-70">Start again</button></div>
+              </form>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
 
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8"><div className="aspect-[21/8] overflow-hidden"><motion.img initial={{ scale: 1.08 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease }} src={img("1497366754035-f200968a6e72", 2000)} alt="Conference room at Whitmore & Reyes" className="h-full w-full object-cover grayscale" /></div></div>
-
-      {/* practice accordion */}
-      <section id="practice" className="mx-auto max-w-[1280px] px-5 py-24 sm:px-8">
-        <div className="grid md:grid-cols-4">
-          <p className="mb-8 text-[13px] md:mb-0" style={{ color: C.mute }}>Practice areas</p>
-          <div className="md:col-span-3">
-            {AREAS.map(([n, t, d, who], i) => (
-              <div key={n} className="border-t" style={{ borderColor: C.line }}>
-                <button type="button" onClick={() => setOpen(open === i ? -1 : i)} className="grid w-full grid-cols-[48px_1fr_auto] items-baseline py-6 text-left" aria-expanded={open === i}>
-                  <span className="text-[13px]" style={{ color: C.mute }}>{n}</span>
-                  <span className="text-[32px] font-light sm:text-[44px]" style={{ ...serif, color: open === i ? C.ox : C.ink }}>{t}</span>
-                  <motion.span animate={{ rotate: open === i ? 45 : 0 }} className="text-[24px] font-light">+</motion.span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {open === i && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.45, ease }} className="overflow-hidden">
-                      <div className="grid gap-4 pb-8 pl-12 sm:grid-cols-[2fr_1fr]"><p className="max-w-xl text-[16px] leading-relaxed">{d}</p><p className="text-[13px]" style={{ color: C.mute }}>Lead: {who}</p></div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* results */}
-      <section id="results" className="py-24" style={{ background: C.ink, color: C.paper }}>
-        <div className="mx-auto grid max-w-[1280px] px-5 sm:px-8 md:grid-cols-4">
-          <div className="mb-10 md:mb-0"><p className="text-[13px] opacity-60">Selected results</p><p className="mt-4 text-[64px] font-light leading-none" style={serif}>$41M</p><p className="mt-2 text-[13px] opacity-60">recovered for clients since 2019</p></div>
-          <div className="overflow-x-auto md:col-span-3">
-            <table className="w-full min-w-[560px] text-left text-[14px]">
-              <thead><tr className="text-[12px] opacity-60"><th className="pb-3 font-normal">Year</th><th className="pb-3 font-normal">Area</th><th className="pb-3 font-normal">Matter</th><th className="pb-3 text-right font-normal">Outcome</th></tr></thead>
-              <tbody>{RESULTS.map((r, i) => (
-                <motion.tr key={i} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }} className="border-t" style={{ borderColor: "rgba(250,250,247,.15)" }}>
-                  <td className="py-4 opacity-60">{r[0]}</td><td className="py-4">{r[1]}</td><td className="py-4 pr-6">{r[2]}</td><td className="py-4 text-right text-[18px]" style={serif}>{r[3]}</td>
-                </motion.tr>
-              ))}</tbody>
-            </table>
-            <p className="mt-6 text-[12px] opacity-50">Prior results do not guarantee a similar outcome. Attorney advertising.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* people */}
-      <section id="people" className="mx-auto max-w-[1280px] px-5 py-24 sm:px-8">
-        <div className="grid gap-px md:grid-cols-3" style={{ background: C.line }}>
-          {[["James Whitmore", "Founding partner", "Harvard Law '01. Former Assistant AG. Has tried 70 cases to verdict.", "1568992687947-868a62a9f521"], ["Sofia Reyes", "Partner", "BU Law '08. Chairs the MBA employment section. Speaks Spanish and Portuguese.", "1505664194779-8beaceb93744"], ["Aaron Feld", "Partner", "Suffolk Law '10. Was a construction project manager before law school.", "1497366754035-f200968a6e72"]].map(([n, r, b, p]) => (
-            <div key={n} className="group" style={{ background: C.paper }}>
-              <div className="aspect-[4/5] overflow-hidden"><img src={img(p, 900)} alt={n} className="h-full w-full object-cover grayscale transition duration-700 group-hover:grayscale-0" /></div>
-              <div className="p-6"><p className="text-[26px] font-light" style={serif}>{n}</p><p className="text-[13px]" style={{ color: C.ox }}>{r}</p><p className="mt-3 text-[14px] leading-relaxed" style={{ color: C.mute }}>{b}</p></div>
-            </div>
-          ))}
-        </div>
-        <p className="mt-6 text-[14px]" style={{ color: C.mute }}>And six associates, two paralegals and Margaret, who has run the front desk since the firm opened.</p>
-      </section>
-
-      {/* fees */}
-      <section id="fees" className="border-t" style={{ borderColor: C.line }}>
-        <div className="mx-auto grid max-w-[1280px] px-5 py-24 sm:px-8 md:grid-cols-4">
-          <p className="mb-8 text-[13px] md:mb-0" style={{ color: C.mute }}>How we charge</p>
-          {[["Contingency", "33%", "Employment cases. You pay nothing unless we recover money. Costs come out of the recovery, not your pocket."], ["Hourly", "$425–$650", "Business and real estate matters. Billed in six-minute increments, itemised every month."], ["Flat fee", "From $4,500", "Contract reviews, demand letters and non-compete opinions. Agreed in writing before we start."]].map(([t, p, d]) => (
-            <In key={t} className="border-t pt-6 md:border-l md:border-t-0 md:pl-6 md:pt-0" ><p className="text-[13px]" style={{ color: C.mute }}>{t}</p><p className="mt-3 text-[40px] font-light leading-none" style={serif}>{p}</p><p className="mt-4 text-[14px] leading-relaxed" style={{ color: C.mute }}>{d}</p></In>
-          ))}
-        </div>
-      </section>
-
-      {/* intake — signature */}
-      <section id="consult" className="py-24" style={{ background: "#F1EFE9" }}>
-        <div className="mx-auto grid max-w-[1280px] gap-10 px-5 sm:px-8 md:grid-cols-4">
-          <div><p className="text-[13px]" style={{ color: C.mute }}>Free consultation</p><p className="mt-4 text-[14px] leading-relaxed" style={{ color: C.mute }}>Two questions so we can send you to the right lawyer. Everything you tell us is confidential, even if we don&rsquo;t take the case.</p></div>
-          <div className="md:col-span-3">
-            <AnimatePresence mode="wait">
-              {!done ? (
-                <motion.div key={ans.length} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.4, ease }}>
-                  <p className="text-[13px]" style={{ color: C.mute }}>Question {ans.length + 1} of {QS.length}</p>
-                  <h2 className="mt-3 text-[40px] font-light sm:text-[56px]" style={serif}>{QS[ans.length][0]}</h2>
-                  <div className="mt-8 grid gap-px sm:grid-cols-2" style={{ background: C.line }}>
-                    {QS[ans.length][1].map((o, k) => <button key={o} type="button" onClick={() => setAns([...ans, k])} className="p-6 text-left text-[17px] transition hover:text-white" style={{ background: "#F1EFE9" }} onMouseEnter={(e) => { e.currentTarget.style.background = C.ox; }} onMouseLeave={(e) => { e.currentTarget.style.background = "#F1EFE9"; }}>{o}</button>)}
-                  </div>
-                </motion.div>
-              ) : (
-                <motion.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                  <h2 className="text-[40px] font-light sm:text-[56px]" style={serif}>You&rsquo;d speak with <em className="italic" style={{ color: C.ox }}>{ROUTE[ans[0]]}</em>.</h2>
-                  {ans[1] === 2 && <p className="mt-4 max-w-xl text-[15px]" style={{ color: C.ox }}>Some claims have a three-year limit in Massachusetts. Call us today rather than filling in the form.</p>}
-                  <form onSubmit={(e) => e.preventDefault()} className="mt-8 grid max-w-2xl gap-6 sm:grid-cols-2">
-                    {["Name", "Phone or email"].map((l) => <label key={l} className="text-[13px]" style={{ color: C.mute }}>{l}<input className="mt-2 w-full border-b bg-transparent py-2 text-[17px] outline-none" style={{ borderColor: C.ink, color: C.ink }} /></label>)}
-                    <label className="text-[13px] sm:col-span-2" style={{ color: C.mute }}>In a sentence or two, what happened?<textarea rows={2} className="mt-2 w-full border-b bg-transparent py-2 text-[17px] outline-none" style={{ borderColor: C.ink, color: C.ink }} /></label>
-                    <div className="flex items-center gap-6 sm:col-span-2"><button className="px-8 py-4 text-[14px] text-white" style={{ background: C.ink }}>Request a call back</button><button type="button" onClick={() => setAns([])} className="text-[13px] underline" style={{ color: C.mute }}>Start again</button></div>
-                  </form>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        </div>
-      </section>
-
-      <footer className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8">
-        <div className="flex flex-wrap justify-between gap-4 border-t pt-6 text-[12px]" style={{ borderColor: C.line, color: C.mute }}>
-          <span>Whitmore & Reyes LLP · 75 State Street, Suite 1400, Boston MA 02109 · Attorney advertising</span>
-          <span>Concept project · Muhammad Bilal</span>
-        </div>
-      </footer>
-      <BackPill slug={site.slug} />
-    </div>
+export default function Law({ site }) {
+  return (
+    <Pro theme={T} site={site} brand={<>Whitmore <span style={{ color: "#C9A8AD" }}>&</span> Reyes</>} nav={[["Practice", "#practice"], ["Results", "#results"], ["People", "#team"], ["Fees", "#pricing"]]} cta="Consultation">
+      <HalftoneHero />
+      <Marquee items={["Employment", "Business disputes", "Real estate", "Appeals", "Trial-ready", "Boston since 2009"]} />
+      <Services id="practice" v="light" h={{ a: "Four practice", b: "areas, no more", sub: "We stay narrow so we stay good. Each area is led by the partner who'll actually handle your case." }} items={[
+        { t: "Employment", d: "Wrongful termination, unpaid wages, discrimination, non-competes. We represent employees, not companies.", p: "Sofia Reyes", href: "#consult" },
+        { t: "Business disputes", d: "Partnership break-ups, breach of contract and shareholder claims for companies of 5 to 500.", p: "James Whitmore", href: "#consult" },
+        { t: "Real estate", d: "Commercial leases, landlord–tenant litigation, construction defects and title disputes.", p: "Aaron Feld", href: "#consult" },
+        { t: "Appeals", d: "Massachusetts Appeals Court and the SJC. Often brought in by other firms after trial.", p: "James Whitmore", href: "#consult" },
+      ]} />
+      <Results />
+      <Team h={{ a: "Partners who", b: "read every file", cta: "Speak with" }} items={[
+        { n: "James Whitmore", r: "Founding partner", y: "Harvard Law '01", k: "Former Assistant AG. Has tried 70 cases to verdict.", id: "1568992687947-868a62a9f521", x: ["Bar", "Mass. BBO 651204"] },
+        { n: "Sofia Reyes", r: "Partner", y: "BU Law '08", k: "Chairs the MBA employment section. Speaks Spanish and Portuguese.", id: "1505664194779-8beaceb93744", x: ["Bar", "Mass. BBO 671930"] },
+        { n: "Aaron Feld", r: "Partner", y: "Suffolk Law '10", k: "Was a construction project manager before law school. Reads blueprints for fun.", id: "1497366754035-f200968a6e72", x: ["Bar", "Mass. BBO 680455"] },
+      ]} />
+      <Plans h={{ a: "Fees,", b: "in numbers", sub: "Agreed in writing before we start. No surprises on the invoice." }} items={[
+        { n: "Contingency", p: "33%", per: "of recovery", d: "Employment cases.", f: ["You pay nothing unless we recover money", "Costs come out of the recovery", "Not your pocket"], cta: "Check my case" },
+        { n: "Hourly", p: "$425–650", per: "/ hour", d: "Business and real estate matters.", f: ["Six-minute increments", "Itemised every month", "Budget agreed up front"], hot: true, cta: "Book a consult" },
+        { n: "Flat fee", p: "$4,500+", per: "fixed", d: "Reviews, letters and opinions.", f: ["Contract reviews", "Demand letters", "Non-compete opinions"], cta: "Ask for a quote" },
+      ]} />
+      <Intake />
+      <Steps h={{ a: "How a case", b: "actually runs" }} items={[
+        ["Week 1", "Consultation", "30 minutes, free, with the partner. We tell you honestly if you have a case."],
+        ["Weeks 2–6", "Investigation", "Documents, witnesses, demand letter. Most employment cases settle here."],
+        ["Months 2–12", "Litigation", "Filing, discovery, depositions. A partner at every deposition."],
+        ["When needed", "Trial", "About four a year. We prepare every case as if it's going."],
+      ]} />
+      <Reviews h={{ a: "Clients,", b: "in their words" }} items={[
+        ["Sofia returned every call the same day for 14 months. I've never had that from a lawyer.", "Former biotech lead", "employment"],
+        ["They told us not to sue. Saved us $200,000 we'd have lost.", "Restaurant owner", "business"],
+        ["The other side settled the week James announced trial dates.", "Condo association", "real estate"],
+        ["Clear fee letter, clear updates, clear result.", "Warehouse worker", "class action"],
+      ]} />
+      <Faq h={{ a: "Before you", b: "call us" }} items={[
+        ["Is the first consultation really free?", "Yes. 30 minutes with a partner, no obligation, confidential either way."],
+        ["Do you represent employers?", "No. In employment matters we only represent employees. That's how we avoid conflicts."],
+        ["How long do I have to bring a claim?", "It depends. Many Massachusetts claims have a three-year limit; some are as short as 300 days. Call us sooner rather than later."],
+        ["Do you work outside Massachusetts?", "Our lawyers are admitted in MA, and two are also admitted in RI and NH."],
+      ]} />
+      <Contact title={["Talk to a", "partner"]} places={[["Office", "75 State Street, Suite 1400\nBoston, MA 02109"], ["Phone", "(617) 742-3380\nMon–Fri 8:30–6:00"]]} fields={[["Name"], ["Phone or email"]]} select={["Employment", "Business dispute", "Real estate", "Appeal"]} button="Request a call back" done="A partner will call you within one business day." legal="Whitmore & Reyes LLP · Attorney advertising" socials={["in", "X", "G"]} />
+    </Pro>
   );
 }

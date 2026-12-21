@@ -24,6 +24,20 @@ import Detailing from "./Detailing";
 import Courses from "./Courses";
 import Derm from "./Derm";
 import Yoga from "./Yoga";
+import Venue from "./Venue";
+import Auto from "./Auto";
+import Burger from "./Burger";
+import Physio from "./Physio";
+import Nails from "./Nails";
+import Tutoring from "./Tutoring";
+import Coach from "./Coach";
+import Bakery from "./Bakery";
+import Rentals from "./Rentals";
+import Mortgage from "./Mortgage";
+import Insurance from "./Insurance";
+import Cleaning from "./Cleaning";
+import Salon from "./Salon";
+import Clinic from "./Clinic";
 // Hand-built flagship sites, one file each. Slug → component.
 export const FLAGS = {
   "brightline-dental": Dental,
@@ -52,4 +66,18 @@ export const FLAGS = {
   "skillforge-academy": Courses,
   "lumiere-skin-studio": Derm,
   "sola-yoga": Yoga,
+  "the-orchard-venue": Venue,
+  "torque-auto-repair": Auto,
+  "stack-and-smash": Burger,
+  "motion-lab-physio": Physio,
+  "polished-nail-studio": Nails,
+  "brightminds-tutoring": Tutoring,
+  "coach-rio-fitness": Coach,
+  "crumb-and-co": Bakery,
+  "keystone-rentals": Rentals,
+  "clearpath-mortgage": Mortgage,
+  "shieldwise-insurance": Insurance,
+  "sparkle-home-cleaning": Cleaning,
+  "velvet-room-salon": Salon,
+  "northgate-family-clinic": Clinic,
 };

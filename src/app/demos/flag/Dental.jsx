@@ -7,6 +7,7 @@ import "@fontsource/hanken-grotesk/400.css";
 import "@fontsource/hanken-grotesk/500.css";
 import "@fontsource/hanken-grotesk/600.css";
 import { img } from "../../work/data/photos";
+import { glass, Float } from "./fx";
 import { In, Unmask, useClock, BackPill, ease } from "./kit";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -72,34 +73,20 @@ export default function Dental({ site }) {
       </header>
 
       {/* hero */}
-      <section id="top" className="mx-auto grid max-w-[1320px] gap-10 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-12 lg:pt-20">
-        <div className="lg:col-span-7">
-          <In><p className="text-[13px] uppercase tracking-[0.18em]" style={{ color: C.mute }}>General, cosmetic & family dentistry — since 2016</p></In>
-          <In d={0.08}>
-            <h1 className="mt-6 text-[13vw] font-light leading-[0.92] tracking-[-0.03em] sm:text-[88px] lg:text-[104px]" style={serif}>
-              A calmer dental practice on <em className="italic" style={{ color: C.sage }}>South Lamar.</em>
-            </h1>
-          </In>
-          <In d={0.16}>
-            <p className="mt-8 max-w-[520px] text-[18px] leading-relaxed" style={{ color: C.mute }}>
-              Four dentists, six hygienists, one rule: we tell you the price before we pick up an instrument. Appointments start on time, and nobody will try to sell you a whitening kit.
-            </p>
-          </In>
-          <In d={0.24} className="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#book" className="rounded-full px-7 py-4 text-[15px] font-medium" style={{ background: C.ink, color: C.bone }}>Book a check-up</a>
-            <span className="flex items-center gap-2 rounded-full border px-4 py-2.5 text-[13px]" style={{ borderColor: C.line }}>
-              <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" style={{ background: C.sage }} /><span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: C.sage }} /></span>
-              Next free: Tue 23 Dec, 9:40 am
-            </span>
-          </In>
-        </div>
-        <div className="relative lg:col-span-5">
-          <Unmask src={img("1629909613654-28e377c37b09", 1200)} alt="Treatment room at Brightline Dental" className="aspect-[4/5] w-full rounded-[2px]" />
-          <In d={0.6} className="absolute -bottom-6 -left-4 max-w-[260px] p-5 text-[13px] leading-snug shadow-[0_20px_40px_-20px_rgba(0,0,0,.3)] sm:-left-10" >
-            <div className="absolute inset-0 -z-10" style={{ background: C.paper }} />
-            <p style={serif} className="text-[18px] italic">&ldquo;Room 3 has the window. Ask for it.&rdquo;</p>
-            <p className="mt-2" style={{ color: C.mute }}>— Jo, our lead hygienist</p>
-          </In>
+      <section id="top" className="mx-auto max-w-[1320px] px-3 pb-16 pt-4 sm:px-6">
+        <div className="relative grid overflow-hidden rounded-[32px] lg:grid-cols-[1.05fr_1fr]" style={{ background: "linear-gradient(180deg,#DCDDD8,#ECEBE6)" }}>
+          <div className="relative z-10 p-6 pb-10 sm:p-12">
+            <span className="rounded-full bg-white/70 px-3 py-1 text-[12px]">General, cosmetic & family dentistry · since 2016</span>
+            <In d={0.08}><h1 className="mt-6 text-[12vw] font-light leading-[0.95] tracking-[-0.03em] sm:text-[76px] lg:text-[88px]" style={serif}><span style={{ color: "#A3A69E" }}>A calmer practice</span><br />on <em className="italic" style={{ color: C.sage }}>South Lamar.</em></h1></In>
+            <In d={0.16}><p className="mt-6 max-w-[460px] text-[17px] leading-relaxed" style={{ color: C.mute }}>Four dentists, one rule: you get the price before we pick up an instrument. Appointments start on time.</p></In>
+            <In d={0.24} className="mt-8 flex flex-wrap items-center gap-3"><a href="#book" className="flex items-center gap-2 rounded-full py-2 pl-6 pr-2 text-[15px] font-medium" style={{ background: "#CFE6A0", color: C.ink }}>Book a check-up <span className="grid h-8 w-8 place-items-center rounded-full bg-white">+</span></a><span className="rounded-full bg-white/70 px-4 py-2.5 text-[13px]">Next free: Tue 9:40 am</span></In>
+            <div className="mt-12 flex gap-10"><p><span className="block text-[40px] leading-none" style={{ ...serif, color: C.sage }}>10+</span><span className="text-[13px]" style={{ color: C.mute }}>years in Austin</span></p><p><span className="block text-[40px] leading-none" style={{ ...serif, color: C.sage }}>612</span><span className="text-[13px]" style={{ color: C.mute }}>Google reviews, 4.9</span></p></div>
+          </div>
+          <div className="relative min-h-[440px]">
+            <img src={img("1662837775286-7e6258c7c595", 1400)} alt="Dr. Elena Ruiz, founder of Brightline Dental" className="absolute inset-0 h-full w-full object-cover [mask-image:linear-gradient(90deg,transparent,black_22%)]" />
+            <Float d={0.6} amp={6} className="absolute right-5 top-8"><div className="rounded-full px-4 py-2.5 text-[13px]" style={glass(false)}>Invisalign Gold provider</div></Float>
+            <Float d={0.8} amp={9} className="absolute bottom-8 left-[12%]"><div className="rounded-[18px] px-4 py-3 text-[13px]" style={glass(false)}><p style={{ ...serif, fontSize: 18 }} className="italic">&ldquo;Room 3 has the window.&rdquo;</p><p style={{ color: C.mute }}>— Jo, lead hygienist</p></div></Float>
+          </div>
         </div>
       </section>
 

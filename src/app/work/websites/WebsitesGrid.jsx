@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { ArrowUpRightIcon, LinkIcon, CheckIcon } from "@heroicons/react/24/outline";
 import { industries, industryLabel } from "../data/industries";
-import { img } from "../data/photos";
+import CardMockup from "./CardMockup";
 
 export default function WebsitesGrid({ cards }) {
   const params = useSearchParams();
@@ -58,19 +58,17 @@ export default function WebsitesGrid({ cards }) {
         {shown.map((c) => (
           <li key={c.slug} className="group overflow-hidden rounded-[24px] bg-white">
             <Link href={`/work/websites/${c.slug}`} className="block">
-              <div className="relative h-56 overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img(c.photo, 900)} alt={`${c.name} website`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+              <div className="relative h-64 overflow-hidden">
+                <CardMockup slug={c.slug} name={c.name} photo={c.photo} accent={c.accent} />
                 <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink">{industryLabel(c.industry)}</span>
                 <span className="absolute right-3 top-3 rounded-full bg-ink/70 px-3 py-1 text-xs font-medium text-white backdrop-blur">Concept</span>
-                <p className="absolute bottom-4 left-4 right-4 text-2xl font-extrabold tracking-tight text-white">{c.name}</p>
                 <span className="absolute bottom-0 left-0 h-1.5 w-full" style={{ background: c.accent }} />
               </div>
             </Link>
             <div className="flex items-center justify-between gap-3 p-5">
               <div className="min-w-0">
-                <p className="truncate font-semibold">{c.type}</p>
+                <p className="truncate text-lg font-extrabold tracking-tight">{c.name}</p>
+                <p className="truncate text-sm font-medium text-ink/70">{c.type}</p>
                 <p className="truncate text-sm text-ink/55">{c.city}</p>
               </div>
               <div className="flex shrink-0 gap-2">

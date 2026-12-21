@@ -9,13 +9,14 @@ import Link from "next/link";
 import { projects } from "../data";
 import { sites } from "../work/data/sites";
 import { img } from "../work/data/photos";
+import CardMockup from "../work/websites/CardMockup";
 import { industryLabel } from "../work/data/industries";
 
 // Featured website concepts: the first site from six different industries.
 const featured = ["healthcare", "restaurants", "beauty", "real-estate", "home-services", "tech", "fitness"]
   .map((ind) => sites.find((x) => x.industry === ind))
   .filter(Boolean)
-  .map((x) => ({ id: x.slug, title: x.name, description: `${x.type} website concept · ${industryLabel(x.industry)}`, photo: img(x.photos[0], 900), href: `/work/websites/${x.slug}`, tag: "Website" }));
+  .map((x) => ({ id: x.slug, title: x.name, description: `${x.type} website concept · ${industryLabel(x.industry)}`, photo: img(x.photos[0], 900), raw: x.photos[0], accent: x.theme?.ac, href: `/work/websites/${x.slug}`, tag: "Website" }));
 const apps = projects.map((p) => ({ ...p, tag: "Mobile app" }));
 const filters = ["All", "Website", "Mobile app"];
 
@@ -67,8 +68,7 @@ const ProjectsSection = ({ only }) => {
                       <>
                         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white/5">
                           {p.photo ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={p.photo} alt={`${p.title} website concept`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+                            <CardMockup slug={p.id} name={p.title} photo={p.raw} accent={p.accent || "#22c55e"} />
                           ) : (
                             <Image src={p.image} alt={`${p.title} app design`} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-[1.04]" />
                           )}

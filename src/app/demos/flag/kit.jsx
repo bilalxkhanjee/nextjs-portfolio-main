@@ -40,6 +40,9 @@ export function useClock(tz) {
 
 // Small "back to portfolio" pill; expands on hover. Replaces the old floating badge.
 export function BackPill({ slug, dark = false }) {
+  const [embed, setEmbed] = useState(false);
+  useEffect(() => { setEmbed(window.self !== window.top || /embed=1/.test(window.location.search)); }, []);
+  if (embed) return null;
   return (
     <a href={`/work/websites/${slug}`} className="group fixed bottom-4 left-4 z-[80] flex h-9 items-center overflow-hidden rounded-full pl-1 pr-1 text-[11px] font-medium shadow-lg ring-1 transition-all" style={{ background: dark ? "#fff" : "#111", color: dark ? "#111" : "#fff", fontFamily: "system-ui, sans-serif" }} aria-label="Back to Muhammad Bilal's portfolio">
       <span className="grid h-7 w-7 place-items-center rounded-full text-[11px] font-bold" style={{ background: dark ? "#111" : "#fff", color: dark ? "#fff" : "#111" }}>MB</span>

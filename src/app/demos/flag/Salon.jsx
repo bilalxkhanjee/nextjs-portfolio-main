@@ -12,7 +12,8 @@ const H = { fontFamily: '"Archivo Variable", system-ui, sans-serif', fontWeight:
 const P = {
   flip: "1633381521050-26bb467d9d5a", curl: "1535579710123-3c0f261c474e", blonde: "1524504388940-b1c1722653e1", pony: "1502823403499-6ccfcf4fb453",
   blue: "1690642143805-34aa01fdbba8", polka: "1603775020644-eb8decd79994", strap: "1606143412458-acc5f86de897", hat: "1581841064838-a470c740e8ee",
-  short: "1495914510314-ba3164b1321f", glitter: "1563170446-9c3c0622d8a9", s1: "1634449571010-02389ed0f9b0", s2: "1580618672591-eb180b1a973f", s3: "1761839256791-6a93f89fb8b0",
+  short: "1495914510314-ba3164b1321f", glitter: "1563170446-9c3c0622d8a9", s1: "1672462478040-a5920e2c23d8", s2: "1771594836586-837aa05be563", s3: "1777125259057-67d1dae9caad", s4: "1762745103248-093916cce084",
+  w1: "1634449571010-02389ed0f9b0", w2: "1580618672591-eb180b1a973f", w3: "1747832512459-5566e6d0ee5a",
 };
 
 /* ——— building blocks ——— */
@@ -31,10 +32,10 @@ function Reveal({ children, d = 0, y = 40, className = "" }) {
 function Pill({ id }) {
   return <span className="mx-[0.12em] inline-block h-[0.78em] w-[1.75em] translate-y-[0.06em] overflow-hidden rounded-full align-baseline"><Duo id={id} w={300} className="h-full w-full" /></span>;
 }
-function Heading({ a, b, pill, sub, light, center = true }) {
+function Heading({ a, b, pill, sub, light, center = true, small }) {
   return (
     <div className={center ? "text-center" : ""}>
-      <Reveal><h2 className="text-[9vw] sm:text-[52px] lg:text-[60px]" style={{ ...H, color: light ? C.white : C.text }}>{a} {pill && <Pill id={pill} />}<br /><span style={{ color: C.o2 }}>{b}</span></h2></Reveal>
+      <Reveal><h2 className={small ? "text-[9vw] sm:text-[48px]" : "text-[9vw] sm:text-[52px] lg:text-[60px]"} style={{ ...H, color: light ? C.white : C.text }}>{a} {pill && <Pill id={pill} />}<br /><span style={{ color: C.o2 }}>{b}</span></h2></Reveal>
       {sub && <Reveal d={0.1}><p className={`mt-4 text-[15px] ${center ? "mx-auto" : ""} max-w-md`} style={{ color: light ? "rgba(255,255,255,.6)" : C.mute }}>{sub}</p></Reveal>}
     </div>
   );
@@ -67,7 +68,7 @@ const TEAM = [
   { n: "Ama Owusu", r: "Colour director", y: "14 years", k: "Lived-in blonde, copper, grey blending", id: P.s1, next: "Thu 10:30" },
   { n: "Leo Marsh", r: "Senior stylist", y: "9 years", k: "Short cuts, curtain fringes, textured crops", id: P.s2, next: "Today 16:15" },
   { n: "Yuki Sato", r: "Curl specialist", y: "11 years", k: "Curly & coily hair, dry cutting, silk press", id: P.s3, next: "Sat 09:00" },
-  { n: "Priya Shah", r: "Stylist", y: "5 years", k: "Bridal hair, updos, extensions", id: P.strap, next: "Fri 13:00" },
+  { n: "Priya Shah", r: "Stylist", y: "5 years", k: "Bridal hair, updos, extensions", id: P.s4, next: "Fri 13:00" },
 ];
 const SERVE = [["Blondes", "who don't want to look brassy by week three"], ["Curls", "of every type, 2A to 4C"], ["Short hair", "pixies, crops and the brave"], ["Brides", "trials, mornings and the whole party"], ["First-timers", "who've had a bad experience before"]];
 const PRICES = {
@@ -123,7 +124,7 @@ export default function Salon({ site }) {
               <div />
               <motion.p initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 1, ease }} className="hidden text-right text-[64px] text-white lg:block" style={H}>Of London</motion.p>
             </div>
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9, duration: 0.8, ease }} className="absolute right-5 top-[22%] hidden w-[190px] rounded-[18px] bg-white p-2.5 shadow-2xl sm:right-10 md:block">
+            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.9, duration: 0.8, ease }} className="absolute right-10 top-[22%] hidden w-[190px] rounded-[18px] bg-white p-2.5 shadow-2xl xl:block">
               <Duo id={P.glitter} w={500} className="aspect-[16/11] rounded-[12px]" />
               <div className="px-1.5 pb-1 pt-3 text-center"><Logo className="mx-auto h-5 w-5" color={C.o2} /><p className="mt-2 text-[10px] font-bold uppercase leading-tight" style={{ fontFamily: "Archivo Variable" }}>Free 15-minute <span style={{ color: C.o2 }}>consultation</span> before every first visit</p><a href="#book" className="mt-3 block rounded-full py-2 text-[10px] font-bold uppercase text-white" style={{ background: C.o2 }}>Book a consultation</a></div>
             </motion.div>
@@ -175,7 +176,7 @@ export default function Salon({ site }) {
           {/* 5 · BEFORE / AFTER */}
           <section className="grid items-center gap-10 px-5 py-24 sm:px-10 lg:grid-cols-[1fr_1.2fr]">
             <div>
-              <Heading center={false} a="Drag to see" pill={P.hat} b="the difference" sub="Mei came in with box-dyed black. Two visits, eight weeks apart, a lot of bond builder, and Ama got her to a soft copper without breakage." />
+              <Heading center={false} small a="Drag to see" b="the difference" sub="Mei came in with box-dyed black. Two visits, eight weeks apart, a lot of bond builder, and Ama got her to a soft copper without breakage." />
               <Reveal d={0.15}><ul className="mt-8 grid grid-cols-3 gap-3 text-center">{[["2", "visits"], ["7 h", "in the chair"], ["0", "breakage"]].map(([n, l]) => <li key={l} className="rounded-[16px] py-4" style={{ background: C.soft }}><p className="text-[30px]" style={{ ...H, color: C.o2 }}>{n}</p><p className="text-[12px]" style={{ color: C.mute }}>{l}</p></li>)}</ul></Reveal>
             </div>
             <Reveal><Compare a={P.polka} b={P.blonde} /></Reveal>
@@ -232,7 +233,7 @@ export default function Salon({ site }) {
           <section className="px-5 pb-24 sm:px-10">
             <div className="flex flex-wrap items-end justify-between gap-4"><Heading center={false} a="Fresh from" b="the chair" /><a href="#top" className="group flex items-center gap-3 rounded-full py-2 pl-5 pr-2 text-[12px] font-bold uppercase" style={{ background: C.soft, fontFamily: "Archivo Variable" }}>@thevelvetroomldn <Arrow size={30} /></a></div>
             <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
-              {[P.blue, P.hat, P.glitter, P.pony, P.strap, P.short, P.curl, P.s1].map((id, i) => (
+              {[P.w1, P.hat, P.w2, P.pony, P.w3, P.short, P.glitter, P.blue].map((id, i) => (
                 <Reveal key={id} d={(i % 4) * 0.05}><div className="group relative overflow-hidden rounded-[18px]"><Duo id={id} w={600} className="aspect-square transition duration-700 group-hover:scale-110" /><span className="absolute inset-0 grid place-items-center bg-black/40 text-[12px] font-bold uppercase text-white opacity-0 transition group-hover:opacity-100" style={{ fontFamily: "Archivo Variable" }}>♥ {180 + i * 37}</span></div></Reveal>
               ))}
             </div>
@@ -287,7 +288,7 @@ function Stylists() {
     <section id="stylists" className="px-5 pb-24 sm:px-10">
       <Heading a="Stylists who blend" pill={P.s3} b="skill and honesty" sub="Fourteen stylists. Average time with us: seven years. You'll see the same person every visit." />
       <div className="mt-14 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-4">
           {TEAM.map((t, k) => (
             <button key={t.n} type="button" onClick={() => setI(k)} className={`group relative overflow-hidden rounded-[22px] text-left transition duration-500 ${k === i ? "" : "opacity-80 hover:opacity-100"}`} style={k === i ? { boxShadow: `0 0 0 3px ${C.o1}` } : {}}>
               <Duo id={t.id} w={700} className="aspect-[3/4.2] transition duration-700 group-hover:scale-105" />
@@ -323,8 +324,8 @@ function Prices() {
     <section id="prices" className="px-3 sm:px-6">
       <div className="grid gap-10 rounded-[34px] p-6 sm:p-12 lg:grid-cols-[.9fr_1.1fr]" style={{ background: C.soft }}>
         <div>
-          <Heading center={false} a="Prices," b="no surprises" sub="Every price includes consultation, wash and finish. Senior stylists are 15% more; we'll always tell you before." />
-          <div className="mt-8 flex flex-wrap gap-2">{Object.keys(PRICES).map((t) => <button key={t} type="button" onClick={() => setTab(t)} className="relative rounded-full px-5 py-2.5 text-[11px] font-bold uppercase" style={{ fontFamily: "Archivo Variable" }}>{tab === t && <motion.span layoutId="ptab" className="absolute inset-0 rounded-full" style={{ background: C.o2 }} transition={{ type: "spring", stiffness: 400, damping: 30 }} />}<span className="relative" style={{ color: tab === t ? C.white : C.text }}>{t}</span></button>)}</div>
+          <Heading center={false} small a="Prices," b="no surprises" sub="Every price includes consultation, wash and finish. Senior stylists are 15% more; we'll always tell you before." />
+          <div className="mt-8 flex flex-wrap gap-2">{Object.keys(PRICES).map((t) => <button key={t} type="button" onClick={() => setTab(t)} className="relative rounded-full bg-white px-5 py-2.5 text-[11px] font-bold uppercase" style={{ fontFamily: "Archivo Variable" }}>{tab === t && <motion.span layoutId="ptab" className="absolute inset-0 rounded-full" style={{ background: C.o2 }} transition={{ type: "spring", stiffness: 400, damping: 30 }} />}<span className="relative" style={{ color: tab === t ? C.white : C.text }}>{t}</span></button>)}</div>
         </div>
         <AnimatePresence mode="wait">
           <motion.ul key={tab} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.35, ease }} className="self-center rounded-[24px] bg-white p-2">
@@ -340,7 +341,7 @@ function Faq() {
   const [o, setO] = useState(0);
   return (
     <section className="grid gap-10 px-5 pb-24 sm:px-10 lg:grid-cols-[.8fr_1.2fr]">
-      <Heading center={false} a="Good" b="questions" sub="Anything else? WhatsApp us on 07700 900 412 — a real person replies within the hour." />
+      <Heading center={false} small a="Good" b="questions" sub="Anything else? WhatsApp us on 07700 900 412 — a real person replies within the hour." />
       <div className="space-y-2">
         {FAQ.map(([q, a], i) => (
           <div key={q} className="overflow-hidden rounded-[20px]" style={{ background: o === i ? C.ink : C.soft, color: o === i ? C.white : C.text }}>

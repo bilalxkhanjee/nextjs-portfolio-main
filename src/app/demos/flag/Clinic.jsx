@@ -2,19 +2,23 @@
 import { useEffect, useState } from "react";
 import "@fontsource-variable/manrope";
 import { img } from "../../work/data/photos";
-import { In, BackPill, ease } from "./kit";
+import { In, ease } from "./kit";
 import { glass, Float } from "./fx";
 import { motion, AnimatePresence } from "framer-motion";
+import { Pro, Marquee, Sec, Heading, Services, Story, Steps, Team, Plans, Prices, Bento, Cards, Gallery, Reviews, Faq, Contact } from "./pro";
 
 const C = { grey: "#E4E5E7", card: "#F4F5F6", ink: "#17191C", mute: "#71757C", lime: "#C9F25C" };
 const VISITS = [["Same-day sick visit", "Colds, UTIs, rashes, ear pain", "$35 copay with most plans"], ["Annual physical", "Bloodwork, screenings, vaccines", "Usually $0 with insurance"], ["Kids & sports physicals", "Ages 0–18, forms done same day", "$45 self-pay"], ["Telehealth", "Video visit from 7 am to 10 pm", "$49 self-pay"]];
 
-export default function Clinic({ site }) {
+const T = { r: 22, frame: false, page: "#E4E5E7", paper: "#E4E5E7", ink: "#17191C", mute: "#71757C", soft: "#F4F5F6", line: "rgba(23,25,28,.1)", a: "#17191C", a2: "#C9F25C", dark: "#17191C", hf: '"Manrope Variable", system-ui, sans-serif', hw: 700, up: false, ls: "-0.045em", lh: 0.95, bf: '"Manrope Variable", system-ui, sans-serif', hl: "#5E7F1E", btnDark: false, panel: "radial-gradient(ellipse at 85% 0%, rgba(201,242,92,.25), transparent 55%), #17191C" };
+
+function Top() {
   const [wait, setWait] = useState(null);
   const [v, setV] = useState(0);
   useEffect(() => { const f = () => { const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })); const h = d.getHours(); setWait(h < 8 || h >= 20 ? null : 8 + ((h * 7 + d.getMinutes()) % 23)); }; f(); const i = setInterval(f, 60000); return () => clearInterval(i); }, []);
-  return (
-    <div className="min-h-screen p-3 sm:p-5" style={{ background: "#2A2C30", fontFamily: '"Manrope Variable", system-ui, sans-serif', color: C.ink }}>
+return (
+<> (
+    <div className=" p-3 sm:p-5" style={{ background: "#2A2C30", fontFamily: '"Manrope Variable", system-ui, sans-serif', color: C.ink }}>
       <div className="mx-auto max-w-[1240px] space-y-3">
         <section id="top" className="relative overflow-hidden rounded-[28px]" style={{ background: `linear-gradient(180deg, #D6D8DB, ${C.grey})` }}>
           <header className="relative z-10 flex items-center justify-between px-5 py-4 text-[13px] sm:px-8"><a href="#top" className="font-bold">Northgate Family Clinic</a><nav className="hidden gap-6 md:flex" style={{ color: C.mute }}><a href="#visits">Visits</a><a href="#team">Doctors</a><a href="#find">Find us</a></nav><a href="#visits" className="flex items-center gap-2 rounded-full bg-white/70 py-1.5 pl-4 pr-1.5">Book <span className="grid h-7 w-7 place-items-center rounded-full" style={{ background: C.lime }}>+</span></a></header>
@@ -43,15 +47,42 @@ export default function Clinic({ site }) {
             </motion.div>
           </AnimatePresence>
         </section>
+</div>
+</div></>
+  );
+}
 
-        <section id="team" className="grid gap-3 md:grid-cols-3">{[["Dr. Sarah Kim, MD", "Family medicine · Board certified", "Sees kids and adults. Runs our diabetes clinic."], ["Dr. Marcus Reed, DO", "Family & sports medicine", "Team doctor for Whetstone High School."], ["Erin Walsh, CNP", "Nurse practitioner", "Women's health and same-day visits."]].map(([n, r, d]) => <div key={n} className="rounded-[24px] bg-white p-6"><p className="text-[19px] font-semibold">{n}</p><p className="mt-1 text-[13px]" style={{ color: "#7FA324" }}>{r}</p><p className="mt-4 text-[14px]" style={{ color: C.mute }}>{d}</p></div>)}</section>
+export default function Clinic({ site }) {
+  return (
+    <Pro theme={T} site={site} nav={false}>
+      <Top />
 
-        <footer id="find" className="flex flex-wrap items-center justify-between gap-4 rounded-[28px] p-6 text-white sm:p-8" style={{ background: C.ink }}>
-          <p className="text-[15px]">3480 N High St, Columbus OH 43214 · Mon–Fri 7–8 · Sat 8–2 · (614) 262-4410<br /><span className="text-[13px] opacity-60">Concept project · Muhammad Bilal</span></p>
-          <a href="#visits" className="rounded-full px-6 py-3 text-[14px] font-semibold text-black" style={{ background: C.lime }}>Book a visit</a>
-        </footer>
-      </div>
-      <BackPill slug={site.slug} dark />
-    </div>
+      <Marquee items={["Same-day visits", "Family medicine", "Kids", "Women's health", "Labs on site", "Telehealth"]} />
+      <Services v="light" h={{ a: "One clinic for", b: "the whole family" }} items={[
+        { t: "Same-day sick visits", d: "Book by 10 am, seen by 4 pm. Most weekdays.", p: "Insurance" },
+        { t: "Annual physicals", d: "Bloodwork drawn here, results in your app in 48 hours.", p: "Insurance" },
+        { t: "Kids & teens", d: "Check-ups, vaccines, sports physicals.", p: "From 2 weeks old" },
+        { t: "Telehealth", d: "Video visits for follow-ups and prescriptions.", p: "$45 self-pay" },
+      ]} />
+      <Steps h={{ a: "Your", b: "first visit" }} items={[["5 min", "Forms online", "Before you arrive, on your phone."], ["Arrive", "Seen on time", "Average wait: 7 minutes."], ["20 min", "With your doctor", "Not rushed. Questions welcome."], ["48 h", "Results", "In the app, with a note from your doctor."]]} />
+      <Team h={{ a: "Doctors who", b: "know your name", cta: "Book with" }} items={[
+        { n: "Dr. Aisha Bello", r: "Family medicine · MD", y: "OSU 2010", k: "Whole families, three generations. Takes time over the hard conversations.", id: "1573497019940-1c28c88b4f3e", x: ["Next free", "Today 3:40 pm"] },
+        { n: "Dr. Ryan Cole", r: "Family medicine · DO", y: "OU-HCOM 2014", k: "Sports injuries and dads who never see a doctor.", id: "1600878459138-e1123b37cb30", x: ["Next free", "Tomorrow 9:20 am"] },
+        { n: "Maria Lopez", r: "Nurse practitioner", y: "FNP-C", k: "Women's health and kids. Fluent in Spanish.", id: "1609436132311-e4b0c9370469", x: ["Next free", "Today 1:10 pm"] },
+      ]} />
+      <Reviews h={{ a: "Patients", b: "in Columbus" }} items={[
+        ["Booked at 8 am, seen by noon. With a sick toddler, that's everything.", "Kayla R.", "Clintonville"],
+        ["Dr. Bello has seen three generations of my family.", "James W.", "Linden"],
+        ["Bloodwork results were in the app the next day.", "Priya S.", "Northgate"],
+        ["Maria explained everything to my mom in Spanish. Thank you.", "Luis G.", "North Linden"],
+      ]} />
+      <Faq h={{ a: "Clinic", b: "questions" }} items={[
+        ["Which insurance do you take?", "Most plans, including Medicaid (CareSource, Molina) and Medicare."],
+        ["Can I be seen today?", "Usually. Book by 10 am for a same-day slot."],
+        ["Do you take new patients?", "Yes, all ages, from two weeks old."],
+        ["Is there parking?", "Free lot behind the building, and the #2 bus stops outside."],
+      ]} />
+      <Contact title={["Book a", "visit today"]} places={[["Clinic", "4720 N High St\nColumbus, OH 43214"], ["Open", "Mon–Fri 7:30–7\nSat 9–1"]]} fields={[["Name"], ["Phone", "tel"], ["Date of birth"]]} select={["Same-day sick visit", "Physical", "Child check-up", "Telehealth"]} button="Request a visit" done="We'll text you a time within the hour." legal="Northgate Family Clinic LLC" socials={["G", "FB", "IG"]} />
+    </Pro>
   );
 }

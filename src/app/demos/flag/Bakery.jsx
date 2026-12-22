@@ -2,19 +2,23 @@
 import { useEffect, useState } from "react";
 import "@fontsource-variable/outfit";
 import { img } from "../../work/data/photos";
-import { In, BackPill, ease } from "./kit";
+import { In, ease } from "./kit";
 import { glass, Float } from "./fx";
 import { motion } from "framer-motion";
+import { Pro, Marquee, Sec, Heading, Services, Story, Steps, Team, Plans, Prices, Bento, Cards, Gallery, Reviews, Faq, Contact } from "./pro";
 
 const C = { olive: "#6F6A3E", olive2: "#8A8453", cream: "#F3EEE2", ink: "#26241A", mustard: "#D9A93B" };
 const BAKES = [["Croissant", 7, "$4.50"], ["Pain au chocolat", 7.5, "$5"], ["Sourdough country loaf", 9, "$11"], ["Cardamom buns", 10.5, "$5.50"], ["Focaccia", 12, "$7"], ["Rye & seeds", 14, "$10"], ["Cookies, second batch", 15.5, "$3.75"]];
 
-export default function Bakery({ site }) {
+const T = { r: 22, frame: false, page: "#E9E2D0", paper: "#F3EEE2", ink: "#26241A", mute: "#77735E", soft: "#FFFCF4", line: "rgba(38,36,26,.13)", a: "#6F6A3E", a2: "#D9A93B", dark: "#26241A", hf: '"Outfit Variable", system-ui, sans-serif', hw: 700, up: false, ls: "-0.04em", lh: 0.95, bf: '"Outfit Variable", system-ui, sans-serif', navDark: true, panel: "radial-gradient(ellipse at 85% 0%, rgba(217,169,59,.35), transparent 55%), #6F6A3E" };
+
+function Top() {
   const [h, setH] = useState(null);
   useEffect(() => { const f = () => { const d = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })); setH(d.getHours() + d.getMinutes() / 60); }; f(); const i = setInterval(f, 60000); return () => clearInterval(i); }, []);
   const fmt = (x) => `${Math.floor(x) > 12 ? Math.floor(x) - 12 : Math.floor(x)}:${x % 1 ? "30" : "00"} ${x >= 12 ? "pm" : "am"}`;
-  return (
-    <div className="min-h-screen p-3 sm:p-6" style={{ background: C.mustard, fontFamily: '"Outfit Variable", system-ui, sans-serif', color: C.ink }}>
+return (
+<> (
+    <div className=" p-3 sm:p-6" style={{ background: C.mustard, fontFamily: '"Outfit Variable", system-ui, sans-serif', color: C.ink }}>
       <div className="mx-auto max-w-[1300px] overflow-hidden rounded-[28px]" style={{ background: C.cream }}>
         <header className="flex items-center justify-between px-5 py-4 text-[14px] sm:px-8"><nav className="flex gap-2"><a href="#top" className="rounded-full px-4 py-1.5 text-white" style={{ background: C.ink }}>Home</a><a href="#oven" className="hidden px-3 py-1.5 sm:inline">Today</a></nav><a href="#top" className="text-[22px] font-semibold tracking-tight">crumb & co.</a><a href="#visit" className="rounded-full px-4 py-1.5 shadow-sm" style={{ background: "#fff" }}>Pre-order</a></header>
         <section id="top" className="relative mx-3 mb-3 overflow-hidden rounded-[24px] px-5 pb-8 pt-10 text-white sm:mx-5 sm:px-10" style={{ background: `radial-gradient(ellipse at 50% 40%, ${C.olive2}, ${C.olive} 70%)` }}>
@@ -49,13 +53,43 @@ export default function Bakery({ site }) {
               <span className="rounded-full px-3 py-1 text-[12px] font-medium" style={out ? { background: C.olive, color: "#fff" } : soon ? { background: C.mustard } : { background: "rgba(38,36,26,.08)" }}>{out ? "Warm now" : soon ? "Soon" : "Later"}</span>
             </li>); })}</ol>
         </section>
+</div>
+</div></>
+  );
+}
 
-        <footer id="visit" className="grid gap-6 px-5 pb-10 sm:px-10 md:grid-cols-3">
-          {[["Find us", "412 Court St, Brooklyn NY 11231"], ["Hours", "Tue–Sun 7 am – 4 pm · sold out most days by 2"], ["Pre-order", "hello@crumbandco.nyc · (718) 852-4410"]].map(([t, d]) => <div key={t} className="rounded-[20px] p-6" style={{ background: "#fff" }}><p className="text-[13px] opacity-60">{t}</p><p className="mt-2 text-[17px]">{d}</p></div>)}
-          <p className="text-[12px] opacity-60 md:col-span-3">Concept project · Muhammad Bilal</p>
-        </footer>
-      </div>
-      <BackPill slug={site.slug} />
-    </div>
+export default function Bakery({ site }) {
+  return (
+    <Pro theme={T} site={site} nav={false}>
+      <Top />
+
+      <Marquee items={["Sourdough", "Cardamom buns", "Croissants", "Rye", "Seasonal tarts", "Coffee from Ember"]} />
+      <Prices h={{ a: "On the", b: "counter" }} note="Sourdough sells out by 11 on Saturdays — pre-order the night before." tabs={{
+        Bread: [["Country sourdough", "$9"], ["Seeded rye", "$10"], ["Baguette", "$4.50"], ["Focaccia slab", "$7"]],
+        Pastry: [["Butter croissant", "$4.75"], ["Cardamom bun", "$5"], ["Pain au chocolat", "$5.25"], ["Seasonal tart", "$6.50"]],
+        Coffee: [["Espresso", "$3.50"], ["Flat white", "$5"], ["Drip, refills free", "$3.75"]],
+      }} />
+      <Story h={{ a: "Flour, water,", b: "salt, time", sub: "Our sourdough ferments for 36 hours. The starter is from 2014 and has a name: Gus." }} img="1683771419613-0a608d8f5cf6" img2="1579005007697-75b2fe2c88e7" points={[["Organic flour from upstate", "Farmer Ground, Trumansburg NY."], ["Baked twice a day", "6 am and 1 pm. Warm loaves after lunch."], ["Nothing goes in the bin", "Day-olds go to the Greenpoint pantry at 7 pm."]]} stats={[["36 h", "ferment"], ["2014", "Gus the starter"], [{ to: 400 }, "loaves a day"]]} />
+      <Steps h={{ a: "A day", b: "at the bakery" }} items={[["3:30 am", "Shape", "Loaves out of the fridge, shaped, onto the peel."], ["6:00 am", "First bake", "Doors open at 7 with everything still warm."], ["1:00 pm", "Second bake", "Afternoon loaves and a second batch of buns."], ["7:00 pm", "Give away", "What's left goes to the pantry on Nassau Ave."]]} />
+      <Team h={{ a: "The", b: "bakers", cta: "Say hi to" }} items={[
+        { n: "Elsa Lindgren", r: "Founder · baker", y: "Swedish", k: "Brought her grandmother's cardamom bun recipe from Gothenburg.", id: "1780733058439-b8952315e59c", x: ["Bakes", "3:30 am"] },
+        { n: "Marco Diaz", r: "Head of bread", y: "since 2016", k: "Gus's caretaker. Feeds the starter twice a day.", id: "1761095596591-a56b0296c190", x: ["Ask about", "Rye"] },
+        { n: "June Park", r: "Pastry", y: "since 2020", k: "Laminates 40 kg of croissant dough a day.", id: "1764971591006-b6eb67a8f0cb", x: ["Seasonal", "Plum tart"] },
+      ]} />
+      <Gallery h={{ a: "This", b: "morning" }} handle="@crumbandco" ids={["1683771419613-0a608d8f5cf6", "1579005007697-75b2fe2c88e7", "1675005881989-9455fd3780c6", "1683771419613-0a608d8f5cf6", "1579005007697-75b2fe2c88e7", "1675005881989-9455fd3780c6", "1511537190424-bbbab87ac5eb", "1561986810-4f3ba2f46ceb"]} />
+      <Reviews h={{ a: "Greenpoint", b: "regulars" }} items={[
+        ["The cardamom bun is the best thing in Brooklyn under $5.", "Eater NY", "2025"],
+        ["I pre-order the sourdough every Friday night. Worth planning around.", "Dana R.", "Greenpoint"],
+        ["They give the day-olds to the pantry. Love this place.", "Matt S.", "Williamsburg"],
+        ["Warm loaves at 1 pm. Dangerous knowledge.", "Ines L.", "Greenpoint"],
+      ]} />
+      <Faq h={{ a: "Bakery", b: "questions" }} items={[
+        ["Can I pre-order?", "Yes, until 8 pm the night before. Pick up any time before noon."],
+        ["Do you have gluten-free?", "Not safely — there's flour in the air. We do a flourless chocolate cake."],
+        ["Do you do wholesale?", "For six cafés in Brooklyn. Message us about the waitlist."],
+        ["Dogs allowed?", "On the bench outside, with a water bowl."],
+      ]} />
+      <Contact title={["Pre-order", "tomorrow's loaf"]} places={[["Bakery", "180 Franklin St\nBrooklyn, NY 11222"], ["Open", "Wed–Sun 7–3"]]} fields={[["Name"], ["Phone", "tel"]]} select={["Country sourdough", "Seeded rye", "6 cardamom buns", "Croissant box"]} button="Pre-order" done="Your order will be on the shelf with your name." legal="Crumb & Co. Bakery LLC" socials={["IG", "G", "YP"]} />
+    </Pro>
   );
 }

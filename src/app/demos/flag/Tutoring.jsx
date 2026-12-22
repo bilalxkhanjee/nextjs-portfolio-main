@@ -1,10 +1,11 @@
 "use client";
 import { useState } from "react";
 import "@fontsource-variable/inter-tight";
-import { In, BackPill, ease } from "./kit";
+import { In, ease } from "./kit";
 import { Scene3D } from "../three";
 import { glass } from "./fx";
 import { motion, AnimatePresence } from "framer-motion";
+import { Pro, Marquee, Sec, Heading, Services, Story, Steps, Team, Plans, Prices, Bento, Cards, Gallery, Reviews, Faq, Contact } from "./pro";
 
 const C = { bg: "#0A0B12", ink: "#F2F1F6", mute: "rgba(242,241,246,.58)", line: "rgba(242,241,246,.12)" };
 const grain = { backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E\")" };
@@ -12,13 +13,16 @@ const grain = { backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://
 const SUBJ = { Maths: ["Ayesha K.", "Cambridge maths, 9 years teaching GCSE & A-level"], English: ["Tom R.", "Former head of English, Moseley School"], Science: ["Dr. Ravi P.", "PhD chemistry, examiner for AQA"], "11+": ["Grace O.", "Got 140 pupils into King Edward's grammar schools"] };
 const LEVELS = ["Year 5–6 / 11+", "GCSE", "A-level"];
 
-export default function Tutoring({ site }) {
+const T = { r: 22, frame: false, page: "#0A0B12", paper: "#0A0B12", ink: "#F2F1F6", mute: "rgba(242,241,246,.58)", soft: "#141623", line: "rgba(242,241,246,.12)", a: "#8B7CFF", a2: "#B9AEFF", dark: "#141623", on: "#0A0B12", hf: '"Inter Tight Variable", system-ui, sans-serif', hw: 600, up: false, ls: "-0.04em", lh: 0.98, bf: '"Inter Tight Variable", system-ui, sans-serif', darkPill: true, panel: "radial-gradient(ellipse at 85% 0%, rgba(139,124,255,.25), transparent 55%), #141623" };
+
+function Top() {
   const [s, setS] = useState("Maths");
   const [lv, setLv] = useState(1);
   const [mode, setMode] = useState("Online");
   const price = [32, 38, 46][lv] + (mode === "In person" ? 8 : 0);
-  return (
-    <div className="min-h-screen" style={{ background: C.bg, color: C.ink, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
+return (
+<> (
+    <div className="" style={{ background: C.bg, color: C.ink, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
       <section id="top" className="relative overflow-hidden">
         <div className="absolute inset-x-[-20%] top-[-30%] h-[90%] rounded-[50%] blur-[60px]" style={{ background: "conic-gradient(from 200deg at 50% 60%, #F4A07A, #7A3FA0, #1B2A6E, #0E7C86, #F4A07A)" }} />
         <div className="absolute inset-0 opacity-30 mix-blend-overlay" style={grain} />
@@ -62,8 +66,47 @@ export default function Tutoring({ site }) {
           </AnimatePresence>
         </div>
       </section>
-      <footer id="price" className="border-t px-5 py-8 text-[13px] sm:px-8" style={{ borderColor: C.line, color: C.mute }}><div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-3"><span>BrightMinds Tutoring Ltd · 0121 456 7720 · Ofsted-registered for under-8s</span><span>Concept project · Muhammad Bilal</span></div></footer>
-      <BackPill slug={site.slug} dark />
-    </div>
+</div></>
+  );
+}
+
+export default function Tutoring({ site }) {
+  return (
+    <Pro theme={T} site={site} nav={false}>
+      <Top />
+
+      <Marquee items={["GCSE Maths", "A-level Physics", "11+", "English", "Chemistry", "Online or in Edgbaston"]} />
+      <Bento h={{ a: "Results,", b: "not hours" }} items={[
+        { t: "Tutors who teach, not just know", d: "Every tutor is a qualified teacher or a recent top graduate we've trained.", img: "1515378960530-7c0da6231fb1" },
+        { t: "average grade improvement", v: "+1.6" },
+        { t: "students this year", v: { to: 640 } },
+        { t: "Parents see every session", d: "A two-line report after each lesson, and a call every half-term.", img: "1513258496099-48168024aec0" },
+        { t: "first session if it's not a fit", v: "Free" },
+      ]} />
+      <Steps h={{ a: "How it", b: "starts" }} items={[["15 min", "Call", "We talk about the subject, the exam board and the target."], ["48 h", "Match", "We pick a tutor and send you their profile first."], ["Week 1", "Trial", "First session free if it isn't the right fit."], ["Every week", "Report", "Two lines after each session. A call each half-term."]]} />
+      <Plans h={{ a: "Pricing", b: "per hour" }} items={[
+        { n: "GCSE", p: "£42", per: "/ hour", d: "Years 10–11.", f: ["Exam-board specific", "Past papers marked", "Weekly report"], cta: "Find a tutor" },
+        { n: "A-level", p: "£52", per: "/ hour", d: "Years 12–13.", f: ["Specialist tutors", "Coursework support", "UCAS advice"], hot: true, cta: "Find a tutor" },
+        { n: "11+", p: "£45", per: "/ hour", d: "Grammar school entry.", f: ["GL & CEM papers", "Mock exams each term", "Small groups available"], cta: "Find a tutor" },
+      ]} />
+      <Team h={{ a: "Tutors", b: "students like", cta: "Request" }} items={[
+        { n: "Priya Shah", r: "Maths & Further Maths", y: "PGCE · 9 yrs", k: "Head of maths at a Birmingham academy. Makes algebra feel obvious.", id: "1764971591006-b6eb67a8f0cb", x: ["Students", "41"] },
+        { n: "Tom Ellis", r: "Physics & Chemistry", y: "Oxford MPhys", k: "Explains with whiteboard diagrams. Patient with exam nerves.", id: "1600878459138-e1123b37cb30", x: ["Students", "28"] },
+        { n: "Amara Okeke", r: "English", y: "PGCE · 7 yrs", k: "Essays, poetry and the set texts nobody wants to read.", id: "1573497019940-1c28c88b4f3e", x: ["Students", "35"] },
+      ]} />
+      <Reviews h={{ a: "Parents", b: "and students" }} items={[
+        ["From a 4 to a 7 in GCSE Maths in eight months.", "Mrs Khan", "parent, Year 11"],
+        ["Tom made physics make sense. I'm doing it at uni now.", "Jacob R.", "A-level student"],
+        ["The weekly reports mean I actually know what's happening.", "Mr Adeyemi", "parent, Year 6"],
+        ["Passed the 11+ for King Edward's. Couldn't have done it without Priya.", "Aisha", "Year 6"],
+      ]} />
+      <Faq h={{ a: "Parent", b: "questions" }} items={[
+        ["Online or in person?", "Both. Our centre is in Edgbaston; online uses a shared whiteboard and recordings."],
+        ["Are tutors DBS-checked?", "Every tutor has an enhanced DBS check, renewed every three years."],
+        ["What if we don't get on with the tutor?", "Tell us. We'll match someone else, and that session is free."],
+        ["Is there a contract?", "No. Pay monthly, stop with two weeks' notice."],
+      ]} />
+      <Contact title={["Book a free", "15-minute call"]} places={[["Centre", "54 Hagley Road\nEdgbaston, Birmingham B16 8PE"], ["Open", "Mon–Fri 3:30–8\nSat 9–2"]]} fields={[["Parent's name"], ["Email", "email"]]} select={["GCSE", "A-level", "11+", "Primary"]} button="Book a call" done="We'll email you a time for the call." legal="BrightMinds Tutoring Ltd" socials={["FB", "IG", "G"]} />
+    </Pro>
   );
 }

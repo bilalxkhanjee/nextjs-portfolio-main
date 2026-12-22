@@ -2,9 +2,10 @@
 import { useState } from "react";
 import "@fontsource-variable/inter-tight";
 import { img } from "../../work/data/photos";
-import { In, BackPill, ease } from "./kit";
+import { In, ease } from "./kit";
 import { DepthHero, glass, Float } from "./fx";
 import { motion, AnimatePresence } from "framer-motion";
+import { Pro, Marquee, Sec, Heading, Services, Story, Steps, Team, Plans, Prices, Bento, Cards, Gallery, Reviews, Faq, Contact } from "./pro";
 
 const C = { blue: "#1F5FD6", ink: "#111318", mute: "#6B7080", bg: "#F4F5F7", white: "#FFFFFF", line: "rgba(17,19,24,.1)" };
 
@@ -15,11 +16,14 @@ const GOALS = {
   "Move without pain": { w: "8 weeks", s: "2 mobility + 2 strength", p: "AED 1,350 / month", d: "For desk backs and old knees. We work with your physio if you have one." },
 };
 
-export default function Coach({ site }) {
+const T = { r: 22, frame: false, page: "#F4F5F7", paper: "#F4F5F7", ink: "#111318", mute: "#6B7080", soft: "#FFFFFF", line: "rgba(17,19,24,.1)", a: "#1F5FD6", a2: "#7FB0FF", dark: "#111318", hf: '"Inter Tight Variable", system-ui, sans-serif', hw: 700, up: true, ls: "-0.04em", lh: 0.9, bf: '"Inter Tight Variable", system-ui, sans-serif', panel: "radial-gradient(ellipse at 85% 0%, rgba(31,95,214,.45), transparent 55%), #111318" };
+
+function Top() {
   const [g, setG] = useState("Get strong");
   const G = GOALS[g];
-  return (
-    <div className="min-h-screen" style={{ background: C.bg, color: C.ink, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
+return (
+<> (
+    <div className="" style={{ background: C.bg, color: C.ink, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
       <section className="p-3 sm:p-5">
         <div className="relative overflow-hidden rounded-[26px]">
           <DepthHero id="top" src={img("1605296867304-46d5465a13f1", 2200)} mask="radial-gradient(ellipse 22% 55% at 55% 55%, black 60%, transparent 72%)" className="h-[88svh] min-h-[600px]" textClass="top-[12%] px-4" overlay="linear-gradient(180deg, rgba(31,95,214,.45), rgba(31,95,214,.15) 50%, rgba(17,19,24,.5))">
@@ -50,8 +54,36 @@ export default function Coach({ site }) {
           </AnimatePresence>
         </div>
       </section>
-      <footer className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-3 px-5 pb-10 text-[13px] sm:px-8" style={{ color: C.mute }}><span>Coach Rio Fitness · Warehouse 14, Al Quoz 1, Dubai · +971 50 418 2290</span><span>Concept project · Muhammad Bilal</span></footer>
-      <BackPill slug={site.slug} />
-    </div>
+</div></>
+  );
+}
+
+export default function Coach({ site }) {
+  return (
+    <Pro theme={T} site={site} nav={false}>
+      <Top />
+
+      <Marquee items={["Strength", "Fat loss", "Hyrox prep", "Mobility", "Nutrition", "Dubai Marina"]} />
+      <Story h={{ a: "Coaching that", b: "fits a real week", sub: "Most of my clients work 60-hour weeks in DIFC. Three 50-minute sessions and a food plan you'll actually follow." }} img="1605296867304-46d5465a13f1" img2="1761839258420-5c3e2f2e2a74" points={[["Programs written for you", "Not a PDF from a template. Updated every four weeks."], ["Check-ins on WhatsApp", "Photos of meals, sleep and steps. Replies the same day."], ["Measured progress", "Strength, body fat and a photo every month."]]} stats={[[{ to: 312 }, "clients"], ["8 yrs", "coaching"], ["4.9", "rating"]]} />
+      <Steps h={{ a: "Your first", b: "month" }} items={[["Day 1", "Assessment", "Movement screen, strength tests, InBody scan."], ["Week 1", "Plan", "A training and food plan around your calendar."], ["Weeks 2–4", "Train", "Three sessions a week, form first, then load."], ["Day 30", "Review", "Numbers compared. Plan adjusted."]]} />
+      <Team h={{ a: "Coach", b: "Rio and team", cta: "Train with" }} items={[
+        { n: "Rio Santos", r: "Head coach", y: "CSCS · 8 yrs", k: "Ex-Brazilian national rower. Strength first, everything else follows.", id: "1605296867304-46d5465a13f1", x: ["Gym", "Dubai Marina"] },
+        { n: "Layla Haddad", r: "Nutrition", y: "Dietitian", k: "Food plans that survive brunches and business lunches.", id: "1701096374092-bb70915fdc5c", x: ["Check-ins", "WhatsApp"] },
+        { n: "Omar Farouk", r: "Hyrox & conditioning", y: "Hyrox elite", k: "Prepares clients for their first Hyrox. Sleds and wall balls.", id: "1771594836586-837aa05be563", x: ["Gym", "JLT"] },
+      ]} />
+      <Reviews h={{ a: "Clients,", b: "twelve weeks in" }} items={[
+        ["Down 9 kg and deadlifting 140. In a 60-hour-week job.", "James P.", "DIFC"],
+        ["First Hyrox finished in 1:24. Omar's plan was spot on.", "Sara M.", "JLT"],
+        ["The WhatsApp check-ins kept me honest.", "Ahmed K.", "Downtown"],
+        ["Rio fixed my squat in one session. No more back pain.", "Nina R.", "Marina"],
+      ]} />
+      <Faq h={{ a: "Training", b: "questions" }} items={[
+        ["Where do we train?", "Private gym in Dubai Marina, or your building's gym if it has a rack."],
+        ["Do I need to be fit already?", "No. Half my clients haven't trained in years."],
+        ["Is there a contract?", "Monthly. Cancel with two weeks' notice."],
+        ["Do you do online coaching?", "Yes — program, food plan and weekly video check-ins."],
+      ]} />
+      <Contact title={["Book a free", "assessment"]} places={[["Gym", "Marina Gate 2, Level 3\nDubai Marina"], ["Hours", "Sun–Fri 6 am – 9 pm"]]} fields={[["Name"], ["WhatsApp", "tel"]]} select={["Get strong", "Lose fat", "Hyrox", "Online coaching"]} button="Book assessment" done="Rio will message you on WhatsApp today." legal="Coach Rio Fitness FZ-LLC" socials={["IG", "YT", "WA"]} />
+    </Pro>
   );
 }

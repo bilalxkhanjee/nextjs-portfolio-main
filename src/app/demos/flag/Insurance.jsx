@@ -2,13 +2,16 @@
 import { useState } from "react";
 import "@fontsource-variable/inter-tight";
 import { img } from "../../work/data/photos";
-import { In, BackPill, ease } from "./kit";
+import { In, ease } from "./kit";
 import { glass } from "./fx";
 import { motion, AnimatePresence } from "framer-motion";
+import { Pro, Marquee, Sec, Heading, Services, Story, Steps, Team, Plans, Prices, Bento, Cards, Gallery, Reviews, Faq, Contact } from "./pro";
 
 const C = { navy: "#060B1E", blue: "#2346D8", ink: "#0F1222", mute: "#6A6F82", paper: "#EEEFF2", line: "rgba(15,18,34,.1)" };
 
-export default function Insurance({ site }) {
+const T = { r: 22, frame: false, page: "#EEEFF2", paper: "#EEEFF2", ink: "#0F1222", mute: "#6A6F82", soft: "#FFFFFF", line: "rgba(15,18,34,.1)", a: "#2346D8", a2: "#8EA3FF", dark: "#060B1E", hf: '"Inter Tight Variable", system-ui, sans-serif', hw: 700, up: false, ls: "-0.045em", lh: 0.95, bf: '"Inter Tight Variable", system-ui, sans-serif', panel: "radial-gradient(ellipse at 85% 0%, rgba(35,70,216,.5), transparent 55%), #060B1E" };
+
+function Top() {
   const [home, setHome] = useState(380000);
   const [roof, setRoof] = useState(1);
   const [flood, setFlood] = useState(true);
@@ -16,8 +19,9 @@ export default function Insurance({ site }) {
   const base = home * 0.0068 * [1.25, 1, 0.82][roof] * [1.12, 1, 0.9][ded];
   const flo = flood ? 690 : 0;
   const yr = Math.round(base + flo);
-  return (
-    <div className="min-h-screen" style={{ background: C.navy, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
+return (
+<> (
+    <div className="" style={{ background: C.navy, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
       <div className="mx-auto max-w-[1300px] px-3 pt-4 sm:px-6">
         <section id="top" className="relative overflow-hidden rounded-t-[28px] text-white" style={{ minHeight: 600 }}>
           <img src={img("1497366754035-f200968a6e72", 2200)} alt="ShieldWise claims team in the Tampa office" className="absolute inset-0 h-full w-full object-cover" style={{ filter: "brightness(.5) saturate(.8) hue-rotate(10deg)" }} />
@@ -53,11 +57,43 @@ export default function Insurance({ site }) {
             </div>
           </div>
           <div id="claims" className="mt-20 grid gap-4 md:grid-cols-3">{[["24/7 claims line", "A licensed adjuster answers. (813) 550-7720"], ["Storm crew", "Tarps and water extraction within 48 hours of landfall"], ["Licensed in Florida", "Agency licence L088214 · rated A by Demotech"]].map(([t, d]) => <div key={t} className="rounded-[20px] p-6 text-white" style={{ background: C.navy }}><p className="text-[19px] font-medium">{t}</p><p className="mt-2 text-[14px] opacity-70">{d}</p></div>)}</div>
-          <p className="mt-10 flex flex-wrap justify-between gap-3 text-[12px]" style={{ color: C.mute }}><span>ShieldWise Insurance Agency · 400 N Ashley Dr, Tampa FL 33602</span><span>Concept project · Muhammad Bilal</span></p>
-        </section>
-      </div>
-      <div className="h-6" />
-      <BackPill slug={site.slug} />
-    </div>
+</section>
+</div>
+</div></>
+  );
+}
+
+export default function Insurance({ site }) {
+  return (
+    <Pro theme={T} site={site} nav={false}>
+      <Top />
+
+      <Marquee items={["Homeowners", "Flood", "Wind & hurricane", "Auto", "Umbrella", "Condo", "Tampa Bay"]} />
+      <Services v="light" h={{ a: "Cover for", b: "Florida life" }} items={[
+        { t: "Homeowners", d: "From 18 carriers, including the ones still writing new policies in Florida.", p: "Quote in 24 h" },
+        { t: "Flood", d: "NFIP and private flood. Often cheaper than you'd think outside zone AE.", p: "From $480 / yr" },
+        { t: "Auto", d: "Bundle with home for 12–18% off.", p: "Bundle discount" },
+        { t: "Umbrella", d: "An extra $1M of liability for about $25 a month.", p: "From $290 / yr" },
+      ]} />
+      <Steps h={{ a: "After a", b: "storm" }} items={[["Hour 1", "Stay safe", "Photos only when it's safe to go outside."], ["Day 1", "Call us", "We open the claim with you, not a call centre."], ["Week 1", "Adjuster", "We're on the phone when the adjuster visits."], ["Paid", "Repair", "We check the settlement against your policy, line by line."]]} />
+      <Team h={{ a: "Agents who", b: "pick up", cta: "Call" }} items={[
+        { n: "Carla Mendes", r: "Owner · licensed agent", y: "FL 2-20 #W184412", k: "Twenty years in Tampa, through Irma, Ian and Milton.", id: "1585240975858-7264fd020798", x: ["Speaks", "EN · ES · PT"] },
+        { n: "Derek Lyons", r: "Claims advocate", y: "ex-adjuster", k: "Used to work for an insurer. Now works for you.", id: "1600878459138-e1123b37cb30", x: ["Claims", "1,900 handled"] },
+        { n: "Jas Patel", r: "Personal lines", y: "FL 2-20", k: "Home and auto bundles. Shops 18 carriers every renewal.", id: "1764971591006-b6eb67a8f0cb", x: ["Renewals", "Re-shopped yearly"] },
+      ]} />
+      <Reviews h={{ a: "Clients", b: "after Milton" }} items={[
+        ["Derek was on the call with the adjuster. Our claim was paid in 19 days.", "The Ortiz family", "South Tampa"],
+        ["They re-shopped our renewal and saved $1,400.", "Ken & Jo", "Brandon"],
+        ["Carla answered her cell during the storm. Who does that?", "Maria L.", "Westchase"],
+        ["Flood cover was half what I expected.", "Tom B.", "Seminole Heights"],
+      ]} />
+      <Faq h={{ a: "Insurance", b: "questions" }} items={[
+        ["Do I need flood insurance?", "Homeowners insurance never covers flood. If you're near water, yes — even outside a flood zone."],
+        ["What's a hurricane deductible?", "A separate deductible, usually 2–5% of your dwelling cover, for named storms."],
+        ["Why did my premium go up?", "Reinsurance costs rose across Florida. We re-shop every renewal to soften it."],
+        ["Do you charge a fee?", "No. Carriers pay us. You pay the same as going direct, or less."],
+      ]} />
+      <Contact title={["Get a quote", "in 24 hours"]} places={[["Office", "3001 N Rocky Point Dr E\nTampa, FL 33607"], ["Call", "(813) 555-0144\nStorm line 24/7"]]} fields={[["Name"], ["Phone", "tel"], ["Home address"]]} select={["Home", "Home + auto", "Flood only", "Condo"]} button="Get my quote" done="Jas will email your options within 24 hours." legal="Shieldwise Insurance Agency LLC · FL agency #L118290" socials={["G", "FB", "in"]} />
+    </Pro>
   );
 }

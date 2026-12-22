@@ -2,10 +2,11 @@
 import { useState } from "react";
 import "@fontsource/anton/400.css";
 import "@fontsource-variable/dm-sans";
-import { img } from "../../work/data/photos";
-import { In, BackPill, ease } from "./kit";
-import { glass } from "./fx";
 import { motion, AnimatePresence } from "framer-motion";
+import { img } from "../../work/data/photos";
+import { In } from "./kit";
+import { glass } from "./fx";
+import { Pro, Marquee, Cards, Story, Steps, Team, Gallery, Reviews, Faq, Contact } from "./pro";
 
 const C = { brown: "#2A1609", cream: "#FFF4E2", orange: "#FF6B1A", mute: "rgba(255,244,226,.65)" };
 const display = { fontFamily: '"Anton", Impact, sans-serif', textTransform: "uppercase" };
@@ -29,22 +30,21 @@ function Layer({ k, w = 260 }) {
   return <svg viewBox={`0 0 300 ${L.h + 4}`} className="block w-full"><rect x={x0 - 6} y="2" width={w + 12} height={L.h} rx={L.h / 2} fill={L.col} /><rect x={x0 + 10} y="6" width={w - 20} height="3" rx="1.5" fill="#7A4326" /></svg>;
 }
 
-export default function Burger({ site }) {
+const T = {
+  page: "linear-gradient(135deg,#FF7A1A,#FFB02E)", paper: "#2A1609", ink: "#FFF4E2", mute: "rgba(255,244,226,.65)", soft: "#3A2012", line: "rgba(255,244,226,.12)",
+  a: "#FF6B1A", a2: "#FFB02E", dark: "#1C0E05", on: "#2A1609", hf: '"Anton", Impact, sans-serif', hw: 400, ls: "0", lh: 0.86,
+  bf: '"DM Sans Variable", system-ui, sans-serif', r: 26, darkPill: true, btnDark: true, star: "✸",
+  panel: "radial-gradient(ellipse at 50% 0%, #5A2E17, #1C0E05 70%)",
+};
+
+function BuilderHero() {
   const [stack, setStack] = useState(["patty", "cheese", "patty", "cheese", "pickles", "onion"]);
   const price = 6 + stack.reduce((s, k) => s + LAYERS[k].p, 0);
   const kcal = 330 + stack.reduce((s, k) => s + LAYERS[k].kcal, 0);
   const add = (k) => stack.length < 10 && setStack([...stack, k]);
   return (
-    <div className="min-h-screen p-3 sm:p-6" style={{ background: "linear-gradient(135deg,#FF7A1A,#FFB02E)", fontFamily: '"DM Sans Variable", system-ui, sans-serif' }}>
-      <div className="overflow-hidden rounded-[30px]" style={{ background: "radial-gradient(ellipse at 50% 20%, #5A2E17, #2A1609 70%)", color: C.cream, boxShadow: "0 40px 100px -40px rgba(80,30,0,.8)" }}>
-        <header className="flex items-center justify-between px-5 py-5 sm:px-10">
-          <a href="#top" className="text-[26px] leading-none" style={display}>Stack<span style={{ color: C.orange }}>&</span>Smash</a>
-          <nav className="hidden rounded-full px-2 py-1.5 text-[14px] md:flex" style={glass(true)}>{["Build", "Menu", "Find us"].map((x) => <a key={x} href={`#${x === "Find us" ? "visit" : x.toLowerCase()}`} className="rounded-full px-4 py-1">{x}</a>)}</nav>
-          <a href="#build" className="rounded-full px-5 py-2.5 text-[14px] font-medium" style={{ background: C.orange, color: C.brown }}>Order pickup</a>
-        </header>
-
-        {/* builder hero — signature */}
-        <section id="build" className="grid items-center gap-8 px-5 pb-16 pt-4 sm:px-10 lg:grid-cols-[1fr_1.1fr_.9fr]">
+    <div id="top" className="pt-24" style={{ background: "radial-gradient(ellipse at 50% 20%, #5A2E17, #2A1609 70%)", color: C.cream }}>
+      <section id="build" className="grid items-center gap-8 px-5 pb-16 pt-4 sm:px-10 lg:grid-cols-[1fr_1.1fr_.9fr]">
           <div>
             <In><h1 className="text-[16vw] leading-[0.86] sm:text-[96px] lg:text-[104px]" style={display}>Stack it<br />how you<br /><span style={{ color: C.orange }}>like it.</span></h1></In>
             <p className="mt-5 max-w-sm text-[16px]" style={{ color: C.mute }}>Two ounces of brisket-and-chuck, smashed on a 550° flat-top until the edges go lacy. Potato bun from Slow Dough down the road.</p>
@@ -68,19 +68,41 @@ export default function Burger({ site }) {
             </div>
           </div>
         </section>
-
-        <section id="menu" className="grid gap-4 px-5 pb-16 sm:px-10 md:grid-cols-3">
-          {[["The Double", "Two patties, American, pickles, onion, smash sauce", "$11", "1568901346375-23c9450c58cd"], ["Hot Mess", "Pepper jack, jalapeños, chipotle mayo, crispy shallots", "$13", "1572802419224-296b0aeee0d9"], ["The Gardener", "Smashed mushroom & black bean patty, vegan cheese", "$11", "1571091718767-18b5b1457add"]].map(([n, d, p, ph], i) => (
-            <In key={n} d={i * 0.06}><div className="relative overflow-hidden rounded-[24px]"><img src={img(ph, 900)} alt={n} className="aspect-[4/3] w-full object-cover" /><div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3 rounded-[18px] p-4" style={glass(true)}><div><p className="text-[26px] leading-none" style={display}>{n}</p><p className="mt-1 text-[13px]" style={{ color: C.mute }}>{d}</p></div><p className="text-[24px]" style={display}>{p}</p></div></div></In>
-          ))}
-        </section>
-
-        <footer id="visit" className="flex flex-wrap items-end justify-between gap-6 border-t px-5 py-10 sm:px-10" style={{ borderColor: "rgba(255,244,226,.12)" }}>
-          <p className="text-[15px]" style={{ color: C.mute }}>1919 Westheimer Rd, Houston TX 77098 · daily 11 am – 11 pm, Fri & Sat till 2 am<br />(713) 529-0420 · Concept project by Muhammad Bilal</p>
-          <p className="text-[64px] leading-none sm:text-[96px]" style={display}>Smash.</p>
-        </footer>
-      </div>
-      <BackPill slug={site.slug} />
     </div>
+  );
+}
+
+export default function Burger({ site }) {
+  return (
+    <Pro theme={T} site={site} brand={<span style={display}>Stack<span style={{ color: "#FF6B1A" }}>&amp;</span>Smash</span>} nav={[["Build", "#build"], ["Menu", "#menu"], ["How we smash", "#process"], ["Find us", "#book"]]} cta="Order pickup">
+      <BuilderHero />
+      <Marquee items={["Smash burgers", "Brisket & chuck", "550° flat-top", "Slow Dough buns", "Hand-cut fries", "Shakes", "Open till 2 am"]} dark />
+      <Cards id="menu" h={{ a: "The", b: "regulars", sub: "Or build your own above. Every burger can go double." }} items={[
+        { t: "The Double", s: "Two patties, American, pickles, onion, smash sauce · $11", id: "1568901346375-23c9450c58cd", tag: "Bestseller" },
+        { t: "Hot Mess", s: "Pepper jack, jalapeños, chipotle mayo, crispy shallots · $13", id: "1572802419224-296b0aeee0d9", tag: "Spicy" },
+        { t: "The Gardener", s: "Smashed mushroom & black bean patty, vegan cheese · $12", id: "1757834787931-ddd70f3379a5", tag: "Vegan" },
+      ]} />
+      <Steps id="process" h={{ a: "Ninety seconds", b: "a side" }} items={[["6 am", "Grind", "Brisket and chuck, 70/30, ground fresh every morning."], ["Order in", "Smash", "A 2 oz ball, smashed flat with a steel press on a 550° griddle."], ["90 sec", "Flip", "Edges lacy and crisp. American cheese goes on, lid goes over."], ["12 min", "Out", "On a toasted Slow Dough potato bun. In a box, with fries."]]} />
+      <Story h={{ a: "Two brothers,", b: "one flat-top", sub: "Marcus and Dre Wallace started Stack & Smash from a food truck outside the Menil in 2019. The truck is retired; the flat-top came with them." }} img="1571091718767-18b5b1457add" img2="1568901346375-23c9450c58cd" stats={[["2019", "food truck"], ["550°", "flat-top"], [{ to: 1400 }, "burgers on a Saturday"]]} />
+      <Team h={{ a: "Behind", b: "the griddle", cta: "Say hi to" }} items={[
+        { n: "Marcus Wallace", r: "Co-founder · grill", y: "since 2019", k: "Smashes every burger on Friday nights. Will tell you about the beef blend.", id: "1771594836586-837aa05be563", x: ["On the grill", "Thu–Sat nights"] },
+        { n: "Dre Wallace", r: "Co-founder · front", y: "since 2019", k: "Runs the counter and the late-night crowd.", id: "1747832512459-5566e6d0ee5a", x: ["Ask him about", "Hot Mess"] },
+        { n: "Lupe Garza", r: "Kitchen manager", y: "since 2021", k: "Hand-cuts 200 lb of fries a day. Makes the smash sauce.", id: "1609371497456-3a55a205d5eb", x: ["Secret", "Smash sauce"] },
+      ]} />
+      <Gallery h={{ a: "Fresh off", b: "the flat-top" }} handle="@stackandsmash" ids={["1568901346375-23c9450c58cd", "1572802419224-296b0aeee0d9", "1757834787931-ddd70f3379a5", "1571091718767-18b5b1457add", "1568901346375-23c9450c58cd", "1572802419224-296b0aeee0d9", "1757834787931-ddd70f3379a5", "1571091718767-18b5b1457add"]} />
+      <Reviews h={{ a: "Houston", b: "says" }} items={[
+        ["The edges on the Double are like lace. Best smash burger in Houston.", "Houston Chronicle", "2025"],
+        ["Built a 9-layer monster at 1 am. No regrets.", "Jordan T.", "Montrose"],
+        ["The Gardener is the first veggie burger my husband finished.", "Ana P.", "Heights"],
+        ["Ready in 12 minutes like it said. Every time.", "Kev R.", "Midtown"],
+      ]} />
+      <Faq h={{ a: "Quick", b: "answers" }} items={[
+        ["Do you deliver?", "Through Uber Eats within 3 miles. Pickup is cheaper and hotter."],
+        ["Is the beef halal?", "Not currently. The Gardener is vegan and cooked on a separate griddle."],
+        ["Gluten-free?", "Lettuce wrap on any burger. Fries are fried in a dedicated fryer."],
+        ["Can we book for a party?", "Groups of 10+ can reserve the back patio. Message us."],
+      ]} />
+      <Contact title={["Hungry?", "Come through."]} places={[["Find us", "1919 Westheimer Rd\nHouston, TX 77098"], ["Open", "Daily 11 am – 11 pm\nFri & Sat till 2 am"]]} fields={[["Name"], ["Phone", "tel"]]} select={["Pickup order", "Patio for 10+", "Catering"]} button="Send" done="We'll text when it's ready." legal="Stack & Smash LLC · (713) 529-0420" socials={["IG", "TT", "G"]} />
+    </Pro>
   );
 }

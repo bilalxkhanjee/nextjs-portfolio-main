@@ -3,13 +3,16 @@ import { useState } from "react";
 import "@fontsource/bebas-neue/400.css";
 import "@fontsource-variable/inter-tight";
 import { img } from "../../work/data/photos";
-import { In, BackPill, ease } from "./kit";
+import { In, ease } from "./kit";
 import { motion, AnimatePresence } from "framer-motion";
+import { Pro, Marquee, Sec, Heading, Services, Story, Steps, Team, Plans, Prices, Bento, Cards, Gallery, Reviews, Faq, Contact } from "./pro";
 
 const C = { bg: "#111214", ink: "#EDEDEA", mute: "rgba(237,237,234,.55)", line: "rgba(237,237,234,.14)", gold: "#C9A46A" };
 const tall = { fontFamily: '"Bebas Neue", Impact, sans-serif', letterSpacing: "0.02em" };
 
-export default function Mortgage({ site }) {
+const T = { r: 22, frame: false, page: "#111214", paper: "#111214", ink: "#EDEDEA", mute: "rgba(237,237,234,.55)", soft: "#1B1C1F", line: "rgba(237,237,234,.14)", a: "#C9A46A", a2: "#C9A46A", dark: "#1B1C1F", on: "#111214", hf: '"Bebas Neue", Impact, sans-serif', hw: 400, up: true, ls: "0.01em", lh: 0.86, bf: '"Inter Tight Variable", system-ui, sans-serif', darkPill: true, btnDark: true, panel: "radial-gradient(ellipse at 85% 0%, rgba(201,164,106,.25), transparent 55%), #1B1C1F" };
+
+function Top() {
   const [price, setPrice] = useState(420000);
   const [down, setDown] = useState(10);
   const [score, setScore] = useState(1);
@@ -19,8 +22,9 @@ export default function Mortgage({ site }) {
   const pi = (loan * r) / (1 - Math.pow(1 + r, -n));
   const tax = (price * 0.0105) / 12, ins = 140, pmi = down < 20 ? (loan * 0.006) / 12 : 0;
   const total = Math.round(pi + tax + ins + pmi);
-  return (
-    <div className="min-h-screen" style={{ background: C.bg, color: C.ink, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
+return (
+<> (
+    <div className="" style={{ background: C.bg, color: C.ink, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
       <section id="top" className="relative min-h-[100svh] overflow-hidden">
         <motion.img initial={{ scale: 1.15 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease }} src={img("1613490493576-7fde63acd811", 2400)} alt="A new home in Myers Park at dusk" className="absolute inset-0 h-full w-full object-cover" style={{ filter: "brightness(.55) contrast(1.1) saturate(.8)" }} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(17,18,20,.85) 20%, transparent 70%)" }} />
@@ -53,12 +57,42 @@ export default function Mortgage({ site }) {
           </div>
         </div>
       </section>
+</div></>
+  );
+}
 
-      <section id="steps" className="mx-auto grid max-w-[1340px] gap-px px-5 pb-24 sm:px-10 md:grid-cols-3" style={{ background: C.line }}>
-        {[["01", "Pre-approval", "24 hours, soft credit check. A letter you can hand to a seller."], ["02", "Rate shopping", "We compare 40 lenders and show you the top three, side by side."], ["03", "Closing", "28 days on average. We're on the phone the morning you sign."]].map(([n, t, d]) => <div key={n} className="p-8" style={{ background: C.bg }}><p className="text-[13px]" style={{ color: C.gold }}>{n}</p><p className="mt-4 text-[44px] uppercase leading-none" style={tall}>{t}</p><p className="mt-3 text-[15px]" style={{ color: C.mute }}>{d}</p></div>)}
-      </section>
-      <footer id="team" className="border-t" style={{ borderColor: C.line }}><div className="mx-auto flex max-w-[1340px] flex-wrap justify-between gap-4 px-5 py-8 text-[12px] uppercase tracking-[0.15em] sm:px-10" style={{ color: C.mute }}><span>ClearPath Mortgage LLC · 101 N Tryon St, Charlotte NC · NMLS #1984220 · Equal Housing Lender</span><span>Concept project · Muhammad Bilal</span></div></footer>
-      <BackPill slug={site.slug} dark />
-    </div>
+export default function Mortgage({ site }) {
+  return (
+    <Pro theme={T} site={site} nav={false}>
+      <Top />
+
+      <Marquee items={["First-time buyers", "Refinance", "VA loans", "FHA", "Jumbo", "Self-employed", "Charlotte"]} dark />
+      <Steps id="process" h={{ a: "Keys in", b: "five steps" }} items={[["Day 1", "Talk", "A 20-minute call. Plain English, no credit pull."], ["Day 2", "Pre-approval", "A letter you can show sellers, usually the next day."], ["Offer", "Lock", "We compare 30 lenders and lock the best rate."], ["30 days", "Close", "We chase the paperwork. You get the keys."]]} />
+      <Bento h={{ a: "Why a broker,", b: "not a bank" }} items={[
+        { t: "30 lenders, one application", d: "Banks offer their own rate. We shop yours.", img: "1497366754035-f200968a6e72" },
+        { t: "average closing time", v: "26 days" },
+        { t: "saved vs. bank offers, on average", v: "$11k" },
+        { t: "Text us your questions", d: "A real loan officer replies, usually within the hour.", img: "1573164574572-cb89e39749b4" },
+        { t: "families housed since 2015", v: { to: 2400 } },
+      ]} />
+      <Team h={{ a: "Loan officers", b: "with NMLS numbers", cta: "Talk to" }} items={[
+        { n: "Danielle Brooks", r: "Founder", y: "NMLS #1184025", k: "First-time buyers. Turns jargon into a one-page plan.", id: "1585240975858-7264fd020798", x: ["Loans closed", "1,100+"] },
+        { n: "Andre Watkins", r: "VA & FHA specialist", y: "NMLS #1622931", k: "Army veteran. VA loans are his whole thing.", id: "1600878459138-e1123b37cb30", x: ["Loans closed", "640"] },
+        { n: "Mei Lin", r: "Self-employed & jumbo", y: "NMLS #1901184", k: "Bank-statement loans for founders and freelancers.", id: "1609436132311-e4b0c9370469", x: ["Loans closed", "420"] },
+      ]} />
+      <Reviews h={{ a: "Homeowners", b: "now" }} items={[
+        ["Danielle explained everything on one page. We closed in 24 days.", "The Harpers", "first home"],
+        ["Andre got our VA loan through when the bank said no.", "Sgt. Lewis", "VA loan"],
+        ["Saved 0.4% versus our bank. That's $31,000 over the loan.", "Ravi & Neha", "refinance"],
+        ["Self-employed and they made it easy.", "Jess T.", "bank-statement loan"],
+      ]} />
+      <Faq h={{ a: "Mortgage", b: "questions" }} items={[
+        ["Does a pre-approval hurt my credit?", "One soft pull for pre-approval. A hard pull only when you apply for a specific home."],
+        ["How much do I need for a down payment?", "From 0% (VA), 3.5% (FHA) or 3% (conventional). We'll show you the trade-offs."],
+        ["What do you charge?", "Usually nothing — the lender pays us. If not, it's on the first page of your estimate."],
+        ["Can you help if I'm self-employed?", "Yes, with bank-statement loans. Two years of statements, no tax returns."],
+      ]} />
+      <Contact title={["Get pre-approved", "this week"]} places={[["Office", "525 N Tryon St, Suite 1600\nCharlotte, NC 28202"], ["Call", "(704) 555-0190\nMon–Sat 8–7"]]} fields={[["Name"], ["Phone", "tel"]]} select={["Buying my first home", "Moving home", "Refinance", "VA loan"]} button="Start pre-approval" done="A loan officer will call within the hour." legal="ClearPath Mortgage LLC · NMLS #2041190 · Equal housing lender" socials={["in", "FB", "G"]} />
+    </Pro>
   );
 }

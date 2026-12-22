@@ -4,21 +4,25 @@ import "@fontsource/bodoni-moda/400.css";
 import "@fontsource/bodoni-moda/400-italic.css";
 import "@fontsource-variable/dm-sans";
 import { img } from "../../work/data/photos";
-import { In, BackPill, ease } from "./kit";
+import { In, ease } from "./kit";
 import { glass, Float } from "./fx";
 import { motion, AnimatePresence } from "framer-motion";
+import { Pro, Marquee, Sec, Heading, Services, Story, Steps, Team, Plans, Prices, Bento, Cards, Gallery, Reviews, Faq, Contact } from "./pro";
 
 const SHADES = [["Cherry Cola", "#7A1022", "#F3D9DC"], ["Butter", "#F2D27A", "#2C2410"], ["Sage Milk", "#A9B9A0", "#1F271C"], ["Ballet", "#E9C2C4", "#3A2224"], ["Midnight", "#1C2140", "#E3E6F5"], ["Tangerine", "#F07A2E", "#2B1405"]];
 const SERVICES = [["Gel manicure", 55, 60], ["Builder gel (BIAB)", 70, 75], ["Classic pedicure", 50, 50], ["Nail art, per nail", 5, 5], ["Gel removal", 15, 15]];
 const serif = { fontFamily: '"Bodoni Moda", Didot, serif' };
 
-export default function Nails({ site }) {
+const T = { r: 22, frame: false, page: "#F6EEE9", paper: "#F6EEE9", ink: "#2A1F1E", mute: "#85706B", soft: "#FFFFFF", line: "rgba(42,31,30,.12)", a: "#7A1022", a2: "#E9C2C4", dark: "#2A1F1E", hf: '"Bodoni Moda", Didot, serif', hw: 400, up: false, ls: "-0.02em", lh: 0.92, bf: '"DM Sans Variable", system-ui, sans-serif', em: true, hl: "#7A1022", panel: "radial-gradient(ellipse at 85% 0%, rgba(233,194,196,.35), transparent 55%), #2A1F1E" };
+
+function Top() {
   const [s, setS] = useState(0);
   const [pick, setPick] = useState([0]);
   const [name, col, fg] = SHADES[s];
   const total = pick.reduce((a, i) => a + SERVICES[i][1], 0), mins = pick.reduce((a, i) => a + SERVICES[i][2], 0);
-  return (
-    <motion.div className="min-h-screen" animate={{ backgroundColor: col }} transition={{ duration: 0.8 }} style={{ fontFamily: '"DM Sans Variable", system-ui, sans-serif' }}>
+return (
+<> (
+    <motion.div className="" animate={{ backgroundColor: col }} transition={{ duration: 0.8 }} style={{ fontFamily: '"DM Sans Variable", system-ui, sans-serif' }}>
       <motion.div animate={{ color: fg }} transition={{ duration: 0.8 }}>
         <header className="mx-auto flex max-w-[1300px] items-center justify-between px-5 py-6 sm:px-10"><a href="#top" className="text-[26px] italic" style={serif}>Polished</a><nav className="hidden gap-8 text-[14px] md:flex"><a href="#book">Services</a><a href="#book">Book</a></nav><a href="#book" className="rounded-full px-5 py-2.5 text-[14px]" style={glass(fg !== "#2C2410" && fg !== "#1F271C" && fg !== "#3A2224" && fg !== "#2B1405")}>Book online</a></header>
         <section id="top" className="mx-auto grid max-w-[1300px] items-center gap-8 px-5 pb-16 sm:px-10 lg:grid-cols-[1.1fr_1fr]">
@@ -56,8 +60,37 @@ export default function Nails({ site }) {
           </div>
           <p className="mt-8 flex flex-wrap justify-between gap-3 text-[13px] opacity-70"><span>Polished Nail Studio · 712 Queen St W, Toronto ON M6J 1E8 · (416) 703-2280</span><span>Concept project · Muhammad Bilal</span></p>
         </section>
-      </motion.div>
-      <BackPill slug={site.slug} />
-    </motion.div>
+</motion.div>
+</motion.div></>
+  );
+}
+
+export default function Nails({ site }) {
+  return (
+    <Pro theme={T} site={site} nav={false}>
+      <Top />
+
+      <Marquee items={["Gel manicure", "BIAB", "Nail art", "Pedicure", "Non-toxic polish", "Sterilised tools"]} />
+      <Story h={{ a: "Clean tools,", b: "every time", sub: "Hospital-grade autoclave, single-use files and buffers, and a ventilated table at every station." }} img="1632345031435-8727f6897d53" img2="1630843599725-32ead7671867" points={[["Autoclave-sterilised metal tools", "The pouch is opened in front of you."], ["10-free polishes", "No formaldehyde, toluene or DBP."], ["Ventilated tables", "You won't smell acetone from the sidewalk."]]} stats={[["2019", "opened"], [{ to: 6 }, "technicians"], ["4.9", "Google"]]} />
+      <Team h={{ a: "Technicians,", b: "by speciality", cta: "Book with" }} items={[
+        { n: "Mina Cho", r: "Founder · nail art", y: "12 years", k: "Hand-painted art and chrome. Instagram famous for tiny cherries.", id: "1609436132311-e4b0c9370469", x: ["Next free", "Sat 11:30 am"] },
+        { n: "Grace Liu", r: "BIAB specialist", y: "8 years", k: "Builder gel that grows out with your natural nail.", id: "1659481993364-4512775ed911", x: ["Next free", "Tomorrow 3 pm"] },
+        { n: "Ana Silva", r: "Pedicures", y: "9 years", k: "Medical-grade pedicures. Gentle with tricky feet.", id: "1609371497456-3a55a205d5eb", x: ["Next free", "Thu 6 pm"] },
+      ]} />
+      <Gallery h={{ a: "Sets from", b: "this week" }} handle="@polished.to" ids={["1632345031435-8727f6897d53", "1630843599725-32ead7671867", "1604654894611-6973b376cbde", "1632345031435-8727f6897d53", "1630843599725-32ead7671867", "1604654894611-6973b376cbde", "1563170446-9c3c0622d8a9", "1494790108377-be9c29b29330"]} />
+      <Reviews h={{ a: "Clients", b: "on Queen West" }} items={[
+        ["Gel that actually lasts three weeks. Not one chip.", "Sarah P.", "Queen West"],
+        ["Mina painted tiny cherries on every nail. People stop me.", "Leah K.", "Trinity Bellwoods"],
+        ["They opened the sterilised pouch in front of me. That's all I need.", "Hana M.", "Liberty Village"],
+        ["BIAB grew out beautifully. My nails are finally long.", "Jess T.", "Leslieville"],
+      ]} />
+      <Faq h={{ a: "Before", b: "your set" }} items={[
+        ["How long does gel last?", "Two to three weeks. BIAB three to four, with an infill."],
+        ["Do you take walk-ins?", "Weekdays before 2 pm, usually. Weekends are booked."],
+        ["Can you remove another salon's gel?", "Yes, $15, gently, with no drilling into your nail."],
+        ["What's your cancellation policy?", "Free up to 24 hours before. After that, 50%."],
+      ]} />
+      <Contact title={["Book your", "next set"]} places={[["Studio", "788 Queen St W\nToronto, ON M6J 1E9"], ["Open", "Tue–Sun 10–8"]]} fields={[["Name"], ["Phone", "tel"]]} select={["Gel manicure", "BIAB", "Pedicure", "Nail art"]} button="Request a time" done="We'll text to confirm." legal="Polished Nail Studio Inc." socials={["IG", "TT", "G"]} />
+    </Pro>
   );
 }

@@ -77,7 +77,7 @@ export function Pro({ theme, site, brand, logo, nav, cta = "Book", children }) {
       <div className="min-h-screen" style={{ background: T.page, color: T.ink, fontFamily: T.bf }}>
         <div className={T.frame ? "mx-auto max-w-[1760px] p-1.5 sm:p-2.5" : ""}>
           <div className="relative overflow-hidden" style={{ background: T.paper, borderRadius: T.frame ? T.r : 0 }}>
-            <Nav brand={brand} logo={logo} nav={nav} cta={cta} />
+            {nav !== false && <Nav brand={brand} logo={logo} nav={nav} cta={cta} />}
             {children}
           </div>
         </div>

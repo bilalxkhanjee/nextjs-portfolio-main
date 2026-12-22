@@ -2,9 +2,10 @@
 import { useState } from "react";
 import "@fontsource-variable/inter-tight";
 import { img } from "../../work/data/photos";
-import { In, BackPill, ease } from "./kit";
+import { In, ease } from "./kit";
 import { glass } from "./fx";
 import { motion, AnimatePresence } from "framer-motion";
+import { Pro, Marquee, Sec, Heading, Services, Story, Steps, Team, Plans, Prices, Bento, Cards, Gallery, Reviews, Faq, Contact } from "./pro";
 
 const C = { sky: "#8FB6D8", ink: "#15181C", mute: "#6A717A", line: "rgba(21,24,28,.1)" };
 const HOMES = [
@@ -12,12 +13,15 @@ const HOMES = [
   ["Midtown studio", "Studio · 540 sq ft", 1690, "1646987916641-1f3c8992daa2", "Gym"], ["Decatur townhouse", "3 bd · 1,900 sq ft", 3400, "1505843513577-22bb7d21e455", "Garage"], ["West End flat", "2 bd · 980 sq ft", 1980, "1724582586529-62622e50c0b3", "New build"],
 ];
 
-export default function Rentals({ site }) {
+const T = { r: 22, frame: false, page: "#EEF3F7", paper: "#F5F8FA", ink: "#15181C", mute: "#6A717A", soft: "#FFFFFF", line: "rgba(21,24,28,.1)", a: "#2F6FB0", a2: "#8FB6D8", dark: "#15181C", hf: '"Inter Tight Variable", system-ui, sans-serif', hw: 600, up: false, ls: "-0.045em", lh: 0.95, bf: '"Inter Tight Variable", system-ui, sans-serif', panel: "radial-gradient(ellipse at 85% 0%, rgba(143,182,216,.4), transparent 55%), #15181C" };
+
+function Top() {
   const [income, setIncome] = useState(95000);
   const max = Math.round(income / 12 / 3 / 10) * 10; // 3x rent rule
   const fits = HOMES.filter((h) => h[2] <= max);
-  return (
-    <div className="min-h-screen bg-white" style={{ color: C.ink, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
+return (
+<> (
+    <div className=" bg-white" style={{ color: C.ink, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
       <section id="top" className="p-3 sm:p-6">
         <div className="relative overflow-hidden rounded-[22px]" style={{ background: "linear-gradient(180deg,#7FA9D2 0%,#B9D3EA 55%,#fff 100%)" }}>
           <header className="relative z-10 flex items-center justify-between px-5 py-4 text-white sm:px-8"><a href="#top" className="text-[18px] font-medium">Keystone*</a><a href="#homes" className="text-[22px]">+</a></header>
@@ -62,7 +66,41 @@ export default function Rentals({ site }) {
         </div>
         <p className="mt-6 flex flex-wrap justify-between gap-3 text-[13px]" style={{ color: C.mute }}><span>Keystone Rentals LLC · 675 Ponce de Leon Ave NE, Atlanta GA 30308 · (404) 961-2280 · Equal Housing Opportunity</span><span>Concept project · Muhammad Bilal</span></p>
       </section>
-      <BackPill slug={site.slug} />
-    </div>
+</div></>
+  );
+}
+
+export default function Rentals({ site }) {
+  return (
+    <Pro theme={T} site={site} nav={false}>
+      <Top />
+
+      <Marquee items={["Inman Park", "Grant Park", "Kirkwood", "Old Fourth Ward", "Decatur", "Self-guided tours", "48-hour repairs"]} />
+      <Services v="light" h={{ a: "For renters", b: "and owners", sub: "One team manages 640 homes in intown Atlanta." }} items={[
+        { t: "Renting a home", d: "Tour today with a phone code. Apply online in 15 minutes.", p: "$50 application" },
+        { t: "Repairs", d: "Report it with a photo. A licensed tech within 48 hours, 4 hours for no heat or water.", p: "24/7 line" },
+        { t: "Owners", d: "Tenant placement, rent collection, repairs and a monthly statement.", p: "8% of rent" },
+        { t: "Leasing only", d: "We find and screen the tenant; you manage the rest.", p: "One month's rent" },
+      ]} />
+      <Steps h={{ a: "From tour", b: "to keys" }} items={[["Today", "Tour", "Get a code by text and walk through on your own time."], ["15 min", "Apply", "Online, with income and ID. $50 per adult."], ["48 h", "Decision", "A yes or no within two working days, with reasons."], ["Move-in", "Keys", "Video walkthrough on day one, so your deposit's safe."]]} />
+      <Team h={{ a: "Your", b: "Keystone team", cta: "Contact" }} items={[
+        { n: "Tasha Reed", r: "Leasing", y: "since 2018", k: "Knows every listing. Answers texts until 9 pm.", id: "1573497019940-1c28c88b4f3e", x: ["Homes", "Intown east"] },
+        { n: "Marcus Hill", r: "Maintenance lead", y: "licensed HVAC", k: "Runs a team of six. No heat in winter? He's there in four hours.", id: "1749532125405-70950966b0e5", x: ["Emergency", "24/7"] },
+        { n: "Priya Nair", r: "Owner relations", y: "CPA", k: "Monthly statements owners actually understand.", id: "1701096374092-bb70915fdc5c", x: ["Owners", "180"] },
+      ]} />
+      <Reviews h={{ a: "Renters", b: "and owners" }} items={[
+        ["Toured at 7 pm with the phone code, applied that night, keys in a week.", "Jordan M.", "Kirkwood"],
+        ["AC died in July. Fixed the next morning.", "Ana R.", "Grant Park"],
+        ["Got my whole deposit back because of the move-in video.", "Chris L.", "Inman Park"],
+        ["As an owner, the monthly statement is the clearest I've had.", "Robert K.", "Decatur"],
+      ]} />
+      <Faq h={{ a: "Renting", b: "questions" }} items={[
+        ["What do you look for in an application?", "Income of 2.5× rent, no evictions in 5 years. We don't use a credit score cut-off."],
+        ["Are pets allowed?", "In most homes. $300 one-off, no monthly pet rent."],
+        ["How do I report a repair?", "In the app or by text, with a photo. You'll get a time slot within a day."],
+        ["How much is the deposit?", "One month's rent, or a $200 deposit-free option."],
+      ]} />
+      <Contact title={["Find your", "next home"]} places={[["Office", "660 Irwin St NE\nAtlanta, GA 30312"], ["Open", "Mon–Sat 9–6\nRepairs 24/7"]]} fields={[["Name"], ["Phone", "tel"]]} select={["I'm looking to rent", "I own a property", "Repair"]} button="Get in touch" done="Tasha will text you today." legal="Keystone Rentals LLC · GA broker #H-71122" socials={["G", "FB", "Z"]} />
+    </Pro>
   );
 }

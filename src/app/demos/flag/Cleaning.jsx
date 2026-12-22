@@ -3,15 +3,18 @@ import { useState } from "react";
 import "@fontsource/anton/400.css";
 import "@fontsource-variable/dm-sans";
 import { img } from "../../work/data/photos";
-import { In, BackPill, ease } from "./kit";
+import { In, ease } from "./kit";
 import { Scene3D } from "../three";
 import { glass, Float } from "./fx";
 import { motion, AnimatePresence } from "framer-motion";
+import { Pro, Marquee, Sec, Heading, Services, Story, Steps, Team, Plans, Prices, Bento, Cards, Gallery, Reviews, Faq, Contact } from "./pro";
 
 const C = { bg: "#F1F3F6", ink: "#14171C", mute: "#6C7380", ghost: "#DDE1E7", teal: "#2BB5A6" };
 const display = { fontFamily: '"Anton", Impact, sans-serif', textTransform: "uppercase" };
 
-export default function Cleaning({ site }) {
+const T = { r: 22, frame: false, page: "#F1F3F6", paper: "#F1F3F6", ink: "#14171C", mute: "#6C7380", soft: "#FFFFFF", line: "rgba(20,23,28,.1)", a: "#2BB5A6", a2: "#8BE3D9", dark: "#14171C", hf: '"Anton", Impact, sans-serif', hw: 400, up: true, ls: "0", lh: 0.88, bf: '"DM Sans Variable", system-ui, sans-serif', panel: "radial-gradient(ellipse at 85% 0%, rgba(43,181,166,.4), transparent 55%), #14171C" };
+
+function Top() {
   const [bed, setBed] = useState(2);
   const [bath, setBath] = useState(2);
   const [type, setType] = useState(0);
@@ -19,8 +22,9 @@ export default function Cleaning({ site }) {
   const base = 89 + bed * 28 + bath * 22;
   const price = Math.round(base * [1, 1.7, 2.1][type] * [1, 0.85, 0.8][often]);
   const hours = (base / 46 * [1, 1.7, 2.1][type]).toFixed(1);
-  return (
-    <div className="min-h-screen" style={{ background: C.bg, color: C.ink, fontFamily: '"DM Sans Variable", system-ui, sans-serif' }}>
+return (
+<> (
+    <div className="" style={{ background: C.bg, color: C.ink, fontFamily: '"DM Sans Variable", system-ui, sans-serif' }}>
       <header className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-5 text-[12px] font-medium uppercase tracking-[0.12em] sm:px-8"><nav className="hidden gap-6 md:flex"><a href="#top">Home</a><a href="#quote">Prices</a><a href="#how">How it works</a></nav><a href="#top" className="text-[24px] italic tracking-[0.05em]" style={display}>Sparkle</a><a href="#quote" className="rounded-full px-5 py-2.5 text-white" style={{ background: C.ink }}>Get a price</a></header>
       <section id="top" className="relative mx-auto max-w-[1240px] overflow-hidden px-5 sm:px-8" style={{ minHeight: 640 }}>
         <p className="pointer-events-none absolute inset-x-0 top-4 select-none text-center text-[30vw] leading-[0.82] lg:text-[340px]" style={{ ...display, color: C.ghost }}>Squeaky<br />clean</p>
@@ -46,13 +50,42 @@ export default function Cleaning({ site }) {
         </div>
         <p className="mt-3 text-[13px]" style={{ color: C.mute }}>Flat price, tax included. Oven and fridge interiors included in deep and move-out cleans. Not happy? We come back free within 24 hours.</p>
       </section>
+</div></>
+  );
+}
 
-      <section id="how" className="relative overflow-hidden bg-white py-24">
-        <p className="pointer-events-none absolute inset-x-0 bottom-[-0.1em] select-none text-center text-[24vw] leading-none" style={{ ...display, color: C.bg }}>How it works</p>
-        <div className="relative mx-auto grid max-w-[1240px] gap-6 px-5 sm:px-8 md:grid-cols-3">{[["Book in a minute", "Pick a time; we text the names and photos of your two cleaners."], ["Same team, every time", "They learn where things go. You never explain twice."], ["Checklist & photos", "A 42-point list, ticked with photos, before they lock up."]].map(([t, d], i) => <In key={t} d={i * 0.06}><div className="rounded-[22px] p-6" style={{ background: C.bg }}><p className="grid h-9 w-9 place-items-center rounded-full bg-white text-[14px] font-semibold">{i + 1}</p><p className="mt-6 text-[22px] font-semibold">{t}</p><p className="mt-2 text-[15px]" style={{ color: C.mute }}>{d}</p></div></In>)}</div>
-      </section>
-      <footer className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-3 px-5 py-8 text-[13px] sm:px-8" style={{ color: C.mute }}><span>Sparkle Home Cleaning LLC · bonded & insured · (206) 448-1190</span><span>Concept project · Muhammad Bilal</span></footer>
-      <BackPill slug={site.slug} />
-    </div>
+export default function Cleaning({ site }) {
+  return (
+    <Pro theme={T} site={site} nav={false}>
+      <Top />
+
+      <Marquee items={["Weekly cleans", "Deep cleans", "Move-out", "Eco products", "Same cleaner", "Seattle"]} />
+      <Steps id="how" h={{ a: "How", b: "it works" }} items={[["60 sec", "Quote", "Bedrooms, bathrooms, how often. Price on screen."], ["Pick", "A time", "Two-hour arrival window, text when they're on the way."], ["Same person", "Your cleaner", "The same cleaner every visit, so they know your home."], ["24 h", "Not happy?", "We come back and redo it, free."]]} />
+      <Bento h={{ a: "Clean, and", b: "kind about it" }} items={[
+        { t: "Eco products, no bleach", d: "Plant-based, fragrance-free options. Safe for kids and dogs.", img: "1686178827149-6d55c72d81df" },
+        { t: "paid to cleaners, per hour", v: "$28" },
+        { t: "same cleaner every visit", v: "94%" },
+        { t: "Insured and background-checked", d: "Every cleaner is an employee, not a gig worker.", img: "1758273238415-01ec03d9ef27" },
+        { t: "homes cleaned weekly", v: { to: 860 } },
+      ]} />
+      <Team h={{ a: "Cleaners", b: "you'll know", cta: "Request" }} items={[
+        { n: "Rosa Martínez", r: "Lead cleaner", y: "7 years", k: "Trains every new cleaner. Ovens look new when she's done.", id: "1780733058439-b8952315e59c", x: ["Area", "Capitol Hill"] },
+        { n: "Lena Petrova", r: "Cleaner", y: "4 years", k: "Calm, quick, great with pets.", id: "1609371497456-3a55a205d5eb", x: ["Area", "Ballard"] },
+        { n: "Kwame Asante", r: "Deep cleans & move-outs", y: "5 years", k: "Gets the deposit back. Every time.", id: "1771594836586-837aa05be563", x: ["Area", "Citywide"] },
+      ]} />
+      <Reviews h={{ a: "Saturdays,", b: "returned" }} items={[
+        ["Same cleaner every two weeks for three years. Rosa is family now.", "Jen & Mike", "Capitol Hill"],
+        ["Move-out clean got our full deposit back.", "Sam K.", "Fremont"],
+        ["They pay cleaners properly. That's why I chose them.", "Aisha R.", "Ballard"],
+        ["Quoted online, booked in a minute, house spotless.", "Tom W.", "Queen Anne"],
+      ]} />
+      <Faq h={{ a: "Cleaning", b: "questions" }} items={[
+        ["Do I need to be home?", "No. Most clients leave a key or a door code."],
+        ["Do you bring supplies?", "Everything, including a vacuum with a HEPA filter."],
+        ["What if something breaks?", "We're insured, and we'll tell you the same day."],
+        ["Can I skip a week?", "Yes, up to 48 hours before, free."],
+      ]} />
+      <Contact title={["Get your", "Saturday back"]} places={[["Office", "1520 E Pine St\nSeattle, WA 98122"], ["Open", "Mon–Sat 8–6"]]} fields={[["Name"], ["Email", "email"], ["Zip code"]]} select={["Weekly", "Every two weeks", "Monthly", "One-off deep clean", "Move-out"]} button="Get my price" done="Your price and first available slot are in your inbox." legal="Sparkle Home Cleaning LLC · WA UBI 604 118 902" socials={["G", "YP", "IG"]} />
+    </Pro>
   );
 }

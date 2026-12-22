@@ -3,5 +3,6 @@
 export const designs = [
   { slug: "optimal-living", name: "Optimal Living", tag: "Care & support services", src: "/work/designs/optimal-living.jpg", h: 3265, live: "/live/optimal-living" },
   { slug: "algosol", name: "ALGOSOL", tag: "AI automation agency", src: "/work/designs/algosol.jpg", h: 5475, live: "/live/algosol" },
+  { slug: "inciter-sigma", name: "Inciter Sigma", tag: "Software & AI agency", src: "/work/designs/inciter-sigma.jpg", h: 4083, live: "/live/inciter-sigma" },
 ];
 export const getDesign = (slug) => designs.find((d) => d.slug === slug);

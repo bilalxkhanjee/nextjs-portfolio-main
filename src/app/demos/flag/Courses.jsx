@@ -2,84 +2,84 @@
 import { useState } from "react";
 import "@fontsource-variable/inter-tight";
 import "@fontsource/geist-mono/400.css";
-import { In, BackPill, ease } from "./kit";
-import { Aurora, glass } from "./fx";
 import { motion, AnimatePresence } from "framer-motion";
+import { Aurora, glass } from "./fx";
+import { Pro, Hero, Logos, Sec, Heading, Bento, Steps, Plans, Team, Reviews, Faq, Contact, useT } from "./pro";
 
-const C = { night: "#05080B", panel: "#0B1116", ink: "#E8F1EE", mute: "rgba(232,241,238,.55)", line: "rgba(232,241,238,.1)", green: "#3EE6A0" };
+const T = {
+  page: "#020405", paper: "#05080B", ink: "#E8F1EE", mute: "rgba(232,241,238,.55)", soft: "#0D151B", line: "rgba(232,241,238,.1)",
+  a: "#3EE6A0", a2: "#3EE6A0", dark: "#0B1116", on: "#05080B", hf: '"Inter Tight Variable", system-ui, sans-serif', hw: 500, up: false, ls: "-0.04em", lh: 1,
+  bf: '"Inter Tight Variable", system-ui, sans-serif', r: 16, darkPill: true, btnDark: true, kicker: "New: Automations with n8n", star: "→",
+  panel: "radial-gradient(ellipse at 85% 0%, rgba(62,230,160,.18), transparent 55%), #0B1116",
+};
 const mono = { fontFamily: '"Geist Mono", ui-monospace, monospace' };
-
 const COURSES = [
   { t: "Figma to production React", who: "Lena Park · ex-Linear", h: "14 h", lv: "Intermediate", lessons: ["Reading a design file like an engineer", "Tokens: colour, type, spacing", "Building the component library", "Responsive without breakpoints hell", "Shipping to Vercel"] },
   { t: "SQL for product people", who: "Diego Alvarez · ex-Shopify", h: "9 h", lv: "Beginner", lessons: ["SELECT, and why it's enough 80% of the time", "Joins without fear", "Funnels and retention", "Window functions", "Your first dashboard"] },
   { t: "Automations with n8n", who: "Muhammad Bilal · Zynter Soft", h: "11 h", lv: "Beginner", lessons: ["Triggers, nodes and data", "Gmail and Sheets workflows", "AI agents that call tools", "Error handling", "Selling automations to clients"] },
 ];
 
-export default function Courses({ site }) {
-  const [c, setC] = useState(0);
-  const [l, setL] = useState(1);
-  const course = COURSES[c];
+function Player() {
+  const T = useT(); const [c, setC] = useState(0); const [l, setL] = useState(1); const course = COURSES[c];
   return (
-    <div className="min-h-screen" style={{ background: C.night, color: C.ink, fontFamily: '"Inter Tight Variable", system-ui, sans-serif' }}>
-      <section id="top" className="relative overflow-hidden pb-10">
-        <Aurora colors={["#1E9E6A", "#0FB5A6", "#1F6FBF"]} />
-        <svg className="pointer-events-none absolute bottom-[30%] left-0 w-full opacity-80" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 260 L0 170 L120 120 L240 160 L380 80 L520 150 L700 100 L860 170 L1000 110 L1160 160 L1300 90 L1440 140 L1440 260Z" fill="#06090C" /></svg>
-        <header className="relative z-10 mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8">
-          <a href="#top" className="flex items-center gap-2 text-[17px] font-semibold"><span className="grid h-7 w-7 place-items-center rounded-[8px] text-[13px]" style={{ background: C.green, color: C.night }}>S</span>SkillForge</a>
-          <nav className="hidden gap-7 text-[14px] md:flex" style={{ color: C.mute }}><a href="#learn">Courses</a><a href="#how">How it works</a><a href="#price">Pricing</a></nav>
-          <div className="flex gap-2 text-[14px]"><a href="#price" className="hidden rounded-full border px-4 py-1.5 sm:inline" style={{ borderColor: C.line }}>Log in</a><a href="#price" className="rounded-full px-4 py-1.5 font-medium" style={{ background: C.ink, color: C.night }}>Start free</a></div>
-        </header>
-        <div className="relative z-10 mx-auto max-w-[900px] px-5 pt-20 text-center sm:pt-28">
-          <In><h1 className="text-[12vw] font-medium leading-[1] tracking-[-0.035em] sm:text-[68px] lg:text-[80px]">Learn the skill, then <br className="hidden sm:block" />ship the project.</h1></In>
-          <In d={0.08}><p className="mx-auto mt-6 max-w-[560px] text-[18px]" style={{ color: C.mute }}>Short, project-based courses taught by people who do the job. Every course ends with something real in your portfolio, reviewed by a mentor.</p></In>
-          <In d={0.14}><form onSubmit={(e) => e.preventDefault()} className="mx-auto mt-9 flex max-w-[420px] items-center rounded-full p-1.5" style={glass(true)}><input placeholder="Email address" className="min-w-0 flex-1 bg-transparent px-4 text-[15px] outline-none placeholder:text-white/40" /><button className="rounded-full px-5 py-2.5 text-[14px] font-medium" style={{ background: C.ink, color: C.night }}>Start now</button></form></In>
+    <div id="learn" className="overflow-hidden rounded-[16px] border shadow-[0_-20px_80px_-20px_rgba(62,230,160,.25)]" style={{ borderColor: T.line, background: T.dark }}>
+      <div className="flex gap-3 overflow-x-auto border-b px-4 py-3 text-[13px]" style={{ borderColor: T.line }}>{COURSES.map((x, i) => <button key={x.t} type="button" onClick={() => { setC(i); setL(0); }} className="shrink-0 rounded-full px-3 py-1" style={c === i ? { background: "rgba(62,230,160,.12)", color: T.a } : { color: T.mute }}>{x.t}</button>)}</div>
+      <div className="grid md:grid-cols-[260px_1fr_220px]">
+        <ol className="border-b p-3 text-[14px] md:border-b-0 md:border-r" style={{ borderColor: T.line }}>{course.lessons.map((x, i) => <li key={x}><button type="button" onClick={() => setL(i)} className="flex w-full items-center gap-3 rounded-[8px] px-3 py-2.5 text-left" style={l === i ? { background: "rgba(232,241,238,.06)", color: T.ink } : { color: T.mute }}><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[10px]" style={{ borderColor: i < l ? T.a : T.line, background: i < l ? T.a : "transparent", color: T.paper }}>{i < l ? "✓" : ""}</span>{x}</button></li>)}</ol>
+        <div className="p-6"><AnimatePresence mode="wait"><motion.div key={c + "-" + l} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+          <p className="text-[12px]" style={{ ...mono, color: T.a }}>LESSON {l + 1} OF {course.lessons.length}</p>
+          <p className="mt-2 text-[24px] font-medium tracking-tight">{course.lessons[l]}</p>
+          <div className="relative mt-5 aspect-video overflow-hidden rounded-[12px]" style={{ background: "linear-gradient(135deg,#0F2A24,#0B1A2A)" }}><div className="absolute inset-0 grid place-items-center"><span className="grid h-14 w-14 place-items-center rounded-full" style={glass(true)}>▶</span></div><p className="absolute bottom-3 left-3 text-[12px]" style={{ ...mono, color: T.mute }}>{12 + l * 3}:{l % 2 ? "40" : "05"}</p></div>
+        </motion.div></AnimatePresence></div>
+        <div className="border-t p-6 text-[14px] md:border-l md:border-t-0" style={{ borderColor: T.line }}>
+          <p style={{ color: T.mute }}>Teacher</p><p className="mt-1 font-medium">{course.who}</p>
+          <p className="mt-5" style={{ color: T.mute }}>Length · level</p><p className="mt-1 font-medium">{course.h} · {course.lv}</p>
+          <p className="mt-5" style={{ color: T.mute }}>Progress</p><div className="mt-2 h-1.5 rounded-full" style={{ background: T.line }}><motion.div className="h-full rounded-full" style={{ background: T.a }} animate={{ width: `${(l / course.lessons.length) * 100}%` }} /></div>
+          <p className="mt-5 text-[13px]" style={{ color: T.mute }}>Ends with a project reviewed by a mentor within 48 h.</p>
         </div>
-
-        {/* course player — signature */}
-        <In d={0.25} className="relative z-10 mx-auto mt-20 max-w-[1100px] px-5 sm:px-8">
-          <div id="learn" className="overflow-hidden rounded-[16px] border shadow-[0_-20px_80px_-20px_rgba(62,230,160,.25)]" style={{ borderColor: C.line, background: C.panel }}>
-            <div className="flex items-center gap-3 border-b px-4 py-3 text-[13px]" style={{ borderColor: C.line }}>
-              {COURSES.map((x, i) => <button key={x.t} type="button" onClick={() => { setC(i); setL(0); }} className="rounded-full px-3 py-1" style={c === i ? { background: "rgba(62,230,160,.12)", color: C.green } : { color: C.mute }}>{x.t}</button>)}
-            </div>
-            <div className="grid md:grid-cols-[260px_1fr_220px]">
-              <ol className="border-b p-3 text-[14px] md:border-b-0 md:border-r" style={{ borderColor: C.line }}>
-                {course.lessons.map((x, i) => <li key={x}><button type="button" onClick={() => setL(i)} className="flex w-full items-center gap-3 rounded-[8px] px-3 py-2.5 text-left" style={l === i ? { background: "rgba(232,241,238,.06)", color: C.ink } : { color: C.mute }}><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[10px]" style={{ borderColor: i < l ? C.green : C.line, background: i < l ? C.green : "transparent", color: C.night }}>{i < l ? "✓" : ""}</span>{x}</button></li>)}
-              </ol>
-              <div className="p-6">
-                <AnimatePresence mode="wait">
-                  <motion.div key={c + "-" + l} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                    <p className="text-[12px]" style={{ ...mono, color: C.green }}>LESSON {l + 1} OF {course.lessons.length}</p>
-                    <p className="mt-2 text-[24px] font-medium tracking-tight">{course.lessons[l]}</p>
-                    <div className="relative mt-5 aspect-video overflow-hidden rounded-[12px]" style={{ background: "linear-gradient(135deg,#0F2A24,#0B1A2A)" }}>
-                      <div className="absolute inset-0 grid place-items-center"><span className="grid h-14 w-14 place-items-center rounded-full" style={glass(true)}>▶</span></div>
-                      <p className="absolute bottom-3 left-3 text-[12px]" style={{ ...mono, color: C.mute }}>{12 + l * 3}:{l % 2 ? "40" : "05"}</p>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-              <div className="border-t p-5 text-[13px] md:border-l md:border-t-0" style={{ borderColor: C.line }}>
-                <p style={{ color: C.mute }}>Taught by</p><p className="mt-1 text-[15px]">{course.who}</p>
-                <p className="mt-5" style={{ color: C.mute }}>Length</p><p className="mt-1 text-[15px]">{course.h} · {course.lv}</p>
-                <p className="mt-5" style={{ color: C.mute }}>Your progress</p>
-                <div className="mt-2 h-1.5 rounded-full" style={{ background: C.line }}><motion.div className="h-full rounded-full" style={{ background: C.green }} animate={{ width: `${(l / course.lessons.length) * 100}%` }} /></div>
-              </div>
-            </div>
-          </div>
-        </In>
-      </section>
-
-      <section id="how" className="mx-auto grid max-w-[1240px] gap-px px-5 py-24 sm:px-8 md:grid-cols-3">
-        {[["Project first", "Every course is built around one portfolio project. You'll have it on GitHub by the end."], ["Real review", "A mentor reviews your project in a 20-minute video call. Not an AI, not a quiz."], ["Keep it forever", "Pay once per course or subscribe. Either way, the lessons stay yours."]].map(([t, d], i) => <In key={t} d={i * 0.06}><div className="h-full border-t py-6 md:border-l md:border-t-0 md:px-6" style={{ borderColor: C.line }}><p className="text-[22px] font-medium">{t}</p><p className="mt-3 text-[15px] leading-relaxed" style={{ color: C.mute }}>{d}</p></div></In>)}
-      </section>
-
-      <section id="price" className="mx-auto max-w-[1240px] px-5 pb-24 sm:px-8">
-        <div className="grid gap-8 rounded-[20px] border p-8 sm:p-12 md:grid-cols-2" style={{ borderColor: C.line, background: C.panel }}>
-          <div><h2 className="text-[40px] font-medium leading-[1.05] tracking-[-0.03em] sm:text-[52px]">$29 a month, or $149 a course.</h2><p className="mt-4 text-[15px]" style={{ color: C.mute }}>First two lessons of every course are free. Student and Global South pricing: 60% off, no questions.</p></div>
-          <div className="self-end text-[14px]" style={{ color: C.mute }}><p>11,800 learners · 4.8 average course rating · 63 mentors</p><a href="#top" className="mt-5 inline-block rounded-full px-6 py-3 text-[14px] font-medium" style={{ background: C.green, color: C.night }}>Start learning free</a></div>
-        </div>
-        <p className="mt-8 flex flex-wrap justify-between gap-3 text-[12px]" style={{ ...mono, color: C.mute }}><span>SKILLFORGE ACADEMY, INC. · REMOTE-FIRST</span><span>CONCEPT PROJECT · MUHAMMAD BILAL</span></p>
-      </section>
-      <BackPill slug={site.slug} dark />
+      </div>
     </div>
+  );
+}
+
+export default function Courses({ site }) {
+  return (
+    <Pro theme={T} site={site} brand="SkillForge" logo={<span className="grid h-7 w-7 place-items-center rounded-[8px] text-[13px]" style={{ background: "#3EE6A0", color: "#05080B" }}>S</span>} nav={[["Courses", "#learn"], ["How it works", "#process"], ["Mentors", "#team"], ["Pricing", "#pricing"]]} cta="Start free">
+      <Hero bg={<Aurora colors={["#1E9E6A", "#0FB5A6", "#1F6FBF"]} />} v="dark" title={["Learn the skill, then", "ship the project."]} sub="Short, project-based courses taught by people who do the job. Every course ends with something real in your portfolio, reviewed by a mentor." ctas={[["Try a lesson free", "#learn"], ["See pricing", "#pricing"]]}>
+        <Player />
+      </Hero>
+      <Logos label="Graduates now work at" items={["Linear", "Shopify", "Vercel", "Monzo", "Canva", "Deel"]} />
+      <Bento h={{ a: "Built for people", b: "with a day job" }} items={[
+        { t: "Lessons under 15 minutes", d: "Fits a lunch break. Pick up on your phone where you left off.", img: "1515378960530-7c0da6231fb1" },
+        { t: "average completion rate", v: { to: 74, s: "%" } },
+        { t: "mentor review turnaround", v: "48 h" },
+        { t: "A real project at the end", d: "Not a quiz. A thing you built, reviewed line by line by a mentor.", img: "1513258496099-48168024aec0" },
+        { t: "learners this year", v: { to: 38000, s: "+" } },
+      ]} />
+      <Steps id="process" h={{ a: "How a course", b: "works" }} items={[["Week 1", "Watch & build", "Short lessons, each with a small task in your own repo."], ["Weeks 2–3", "The project", "One real thing, start to finish. Templates for the boring parts."], ["48 h", "Mentor review", "Line-by-line comments from someone who does it for a living."], ["Done", "Certificate & portfolio", "A case study page, ready to link from your CV."]]} />
+      <Plans h={{ a: "Simple", b: "pricing", sub: "Cancel any time. Your projects stay yours." }} items={[
+        { n: "Free", p: "$0", per: "", d: "First two lessons of every course.", f: ["No card needed", "Community forum", "Progress saved"], cta: "Start free" },
+        { n: "Pro", p: "$29", per: "/ month", d: "Everything, with mentor reviews.", f: ["All courses", "Unlimited mentor reviews", "Certificates", "Office hours twice a week"], hot: true, cta: "Start 7-day trial" },
+        { n: "Team", p: "$22", per: "/ seat / mo", d: "For teams of 5 or more.", f: ["Everything in Pro", "Progress dashboard", "Custom learning paths"], cta: "Talk to us" },
+      ]} />
+      <Team h={{ a: "Taught by people", b: "who do the job", cta: "Learn with" }} items={[
+        { n: "Lena Park", r: "Figma to React", y: "ex-Linear", k: "Built design systems at Linear for four years. Strict about tokens.", id: "1701096374092-bb70915fdc5c", x: ["Learners", "9,400"] },
+        { n: "Diego Alvarez", r: "SQL for product", y: "ex-Shopify", k: "Ran analytics for Shopify's merchant team. Makes joins feel obvious.", id: "1600878459138-e1123b37cb30", x: ["Learners", "12,100"] },
+        { n: "Muhammad Bilal", r: "Automations with n8n", y: "Zynter Soft", k: "Builds n8n automations for agencies and small businesses.", id: "1771594836586-837aa05be563", x: ["Learners", "3,200"] },
+      ]} />
+      <Reviews h={{ a: "Learners who", b: "shipped" }} items={[
+        ["The mentor review on my React project was better than my last code review at work.", "Aisha R.", "now at Vercel"],
+        ["Fifteen-minute lessons meant I actually finished.", "Tom H.", "product manager"],
+        ["Built a lead-gen automation in the n8n course and sold it to a client the next week.", "Kofi M.", "freelancer"],
+        ["SQL finally clicked. I build my own dashboards now.", "Lin W.", "growth lead"],
+      ]} />
+      <Faq h={{ a: "Questions,", b: "answered" }} items={[
+        ["Do I need experience?", "Each course lists its level. Beginner courses assume nothing but curiosity."],
+        ["How long do I keep access?", "As long as you subscribe. Your projects and certificates are yours forever."],
+        ["Can my employer pay?", "Yes — we send invoices, and the Team plan has a progress dashboard for managers."],
+        ["Is there a refund?", "Full refund within 14 days, no questions."],
+      ]} />
+      <Contact title={["Start your first", "lesson tonight"]} places={[["Company", "SkillForge Learning Ltd\nRemote · London"], ["Help", "help@skillforge.io\nReplies within a day"]]} fields={[["Email", "email"]]} select={COURSES.map((c) => c.t)} button="Start free" done="Your first lesson is in your inbox." legal="SkillForge Learning Ltd © 2026" socials={["YT", "X", "in"]} />
+    </Pro>
   );
 }

@@ -2,15 +2,18 @@
 import { useState } from "react";
 import "@fontsource-variable/syne";
 import "@fontsource-variable/dm-sans";
-import { img } from "../../work/data/photos";
-import { In, BackPill, ease } from "./kit";
+import { motion, AnimatePresence } from "framer-motion";
 import { Scene3D } from "../three";
 import { glass, Float } from "./fx";
-import { motion, AnimatePresence } from "framer-motion";
+import { Pro, Marquee, Sec, Heading, Services, Steps, Team, Prices, Reviews, Faq, Contact, Ph, useT, heading } from "./pro";
+import { ease } from "./kit";
 
-const C = { lav: "#CFC6EE", lav2: "#E9E4FA", ink: "#211C33", mute: "#6E6788", white: "#FFFFFF", violet: "#7A5CF0", line: "rgba(33,28,51,.12)" };
-const head = { fontFamily: '"Syne Variable", system-ui, sans-serif' };
-
+const T = {
+  page: "#E7E2F6", paper: "#F6F4FC", ink: "#211C33", mute: "#6E6788", soft: "#FFFFFF", line: "rgba(33,28,51,.12)",
+  a: "#7A5CF0", a2: "#CFC6EE", a3: "#5A3FD0", dark: "#211C33", hf: '"Syne Variable", system-ui, sans-serif', hw: 800, ls: "-0.03em", lh: 0.9,
+  bf: '"DM Sans Variable", system-ui, sans-serif', r: 28, star: "✧", navDark: true,
+  panel: "radial-gradient(ellipse at 85% 0%, rgba(207,198,238,.35), transparent 55%), #211C33",
+};
 const CONCERNS = {
   "Acne scars": { t: "Microneedling with RF", s: "3 sessions, 4 weeks apart", down: "1–2 days of redness", p: "$450 / session" },
   "Sun spots": { t: "IPL photofacial", s: "2–3 sessions", down: "Spots darken, then flake off in a week", p: "$350 / session" },
@@ -19,59 +22,74 @@ const CONCERNS = {
   "Dull skin": { t: "HydraFacial + LED", s: "Monthly", down: "None — make-up the same day", p: "$195" },
 };
 
-export default function Derm({ site }) {
-  const [k, setK] = useState("Acne scars");
-  const r = CONCERNS[k];
+function GlassHero() {
+  const T = useT();
   return (
-    <div className="min-h-screen" style={{ background: "#F6F4FC", color: C.ink, fontFamily: '"DM Sans Variable", system-ui, sans-serif' }}>
-      <section id="top" className="p-3 sm:p-6">
-        <div className="relative h-[92svh] min-h-[640px] overflow-hidden rounded-[32px]" style={{ background: `radial-gradient(ellipse at 60% 40%, ${C.lav2}, ${C.lav} 70%)` }}>
-          <Scene3D kind="glass" colors={["#B9A7F5", "#F2C9E8"]} className="pointer-events-none absolute inset-0" />
-          <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><motion.path d="M1250 60 C 900 120, 980 380, 720 420 S 380 300, 520 600 S 900 760, 760 860" fill="none" stroke="#B48CF2" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 3, ease }} opacity=".7" /></svg>
-          <header className="relative z-10 flex items-center justify-between px-5 py-5 sm:px-8">
-            <a href="#top" className="flex items-center gap-2 text-[18px] font-bold" style={head}>✧ Lumière</a>
-            <nav className="hidden gap-1 rounded-full bg-white/80 px-2 py-1.5 text-[14px] font-medium md:flex">{[["Treatments", "#finder"], ["Doctors", "#doctors"], ["Prices", "#finder"], ["Visit", "#visit"]].map(([t, h]) => <a key={t} href={h} className="rounded-full px-4 py-1.5 hover:bg-[#F1EDFB]">{t}</a>)}</nav>
-            <a href="#visit" className="rounded-full px-5 py-2.5 text-[14px] font-medium" style={glass(false)}>+ Book a consult</a>
-          </header>
-          <div className="absolute bottom-0 left-0 z-10 p-5 sm:p-10">
-            <In><h1 className="text-[15vw] font-extrabold uppercase leading-[0.88] tracking-[-0.03em] text-white sm:text-[110px] lg:text-[128px]" style={head}>Skin, <br /><span className="inline-flex items-center gap-4"><span className="hidden h-[0.8em] w-[0.8em] place-items-center rounded-full bg-white text-[0.35em] text-[#211C33] sm:grid">↓</span><em className="not-italic">seen to</em></span></h1></In>
-            <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/50 pt-4 text-[14px] text-white">
-              <span className="flex items-center gap-2 rounded-full bg-white px-3 py-1 text-[13px] font-semibold" style={{ color: C.ink }}>★★★★★ 4.9</span>
-              <span>Board-certified dermatologists · Brickell, Miami</span>
-            </div>
-          </div>
-          <nav className="absolute right-8 top-1/2 z-10 hidden -translate-y-1/2 space-y-2 text-right text-[15px] lg:block" style={{ color: C.ink }}>{["Medical", "Cosmetic", "Laser", "Skin checks", "Results", "Contact"].map((x, i) => <p key={x} style={{ opacity: i ? 0.85 : 0.5 }}>{x}</p>)}</nav>
-          <Float d={0.8} amp={6} className="absolute bottom-6 right-6 z-10 hidden w-[260px] md:block"><div className="overflow-hidden rounded-[22px] p-2" style={glass(false)}><div className="relative aspect-[16/10] overflow-hidden rounded-[16px]"><img src={img("1608068811588-3a67006b7489", 700)} alt="Dr. Reyes during a skin check" className="h-full w-full object-cover" /><span className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-black">▶</span></div><p className="px-2 py-2 text-[13px]">What happens in a first consult · 1:40</p></div></Float>
+    <section id="top" className="p-2 sm:p-3">
+      <div className="relative h-[94svh] min-h-[660px] overflow-hidden" style={{ borderRadius: 32, background: "radial-gradient(ellipse at 60% 40%, #E9E4FA, #CFC6EE 70%)" }}>
+        <Scene3D kind="glass" colors={["#B9A7F5", "#F2C9E8"]} className="pointer-events-none absolute inset-0" />
+        <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true"><motion.path d="M1250 60 C 900 120, 980 380, 720 420 S 380 300, 520 600 S 900 760, 760 860" fill="none" stroke="#B48CF2" strokeWidth="5" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 3, ease }} opacity=".7" /></svg>
+        <div className="absolute bottom-0 left-0 z-10 p-5 sm:p-10">
+          <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, ease }} className="text-[15vw] uppercase text-white sm:text-[110px] lg:text-[128px]" style={heading(T)}>Skin,<br />seen to.</motion.h1>
+          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/50 pt-4 text-[14px] text-white"><span className="rounded-full bg-white px-3 py-1 text-[13px] font-semibold" style={{ color: T.ink }}>★★★★★ 4.9</span><span>Board-certified dermatologists · Brickell, Miami</span></div>
         </div>
-      </section>
+        <nav className="absolute right-8 top-1/2 z-10 hidden -translate-y-1/2 space-y-2 text-right text-[15px] lg:block" style={{ color: T.ink }}>{["Medical", "Cosmetic", "Laser", "Skin checks", "Results", "Contact"].map((x, i) => <p key={x} style={{ opacity: i ? 0.85 : 0.5 }}>{x}</p>)}</nav>
+        <Float d={0.8} amp={6} className="absolute bottom-6 right-6 z-10 hidden w-[260px] md:block"><div className="overflow-hidden rounded-[22px] p-2" style={glass(false)}><Ph id="1608068811588-3a67006b7489" w={700} className="aspect-[16/10]" style={{ borderRadius: 16 }} /><p className="px-2 pb-1 pt-3 text-[13px] font-medium">Annual skin check · 20 min · covered by most insurance</p></div></Float>
+      </div>
+    </section>
+  );
+}
+function Finder() {
+  const T = useT(); const [k, setK] = useState("Acne scars"); const r = CONCERNS[k];
+  return (
+    <Sec id="finder">
+      <Heading kicker="Treatment finder" a="What would you" b="like to change?" />
+      <div className="mt-10 flex flex-wrap justify-center gap-2">{Object.keys(CONCERNS).map((x) => <button key={x} type="button" onClick={() => setK(x)} className="rounded-full px-5 py-2.5 text-[15px] font-medium transition" style={k === x ? { background: T.a, color: "#fff" } : { background: "#fff" }}>{x}</button>)}</div>
+      <AnimatePresence mode="wait"><motion.div key={k} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.4, ease }} className="mx-auto mt-8 grid max-w-[1240px] gap-3 md:grid-cols-4">
+        <div className="p-7 text-white md:col-span-2" style={{ background: T.panel, borderRadius: 26 }}><p className="text-[13px] opacity-70">We&rsquo;d usually suggest</p><p className="mt-3 text-[34px] leading-tight" style={heading(T, { lineHeight: 1 })}>{r.t}</p><a href="#book" className="mt-8 inline-block rounded-full bg-white px-5 py-2.5 text-[14px] font-medium" style={{ color: T.ink }}>Book a consult — $75, credited</a></div>
+        {[["How many", r.s], ["Downtime", r.down], ["Price", r.p]].slice(0, 2).map(([a, b]) => <div key={a} className="bg-white p-7" style={{ borderRadius: 26 }}><p className="text-[13px]" style={{ color: T.mute }}>{a}</p><p className="mt-3 text-[20px] font-semibold leading-snug">{b}</p></div>)}
+        <div className="p-7 md:col-span-4 md:flex md:items-center md:justify-between" style={{ background: T.a2, borderRadius: 26 }}><p className="text-[13px]" style={{ color: T.mute }}>Price</p><p className="text-[40px]" style={heading(T)}>{r.p}</p></div>
+      </motion.div></AnimatePresence>
+    </Sec>
+  );
+}
 
-      {/* finder — signature */}
-      <section id="finder" className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8">
-        <In><h2 className="text-[44px] font-bold uppercase leading-none tracking-[-0.02em] sm:text-[64px]" style={head}>What would you like to change?</h2></In>
-        <div className="mt-10 flex flex-wrap gap-2">{Object.keys(CONCERNS).map((x) => <button key={x} type="button" onClick={() => setK(x)} className="rounded-full px-5 py-2.5 text-[15px] font-medium transition" style={k === x ? { background: C.violet, color: C.white } : { background: C.white }}>{x}</button>)}</div>
-        <AnimatePresence mode="wait">
-          <motion.div key={k} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.4, ease }} className="mt-8 grid gap-px overflow-hidden rounded-[24px] md:grid-cols-4" style={{ background: C.line }}>
-            {[["We'd usually suggest", r.t], ["How many", r.s], ["Downtime", r.down], ["Price", r.p]].map(([l, v], i) => <div key={l} className="p-6" style={{ background: i ? C.white : C.lav2 }}><p className="text-[13px]" style={{ color: C.mute }}>{l}</p><p className="mt-2 text-[22px] font-bold leading-tight" style={head}>{v}</p></div>)}
-          </motion.div>
-        </AnimatePresence>
-        <p className="mt-4 text-[14px]" style={{ color: C.mute }}>A starting point, not a diagnosis. Every plan begins with a $150 consult with a dermatologist, credited to your first treatment.</p>
-      </section>
-
-      <section id="doctors" className="py-20" style={{ background: C.ink, color: C.white }}>
-        <div className="mx-auto grid max-w-[1240px] gap-6 px-5 sm:px-8 md:grid-cols-3">
-          {[["Dr. Camila Reyes, MD", "Founder · FAAD", "Medical & cosmetic dermatology, 16 years"], ["Dr. Jonah Weiss, MD", "Mohs surgeon", "Skin cancer surgery and scar revision"], ["Nadia Haddad, PA-C", "Laser lead", "IPL, Vbeam and resurfacing"]].map(([n, r2, d], i) => <In key={n} d={i * 0.06}><div className="rounded-[24px] p-6" style={{ background: "rgba(255,255,255,.06)" }}><p className="text-[24px] font-bold" style={head}>{n}</p><p className="mt-1 text-[14px]" style={{ color: "#B9A7F5" }}>{r2}</p><p className="mt-5 text-[15px] opacity-75">{d}</p></div></In>)}
-        </div>
-      </section>
-
-      <section id="visit" className="mx-auto grid max-w-[1240px] gap-10 px-5 py-24 sm:px-8 lg:grid-cols-2">
-        <div><h2 className="text-[44px] font-bold uppercase leading-none sm:text-[60px]" style={head}>Book a consult</h2><p className="mt-5 text-[17px]">1200 Brickell Ave, Suite 310, Miami FL 33131<br />Mon–Fri 8–6 · Sat 9–1 · (305) 372-4410</p><p className="mt-3 text-[15px]" style={{ color: C.mute }}>Annual skin checks are billed to insurance. Cosmetic treatments are self-pay, with 0% plans over 6 months.</p></div>
-        <form onSubmit={(e) => e.preventDefault()} className="grid gap-3 rounded-[24px] p-6 sm:p-8" style={{ background: C.white }}>
-          {["Name", "Phone", "What brings you in?"].map((l) => <input key={l} placeholder={l} className="rounded-[14px] border px-4 py-3.5 text-[16px] outline-none focus:border-[#7A5CF0]" style={{ borderColor: C.line }} />)}
-          <button className="mt-2 rounded-full py-4 text-[15px] font-semibold text-white" style={{ background: C.violet }}>Request a time</button>
-        </form>
-      </section>
-      <footer className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-3 px-5 pb-10 text-[13px] sm:px-8" style={{ color: C.mute }}><span>Lumière Dermatology PA · HIPAA privacy notice</span><span>Concept project · Muhammad Bilal</span></footer>
-      <BackPill slug={site.slug} />
-    </div>
+export default function Derm({ site }) {
+  return (
+    <Pro theme={T} site={site} brand="✧ Lumière" nav={[["Treatments", "#finder"], ["Prices", "#prices"], ["Doctors", "#team"], ["Visit", "#book"]]} cta="Book a consult">
+      <GlassHero />
+      <Marquee items={["Skin checks", "Acne", "Eczema & psoriasis", "Laser", "Microneedling", "Injectables", "Mole mapping"]} />
+      <Finder />
+      <Services h={{ a: "Medical first,", b: "cosmetic second", sub: "Every cosmetic treatment starts with a medical skin check." }} items={[
+        { t: "Skin checks", d: "Full-body exam with dermoscopy. Mole mapping for high-risk patients.", p: "Insurance" },
+        { t: "Medical", d: "Acne, eczema, psoriasis, rosacea, hair loss. Most insurance accepted.", p: "Insurance" },
+        { t: "Laser", d: "IPL, Vbeam and resurfacing, done by the dermatologist, never a tech.", p: "From $350" },
+        { t: "Injectables", d: "Natural results, conservative doses. We'll tell you when not to.", p: "From $13 / unit" },
+      ]} />
+      <Prices h={{ a: "Prices", b: "in writing" }} note="Cosmetic treatments aren't covered by insurance. Payment plans via Cherry." tabs={{
+        Skin: [["Annual skin check", "Insurance", "or $160 self-pay"], ["Mole mapping", "$295"], ["Acne consult", "Insurance"]],
+        Laser: [["IPL photofacial", "$350 / session"], ["Vbeam, redness", "$400 / session"], ["RF microneedling", "$450 / session"]],
+        Injectables: [["Botox / Dysport", "from $13 / unit"], ["Lip filler, 1 syringe", "$680"], ["Consultation", "$75", "credited to treatment"]],
+      }} />
+      <Steps h={{ a: "Your first", b: "visit" }} items={[["20 min", "Skin check", "Head to toe, with a dermatoscope. Every new patient."], ["10 min", "Talk", "What you want to change, and honestly whether it will."], ["Same day", "Plan & price", "Written, with sessions and downtime."], ["Follow-up", "Photos", "Standardised before-and-after photos at every visit."]]} />
+      <Team h={{ a: "Board-certified", b: "dermatologists", cta: "Book with" }} items={[
+        { n: "Dr. Sofia Reyes", r: "Founder · MD, FAAD", y: "15 years", k: "Skin cancer screening and laser. Fluent in Spanish.", id: "1585240975858-7264fd020798", x: ["Next free", "Wed 10:20 am"] },
+        { n: "Dr. James Okoye", r: "Medical dermatology", y: "MD, FAAD", k: "Acne, eczema and skin of colour. Patient, careful, very clear.", id: "1600878459138-e1123b37cb30", x: ["Next free", "Tomorrow 2:40 pm"] },
+        { n: "Dr. Mei Chen", r: "Cosmetic & injectables", y: "MD", k: "Conservative injector. Known for talking people out of filler.", id: "1609436132311-e4b0c9370469", x: ["Next free", "Fri 11:00 am"] },
+      ]} />
+      <Reviews h={{ a: "Patients,", b: "in their words" }} items={[
+        ["Dr. Reyes found a melanoma I thought was a freckle. I owe her a lot.", "Carlos M.", "Coral Gables"],
+        ["Three microneedling sessions and my acne scars are 80% gone.", "Brianna T.", "Brickell"],
+        ["Dr. Chen told me I didn't need filler. Refreshing.", "Lauren K.", "Miami Beach"],
+        ["Finally a dermatologist who understands darker skin.", "Kemi A.", "Little Haiti"],
+      ]} />
+      <Faq h={{ a: "Before", b: "you book" }} items={[
+        ["Do you take insurance?", "Yes, for medical visits and skin checks — most PPOs and Medicare. Cosmetic treatments are self-pay."],
+        ["Who does the laser treatments?", "A board-certified dermatologist, every time. Never a technician."],
+        ["How often should I get a skin check?", "Once a year for most people, every 6 months if you've had skin cancer or have many moles."],
+        ["Is there parking?", "Validated parking in the building on Brickell Ave, level 2."],
+      ]} />
+      <Contact title={["Book a", "consult"]} places={[["Clinic", "1001 Brickell Bay Dr, Suite 1800\nMiami, FL 33131"], ["Open", "Mon–Fri 8–6\nSat 9–1"]]} fields={[["Name"], ["Phone", "tel"]]} select={Object.keys(CONCERNS).concat("Skin check")} button="Request a consult" done="We'll call to confirm within the hour." legal="Lumière Dermatology PA · FL licence ME 118204" socials={["IG", "G", "FB"]} />
+    </Pro>
   );
 }

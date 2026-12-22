@@ -10,7 +10,7 @@ import "@fontsource/instrument-sans/700.css";
 const A = (f) => `/live/inciter-sigma/${f}`;
 const TEAL = "#0E5A52", MINT = "#7FD8B8";
 const up = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-60px" }, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } };
-const W = ({ children, className = "" }) => <div className={`mx-auto w-full max-w-[1600px] px-5 sm:px-10 lg:px-[160px] ${className}`}>{children}</div>;
+const W = ({ children, className = "" }) => <div className={`mx-auto w-full max-w-[1920px] px-5 sm:px-10 lg:px-[8.33vw] ${className}`}>{children}</div>;
 
 function Logo({ dark, size = 20 }) {
   return <span className="inline-flex items-center gap-1.5 font-semibold" style={{ fontSize: size, color: dark ? "#111" : "#fff" }}><svg viewBox="0 0 20 28" style={{ height: size * 1.15 }} fill="currentColor"><path d="M14 0 3 11.5 9 13 4 26l12-13-6-1.5z" /></svg>Inciter Sigma</span>;
@@ -36,12 +36,12 @@ function Hero() {
   return (
     <section id="home" className="relative overflow-hidden" style={{ background: "linear-gradient(115deg,#050f0e 0%,#0d3b35 35%,#2f8f7d 62%,#bfe9dc 85%,#ffffff 100%)" }}>
       <div className="absolute inset-0 opacity-25" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px)", backgroundSize: "64px 64px", maskImage: "linear-gradient(180deg,#000 30%,transparent 80%)" }} />
-      <motion.img src={A("banner.jpg")} alt="Robotic hand holding Earth" initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4 }} className="pointer-events-none absolute right-0 top-0 h-full w-[70%] object-cover object-left mix-blend-screen sm:w-[58%] lg:w-[58.7%]" style={{ maskImage: "linear-gradient(90deg,transparent,#000 30%), linear-gradient(180deg,#000 70%,transparent)", WebkitMaskImage: "linear-gradient(180deg,#000 65%,transparent 100%)" }} />
+      <motion.img src={A("banner.jpg")} alt="Robotic hand holding Earth" initial={{ opacity: 0, scale: 1.05 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4 }} className="pointer-events-none absolute bottom-[-2%] right-[-30%] h-[40%] w-auto max-w-none mix-blend-screen sm:bottom-auto sm:left-[57.5%] sm:right-auto sm:top-0 sm:h-auto sm:w-[58.7vw]" />
       <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-white" />
       <Nav />
-      <W className="relative z-10 pb-40 pt-40 sm:pt-[300px] lg:pb-[260px]">
-        <motion.h1 {...up} className="max-w-[42vw] min-w-[300px] text-[40px] font-semibold leading-[1.05] text-white sm:text-[56px] lg:text-[clamp(48px,4.17vw,80px)]">We Build Intelligent Software &amp; AI Automation Systems.</motion.h1>
-        <motion.p {...up} className="mt-6 max-w-[46vw] min-w-[300px] text-[16px] font-medium text-white/85 sm:text-[18px] lg:text-[clamp(16px,1.15vw,22px)]">We offer tailored services to meet diverse client needs, from mobile app development and full-stack web platforms to cloud transformation, AI-driven products, and connected-device</motion.p>
+      <W className="relative z-10 pb-[300px] pt-36 sm:pb-40 sm:pt-[260px] lg:pb-[16vw] lg:pt-[20vw]">
+        <motion.h1 {...up} className="h1x max-w-[640px] text-[40px] font-semibold leading-[1.05] text-white sm:text-[56px] lg:max-w-[50vw]">We Build Intelligent Software &amp; AI Automation Systems.</motion.h1>
+        <motion.p {...up} className="px mt-6 max-w-[640px] text-[16px] font-medium sm:text-[18px] lg:max-w-[47vw]" style={{ color: "rgba(255,255,255,.88)" }}>We offer tailored services to meet diverse client needs, from mobile app development and full-stack web platforms to cloud transformation, AI-driven products, and connected-device</motion.p>
         <motion.div {...up} className="mt-10 flex flex-wrap gap-4"><a href="#services" className="rounded-full bg-white px-8 py-3.5 text-[18px] text-[#111]">Explore Solution</a><a href="#products" className="rounded-full border border-white/50 px-8 py-3.5 text-[18px] text-white/90 backdrop-blur">View Our Product</a></motion.div>
       </W>
     </section>
@@ -57,17 +57,17 @@ function Services() {
   const [a, setA] = useState(0);
   return (
     <section id="services" className="overflow-hidden py-12 lg:py-20">
-      <div className="mx-auto grid max-w-[1920px] gap-12 px-5 sm:px-10 lg:grid-cols-[minmax(0,700px)_1fr] lg:pl-[160px] lg:pr-0">
+      <div className="mx-auto grid max-w-[1920px] gap-12 px-5 sm:px-10 lg:grid-cols-[minmax(0,36.5vw)_1fr] lg:pl-[8.33vw] lg:pr-0">
         <ul className="border-b border-black/15">
           {SERV.map((s, i) => (
             <li key={s} className="border-t border-black/15 first:border-t-0">
-              <button onClick={() => setA(i)} className="flex w-full items-baseline gap-6 py-6 text-left"><span className="text-[26px] font-bold sm:text-[35px]">{String(i + 1).padStart(2, "0")}/</span><span className="text-[26px] font-medium sm:text-[35px]">{s}</span></button>
+              <button onClick={() => setA(i)} className="flex w-full items-baseline gap-6 py-6 text-left lg:py-[2.3vw]"><span className="text-[26px] font-bold sm:text-[35px]">{String(i + 1).padStart(2, "0")}/</span><span className="text-[26px] font-medium sm:text-[35px]">{s}</span></button>
               <AnimatePresence>{a === i && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden"><div className="pb-7 pl-0 sm:pl-[106px]"><p className="max-w-[520px] text-[18px] text-black/70">We offer tailored services to meet diverse client needs, from mobile app development and full-stack web platforms to cloud transformation, AI-driven products, and connected-device</p><a href="#contact" className="mt-5 inline-block rounded-full border border-black/40 px-6 py-2.5 text-[18px]">Learn More</a></div></motion.div>}</AnimatePresence>
             </li>
           ))}
         </ul>
-        <motion.div {...up} className="relative -mr-[260px] hidden self-start overflow-hidden rounded-l-[28px] bg-[#0a0e16] p-3 shadow-2xl lg:block"><img src={A("dashboard.jpg")} alt="Portfolio dashboard UI" className="w-[1178px] max-w-none rounded-[20px]" /></motion.div>
-        <motion.img {...up} src={A("dashboard.jpg")} alt="Portfolio dashboard UI" className="w-full rounded-2xl lg:hidden" />
+        <motion.div {...up} className="relative hidden self-start overflow-hidden rounded-l-[28px] bg-[#0a0e16] p-3 shadow-2xl lg:block"><img src={A("dashboard.jpg")} alt="Portfolio dashboard UI" className="w-[61.4vw] max-w-none rounded-[20px]" /></motion.div>
+        <div className="-mx-5 overflow-x-auto pl-5 sm:-mx-10 sm:pl-10 lg:hidden"><img src={A("dashboard.jpg")} alt="Portfolio dashboard UI" className="w-[760px] max-w-none rounded-2xl" /></div>
       </div>
     </section>
   );
@@ -78,15 +78,15 @@ function Products() {
     <section id="products" className="relative overflow-hidden pt-24 text-white" style={{ background: "radial-gradient(120% 90% at 50% 100%,#7FD8B8 0%,#2d8f7b 35%,#0f4d45 70%,#06211e 100%)" }}>
       <W>
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start"><motion.h2 {...up} className="text-[40px] leading-tight sm:text-[56px] lg:text-[70px]">Our SaaS Based Products</motion.h2><motion.p {...up} className="max-w-[580px] text-[18px] text-white/85 lg:text-right">We offer tailored services to meet diverse client needs, from mobile app development and full-stack web platforms to cloud transformation, AI-driven products, and connected-device</motion.p></div>
-        <motion.div {...up} className="relative mx-auto mt-14 max-w-[1124px] overflow-hidden rounded-t-[22px] border-[10px] border-b-0 border-white/90 shadow-2xl"><img src={A("craftui.jpg")} alt="CRAFTUI SaaS dashboard" className="w-full" /></motion.div>
+        <motion.div {...up} className="relative -mx-5 mt-14 overflow-x-auto px-5 sm:mx-auto sm:max-w-[1124px] sm:px-0"><div className="w-[720px] overflow-hidden rounded-t-[22px] border-[8px] border-b-0 border-white/90 shadow-2xl sm:w-full sm:border-[10px] sm:border-b-0"><img src={A("craftui.jpg")} alt="CRAFTUI SaaS dashboard" className="w-full" /></div></motion.div>
       </W>
       <div className="relative border-t border-white/20 bg-[#0d5a50]/40 py-14 backdrop-blur-sm">
         <W className="grid gap-10 md:grid-cols-3">
           {[0, 1, 2].map((i) => (
             <motion.div key={i} {...up} transition={{ delay: i * 0.1, duration: 0.6 }}>
               <div className="h-[3px] w-full bg-white/30"><motion.div className="h-full bg-white" initial={{ width: "0%" }} whileInView={{ width: i === 0 ? "45%" : "100%" }} viewport={{ once: true }} transition={{ duration: 1.4, delay: 0.2 + i * 0.2 }} /></div>
-              <p className="mt-6 text-[28px]">Lorem ipsum dolor sit amet</p>
-              <p className="mt-3 text-[20px] leading-snug text-white/80">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
+              <p className="mt-6 text-[22px] sm:text-[28px]">Lorem ipsum dolor sit amet</p>
+              <p className="mt-3 text-[16px] leading-snug text-white/80 sm:text-[20px]">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
             </motion.div>
           ))}
         </W>
@@ -98,7 +98,7 @@ function Products() {
 const MGMT = ["Time Of Management", "Onboarding", "Opportunity Management", "Purchase Order Management", "Expertise Management", "Contact Renewal Management", "Incident Management", "Opportunity Management"];
 function Row({ kicker, title, cta, children }) {
   return (
-    <div className="grid gap-10 border-t border-white/15 py-16 first:border-t-0 lg:grid-cols-[minmax(300px,1fr)_minmax(0,1.7fr)] lg:items-center">
+    <div className="grid gap-10 border-t border-white/15 py-16 first:border-t-0 lg:py-[3vw] lg:grid-cols-[minmax(300px,1fr)_minmax(0,1.7fr)] lg:items-center">
       <motion.div {...up}><p className="text-[18px] uppercase text-white/55">{kicker}</p><p className="mt-4 max-w-[420px] text-[26px] leading-snug text-white sm:text-[30px]">{title}</p><a href="#contact" className="mt-8 inline-block rounded-full border border-white/50 px-8 py-4 text-[22px] text-white">{cta}</a></motion.div>
       <motion.div {...up}>{children}</motion.div>
     </div>
@@ -111,12 +111,12 @@ function Enterprise() {
       <W>
         <motion.h2 {...up} className="text-center text-[30px] sm:text-[42px] lg:text-[50px]">Enterprise AI Systems - Built Around Your Business.</motion.h2>
         <div className="mt-14">
-          <Row kicker="AI Automation Systems" title="Intelligent workflows that automate repetitive operations." cta="Explore Automation"><div className="overflow-hidden" style={{ maskImage: "linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)" }}><motion.img src={A("tech-stack.jpg")} alt="Tech stack" className="w-full" animate={{ x: [0, -18, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} /></div></Row>
-          <Row kicker="AI Agents Marketplace" title="1000+ AI Agents to uplevel all your business application" cta="Browse all agent marketplace"><div className="overflow-hidden" style={{ maskImage: "linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)" }}><motion.img src={A("agents.jpg")} alt="AI agents marketplace" className="w-full" animate={{ x: [0, 18, 0] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} /></div></Row>
+          <Row kicker="AI Automation Systems" title="Intelligent workflows that automate repetitive operations." cta="Explore Automation"><div className="-mx-5 overflow-hidden sm:mx-0" style={{ maskImage: "linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)" }}><motion.img src={A("tech-stack.jpg")} alt="Tech stack" className="w-[150%] max-w-none sm:w-full" animate={{ x: [0, -18, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} /></div></Row>
+          <Row kicker="AI Agents Marketplace" title="1000+ AI Agents to uplevel all your business application" cta="Browse all agent marketplace"><div className="-mx-5 overflow-hidden sm:mx-0" style={{ maskImage: "linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)" }}><motion.img src={A("agents.jpg")} alt="AI agents marketplace" className="w-[150%] max-w-none sm:w-full" animate={{ x: [0, 18, 0] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }} /></div></Row>
           <Row kicker="Business Initiatives" title="Curated sets of AI agents to power enterprise demands" cta="See All Initiatives">
-            <div className="grid gap-4 sm:grid-cols-[230px_1fr] sm:items-center">
-              <ul className="space-y-1">{MGMT.map((x, i) => <li key={i}><button onClick={() => setM(i)} className={`w-full px-3 py-2 text-left text-[18px] transition ${m === i ? "bg-white font-semibold text-black" : i === 0 || i === MGMT.length - 1 ? "text-white/35" : "text-white/80 hover:text-white"}`}>{x}</button></li>)}</ul>
-              <AnimatePresence mode="wait"><motion.div key={m} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="rounded-[18px] bg-white p-5 text-black" style={{ maskImage: "linear-gradient(90deg,#000 75%,transparent)" }}><p className="text-[26px] font-semibold">{MGMT[m]}</p><p className="mt-3 text-[18px] font-semibold">System:</p><img src={A("opportunity.jpg")} alt="" className="mt-2 w-full max-w-[640px] invert-0" style={{ clipPath: "inset(16% 0 30% 0)", marginTop: -30, marginBottom: -60 }} /><p className="mt-3 text-[18px] font-semibold">AI Agents</p><span className="mt-2 inline-block rounded-full bg-[#eee] px-6 py-2.5 text-[18px] font-semibold">Sales</span></motion.div></AnimatePresence>
+            <div className="grid gap-4 sm:grid-cols-[300px_1fr] sm:items-center">
+              <ul className="flex gap-2 overflow-x-auto pb-2 sm:block sm:space-y-1 sm:overflow-visible">{MGMT.map((x, i) => <li key={i}><button onClick={() => setM(i)} className={`w-max whitespace-nowrap rounded-full px-4 py-2 text-left text-[15px] transition sm:w-full sm:whitespace-normal sm:rounded-none sm:px-3 sm:text-[18px] ${m === i ? "bg-white font-semibold text-black" : i === 0 || i === MGMT.length - 1 ? "text-white/35" : "text-white/80 hover:text-white"}`}>{x}</button></li>)}</ul>
+              <AnimatePresence mode="wait"><motion.div key={m} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} className="overflow-hidden rounded-[18px] bg-white p-5 text-black" style={{ maskImage: "linear-gradient(90deg,#000 70%,transparent)" }}><p className="text-[26px] font-semibold">{MGMT[m]}</p><p className="mt-3 text-[18px] font-semibold">System:</p><div className="mt-3 h-[60px] overflow-hidden sm:h-[80px]"><img src={A("opportunity.jpg")} alt="Connected systems" className="w-[600px] max-w-none sm:w-[790px]" style={{ marginTop: "-38px" }} /></div><p className="mt-3 text-[18px] font-semibold">AI Agents</p><span className="mt-2 inline-block rounded-full bg-[#eee] px-6 py-2.5 text-[18px] font-semibold">Sales</span></motion.div></AnimatePresence>
             </div>
           </Row>
         </div>
@@ -140,15 +140,15 @@ function Flow() {
     <section className="relative overflow-hidden py-20 lg:py-28" style={{ background: "radial-gradient(80% 70% at 50% 50%,#8fe0c4 0%,#3f9f88 40%,#145e54 100%)" }}>
       <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px)", backgroundSize: "56px 56px" }} />
       <W className="relative">
-        <div className="grid items-center gap-6 lg:grid-cols-[380px_1fr_380px]">
-          <div className="grid gap-6 lg:gap-16">{FLOW.slice(0, 3).map(([t, d, ic]) => <FlowCard key={t} t={t} d={d} ic={ic} side="l" />)}</div>
-          <div className="relative order-first flex h-48 items-center justify-center lg:order-none lg:h-[640px]">
+        <div className="grid items-center gap-6 lg:grid-cols-[20vw_1fr_20vw]">
+          <div className="grid gap-6 lg:gap-[5vw]">{FLOW.slice(0, 3).map(([t, d, ic]) => <FlowCard key={t} t={t} d={d} ic={ic} side="l" />)}</div>
+          <div className="relative order-first flex h-48 items-center justify-center lg:order-none lg:h-full lg:min-h-[640px]">
             <svg className="absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 400 640" preserveAspectRatio="none" fill="none" stroke="white" strokeWidth="1.5" strokeDasharray="6 6">
               <path d="M0 105 C150 105 120 320 190 320" /><path d="M0 320 H190" /><path d="M0 535 C150 535 120 320 190 320" /><path d="M400 105 C250 105 280 320 210 320" /><path d="M400 320 H210" /><path d="M400 535 C250 535 280 320 210 320" />
             </svg>
             <motion.div initial={{ scale: 0.8, opacity: 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} className="relative rounded-[16px] bg-white px-8 py-5 shadow-xl"><Logo dark size={34} /></motion.div>
           </div>
-          <div className="grid gap-6 lg:gap-16">{FLOW.slice(3).map(([t, d, ic]) => <FlowCard key={t} t={t} d={d} ic={ic} side="r" />)}</div>
+          <div className="grid gap-6 lg:gap-[5vw]">{FLOW.slice(3).map(([t, d, ic]) => <FlowCard key={t} t={t} d={d} ic={ic} side="r" />)}</div>
         </div>
         <motion.div {...up} className="mx-auto mt-16 grid max-w-[1180px] grid-cols-2 gap-4 rounded-[16px] bg-white/20 p-5 backdrop-blur md:grid-cols-4">
           {[["48+", "AI Automation Built"], ["70%", "Average Time Saved"], ["95%", "Process Accuracy"], ["24/7", "Automated Operations"]].map(([n, l]) => <div key={l} className="flex items-center gap-3 text-white"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-white/70">◷</span><div><p className="text-[24px] font-semibold">{n}</p><p className="text-[14px] text-white/80 sm:text-[16px]">{l}</p></div></div>)}
@@ -226,7 +226,7 @@ function Footer() {
 export default function InciterSigma() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#111]" style={{ fontFamily: '"Instrument Sans", system-ui, sans-serif' }}>
-      <Hero /><Quote /><Services /><Products /><Enterprise /><Flow /><Experts /><Reviews /><Contact /><Footer />
+      <style>{`@media (min-width:1024px){.h1x{font-size:clamp(52px,4.17vw,80px)}.px{font-size:clamp(16px,1.15vw,22px)}}`}</style><Hero /><Quote /><Services /><Products /><Enterprise /><Flow /><Experts /><Reviews /><Contact /><Footer />
     </div>
   );
 }

@@ -1,0 +1,6 @@
+// Client website designs (Figma) with coded live builds where available.
+// h = height of the 768-wide... screenshot is 710px wide; h in screenshot pixels.
+export const designs = [
+  { slug: "optimal-living", name: "Optimal Living", tag: "Care & support services", src: "/work/designs/optimal-living.jpg", h: 3265, live: "/live/optimal-living" },
+];
+export const getDesign = (slug) => designs.find((d) => d.slug === slug);

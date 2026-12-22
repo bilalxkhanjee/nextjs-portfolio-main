@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRightIcon, ArrowLeftIcon, CheckIcon } from "@heroicons/react/24/outline";
 import WorkHeader, { WorkFooter } from "../../WorkHeader";
 import DeviceMockups from "./DeviceMockups";
+import CaseDock from "./CaseDock";
 import { sites, getSite } from "../../data/sites";
 import { industryLabel } from "../../data/industries";
 import { img } from "../../data/photos";
@@ -32,7 +33,7 @@ export default function CaseStudy({ params }) {
     <main className="min-h-screen bg-paper">
       <WorkHeader />
       <article>
-        <section className="mx-auto max-w-[1400px] px-5 pt-10 sm:px-8 lg:px-12">
+        <section id="overview" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pt-10 sm:px-8 lg:px-12">
           <Link href={`/work/websites?industry=${s.industry}`} className="inline-flex items-center gap-2 text-sm font-medium text-ink/60 hover:text-ink">
             <ArrowLeftIcon className="h-4 w-4" /> {industryLabel(s.industry)} websites
           </Link>
@@ -54,14 +55,14 @@ export default function CaseStudy({ params }) {
           </div>
         </section>
 
-        <section className="mx-auto mt-12 max-w-[1400px] px-3 sm:px-6 lg:px-12">
+        <section id="preview" className="mx-auto mt-12 max-w-[1400px] scroll-mt-24 px-3 sm:px-6 lg:px-12">
           <div className="rounded-[32px] px-4 pb-16 pt-10 sm:px-10" style={{ background: `linear-gradient(135deg, ${s.theme.ac}22, ${s.theme.bg})` }}>
             <DeviceMockups slug={s.slug} name={s.name} />
           </div>
           <p className="mt-3 text-center text-xs text-ink/50">Live preview of the site. Open it full screen with “View website”.</p>
         </section>
 
-        <section className="mx-auto grid max-w-[1400px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-3 lg:px-12">
+        <section id="details" className="mx-auto grid max-w-[1400px] scroll-mt-24 gap-10 px-5 py-16 sm:px-8 lg:grid-cols-3 lg:px-12">
           <dl className="grid content-start gap-6 rounded-[24px] bg-white p-7">
             {[["Client", `${s.name} (fictional)`], ["Industry", industryLabel(s.industry)], ["My role", cs.role], ["Tools", cs.tools.join(", ")], ["Year", "2026"]].map(([k, v]) => (
               <div key={k}><dt className="text-xs font-semibold uppercase tracking-[0.15em] text-ink/45">{k}</dt><dd className="mt-1 font-semibold">{v}</dd></div>
@@ -93,7 +94,7 @@ export default function CaseStudy({ params }) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+        <section id="design" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 sm:px-8 lg:px-12">
           <div className="grid gap-6 rounded-[28px] bg-ink p-7 text-white sm:p-10 lg:grid-cols-[1fr_1.4fr]">
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-300">Design system</h2>
@@ -114,7 +115,7 @@ export default function CaseStudy({ params }) {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 lg:px-12">
+        <section id="gallery" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 py-16 sm:px-8 lg:px-12">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {s.photos.map((p, k) => (
               // eslint-disable-next-line @next/next/no-img-element
@@ -142,6 +143,8 @@ export default function CaseStudy({ params }) {
           </section>
         )}
       </article>
+      <div className="h-24" />
+      <CaseDock slug={s.slug} next={{ slug: next.slug }} tabs={[["overview", "Overview"], ["preview", "Preview"], ["details", "Details"], ["design", "Font & Color"], ["gallery", "Photos"]]} />
       <WorkFooter />
     </main>
   );

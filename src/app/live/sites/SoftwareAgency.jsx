@@ -92,12 +92,12 @@ function Hero() {
   );
 }
 
-const LOGOS = ["lg-adobe", "lg-square", "lg-nba", "lg-checkr", "lg-twilio", "lg-broadcom", "lg-sendoso", "lg-zendesk"];
+const LOGOS = ["lg-adobe", "lg-square", "lg-1password", "lg-nba", "lg-adobe", "lg-motive", "lg-checkr", "lg-twilio", "lg-broadcom", "lg-sendoso", "lg-brex", "lg-univision", "lg-zendesk"];
 function Clients() {
   const col = (list, d) => (
     <div className="relative h-full overflow-hidden">
       <div className="flex flex-col items-center" style={{ animation: `saUp ${d}s linear infinite`, gap: "max(30px, calc(48 * var(--u)))" }}>
-        {[...list, ...list].map((l, i) => <img key={i} src={A(`${l}.png`)} alt={l.slice(3)} className="h-auto opacity-70" style={{ width: "max(110px, calc(170 * var(--u)))", maxHeight: 90, objectFit: "contain" }} />)}
+        {[...list, ...list].map((l, i) => <img key={i} src={A(`${l}.png`)} alt={l.slice(3)} className="h-auto opacity-60" style={{ width: "max(110px, calc(170 * var(--u)))", maxHeight: 90, objectFit: "contain" }} />)}
       </div>
     </div>
   );
@@ -112,8 +112,8 @@ function Clients() {
         </div>
       </motion.div>
       <div className="grid h-[360px] grid-cols-2 lg:h-[calc(700*var(--u))] lg:pr-[calc(150*var(--u))]" style={{ maskImage: "linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)" }}>
-        {col(LOGOS.slice(0, 4).concat(["lg-salesforce"]), 26)}
-        {col(LOGOS.slice(4), 32)}
+        {col(LOGOS.slice(0, 6), 26)}
+        {col(LOGOS.slice(6), 32)}
       </div>
     </section>
   );
@@ -251,8 +251,8 @@ function How() {
 
 const REVIEWS = [
   { q: "\"We chose Welcome because it’s intuitive, beautifully designed, and made for attendee interaction, making it the perfect way to uplevel our experiences. The Slack-like chat, on-stage Q&A, and polling has increased audience engagement.\"", n: "Ally Masi", r: "Founder of SaaS startup", av: "av1.jpg", logo: <img src={A("lg-salesforce.png")} alt="Salesforce" style={{ width: "max(110px, calc(160 * var(--u)))" }} /> },
-  { q: <>“Before Welcome, I had to get a switcher, use Ecamm, OBS and always needed this or that to make it all work. Now, one or two people can run our virtual events easily without any special equipment. <b>With just one platform, we can do everything we want</b>.”</>, n: "Talisha Brantley", r: "CTO of logistics company", av: "av2.jpg", logo: <span className="font-serif text-[2em] tracking-tight">Bitwise<sup className="text-[0.3em]">®</sup></span> },
-  { q: <>&quot;The Welcome experience has been 10 out of 10. When our sponsors like Facebook are considering sponsoring our events, Welcome is our <b>&quot;secret weapon&quot;</b></>, n: "Jordan Lee", r: "Head of Events", av: "av3.jpg", logo: <span className="text-[2.2em] italic" style={{ fontFamily: "cursive" }}>dribbble</span> },
+  { q: <>“Before Welcome, I had to get a switcher, use Ecamm, OBS and always needed this or that to make it all work. Now, one or two people can run our virtual events easily without any special equipment. <b>With just one platform, we can do everything we want</b>.”</>, n: "Talisha Brantley", r: "CTO of logistics company", av: "av2.jpg", logo: <img src={A("lg-bitwise.png")} alt="Bitwise" style={{ width: "max(130px, calc(205 * var(--u)))" }} /> },
+  { q: <>&quot;The Welcome experience has been 10 out of 10. When our sponsors like Facebook are considering sponsoring our events, Welcome is our <b>&quot;secret weapon&quot;</b></>, n: "Jordan Lee", r: "Head of Events", av: "av3.jpg", logo: <span className="text-[2.2em] font-semibold italic tracking-tight" style={{ fontFamily: "'Brush Script MT', cursive" }}>dribbble</span> },
 ];
 function Loved() {
   const ref = useRef(null);

@@ -240,7 +240,7 @@ export default function GripNRip() {
   const total = cart.reduce((s, p) => s + p.p, 0);
   return (
     <div className="gr">
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Nav cart={total} count={cart.length} />
       <Hero /><Categories /><Featured add={add} view={setQuick} /><Video /><Arrivals add={add} view={setQuick} /><Collection /><Footer />
       <AnimatePresence>

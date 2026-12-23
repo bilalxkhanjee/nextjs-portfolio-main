@@ -5,11 +5,13 @@ import Magnetic from "./Magnetic";
 import SoftwareAgency from "./SoftwareAgency";
 import EventSahulat from "./EventSahulat";
 import GripNRip from "./GripNRip";
+import LeoJackson from "./LeoJackson";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
   "optimal-living": { name: "Optimal Living", Component: OptimalLiving },
   "inciter-sigma": { name: "Inciter Sigma", Component: InciterSigma },
+  "leo-jackson": { name: "Leo Jackson", Component: LeoJackson },
   "grip-n-rip": { name: "Grip-n-Rip", Component: GripNRip },
   "event-sahulat": { name: "Event Sahulat", Component: EventSahulat },
   "software-agency": { name: "Software Agency", Component: SoftwareAgency },

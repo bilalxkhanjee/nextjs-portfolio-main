@@ -342,7 +342,7 @@ function Footer() {
 export default function EventSahulat() {
   return (
     <div className="es">
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Loader /><Nav /><Hero /><About /><Marquee /><Services /><Occasions /><Numbers /><Featured /><How /><Testimonial /><ForBusiness /><Footer />
     </div>
   );

@@ -463,7 +463,7 @@ function Footer() {
 export default function Magnetic() {
   return (
     <div className="mg">
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Hero /><Clients /><Services /><Projects /><Team /><Stats /><Tech /><Testimonials /><Footer />
     </div>
   );

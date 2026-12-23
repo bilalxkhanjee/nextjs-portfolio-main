@@ -389,7 +389,7 @@ function Footer() {
 export default function SoftwareAgency() {
   return (
     <div className="sa">
-      <style>{CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <Nav /><Hero /><Clients /><Uncover /><Services /><Quote /><Projects /><How /><Loved /><Build /><Contact /><Impact /><Footer />
     </div>
   );

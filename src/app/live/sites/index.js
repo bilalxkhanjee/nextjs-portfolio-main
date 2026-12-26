@@ -33,6 +33,7 @@ import NachshonYisrael from "./NachshonYisrael";
 import AccudynamicsGroup from "./AccudynamicsGroup";
 import Toysion from "./Toysion";
 import QualityMarbleDesign from "./QualityMarbleDesign";
+import ProfitableFundraising from "./ProfitableFundraising";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -71,4 +72,5 @@ export const liveSites = {
   "accudynamics-group": { name: "Accudynamics Group", Component: AccudynamicsGroup },
   "toysion": { name: "Toysion", Component: Toysion },
   "quality-marble-design": { name: "Quality Marble Design", Component: QualityMarbleDesign },
+  "profitable-fundraising": { name: "Profitable Fundraising Ideas", Component: ProfitableFundraising },
 };

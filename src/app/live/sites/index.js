@@ -37,6 +37,7 @@ import ProfitableFundraising from "./ProfitableFundraising";
 import SharonBWild from "./SharonBWild";
 import CarrieAnnLee from "./CarrieAnnLee";
 import DueDiligence from "./DueDiligence";
+import MartinezCart from "./MartinezCart";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -79,4 +80,5 @@ export const liveSites = {
   "sharon-b-wild": { name: "Sharon B Wild", Component: SharonBWild },
   "carrieann-lee": { name: "CarrieAnn Lee", Component: CarrieAnnLee },
   "due-diligence": { name: "Due Diligence Specialist", Component: DueDiligence },
+  "martinez-cart": { name: "Martinez Cart Inc", Component: MartinezCart },
 };

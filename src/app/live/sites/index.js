@@ -42,6 +42,7 @@ import Northvale from "./Northvale";
 import MyDailyDay from "./MyDailyDay";
 import Cyfersoft from "./Cyfersoft";
 import Netra from "./Netra";
+import LifeIsHard from "./LifeIsHard";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -89,4 +90,5 @@ export const liveSites = {
   "my-daily-day": { name: "My Daily Day", Component: MyDailyDay },
   "cyfersoft": { name: "Cyfersoft", Component: Cyfersoft },
   "netra": { name: "Netra", Component: Netra },
+  "life-is-hard": { name: "Life is Hard: Marriage is Easy", Component: LifeIsHard },
 };

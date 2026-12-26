@@ -3,6 +3,7 @@
 export const designs = [
   { slug: "optimal-living", name: "Optimal Living", tag: "Care & support services", src: "/work/designs/optimal-living.jpg", h: 3265, live: "/live/optimal-living" },
   { slug: "algosol", name: "ALGOSOL", tag: "AI automation agency", src: "/work/designs/algosol.jpg", h: 5475, live: "/live/algosol" },
+  { slug: "prof-filer", name: "Prof. Filer", tag: "AI personality assessment web app", src: "/work/designs/prof-filer.jpg", h: 2665, live: "/live/prof-filer" },
   { slug: "enriques-autocare", name: "Enrique’s AutoCare", tag: "Car detailing studio website", src: "/work/designs/enriques-autocare.jpg", h: 2758, live: "/live/enriques-autocare" },
   { slug: "lawrence-billings", name: "Lawrence Billings", tag: "Author website — Hath God Said… book series", src: "/work/designs/lawrence-billings.jpg", h: 2291, live: "/live/lawrence-billings" },
   { slug: "palm-crest", name: "Palm Crest Villas", tag: "55+ condo community website (Condo 8)", src: "/work/designs/palm-crest.jpg", h: 1768, live: "/live/palm-crest" },

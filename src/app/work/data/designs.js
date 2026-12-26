@@ -3,6 +3,7 @@
 export const designs = [
   { slug: "optimal-living", name: "Optimal Living", tag: "Care & support services", src: "/work/designs/optimal-living.jpg", h: 3265, live: "/live/optimal-living" },
   { slug: "algosol", name: "ALGOSOL", tag: "AI automation agency", src: "/work/designs/algosol.jpg", h: 5475, live: "/live/algosol" },
+  { slug: "crystal-fairbairn", name: "Crystal Fairbairn", tag: "Author & speaker — Surrender book and workshops", src: "/work/designs/crystal-fairbairn.jpg", h: 4195, live: "/live/crystal-fairbairn" },
   { slug: "hollie-benyosef", name: "Hollie Benyosef", tag: "Children’s book author — Schnauzer Tales", src: "/work/designs/hollie-benyosef.jpg", h: 2114, live: "/live/hollie-benyosef" },
   { slug: "coral-haven", name: "Coral Haven", tag: "55+ condo association community website", src: "/work/designs/coral-haven.jpg", h: 1787, live: "/live/coral-haven" },
   { slug: "james-charles", name: "James Charles", tag: "Author & psychologist website — memoir, media & speaking", src: "/work/designs/james-charles.jpg", h: 2877, live: "/live/james-charles" },

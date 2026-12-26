@@ -18,6 +18,7 @@ import CharlesReeves from "./CharlesReeves";
 import JamesCharles from "./JamesCharles";
 import CoralHaven from "./CoralHaven";
 import HollieBenyosef from "./HollieBenyosef";
+import CrystalFairbairn from "./CrystalFairbairn";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -41,4 +42,5 @@ export const liveSites = {
   "james-charles": { name: "James Charles", Component: JamesCharles },
   "coral-haven": { name: "Coral Haven", Component: CoralHaven },
   "hollie-benyosef": { name: "Hollie Benyosef", Component: HollieBenyosef },
+  "crystal-fairbairn": { name: "Crystal Fairbairn", Component: CrystalFairbairn },
 };

@@ -23,6 +23,7 @@ import PalmCrest from "./PalmCrest";
 import LawrenceBillings from "./LawrenceBillings";
 import EnriquesAutoCare from "./EnriquesAutoCare";
 import ProfFiler from "./ProfFiler";
+import TrueToYou from "./TrueToYou";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -51,4 +52,5 @@ export const liveSites = {
   "lawrence-billings": { name: "Lawrence Billings", Component: LawrenceBillings },
   "enriques-autocare": { name: "Enrique’s AutoCare", Component: EnriquesAutoCare },
   "prof-filer": { name: "Prof. Filer", Component: ProfFiler },
+  "true-to-you": { name: "True To You Transitions", Component: TrueToYou },
 };

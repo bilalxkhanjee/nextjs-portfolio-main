@@ -35,6 +35,7 @@ import Toysion from "./Toysion";
 import QualityMarbleDesign from "./QualityMarbleDesign";
 import ProfitableFundraising from "./ProfitableFundraising";
 import SharonBWild from "./SharonBWild";
+import CarrieAnnLee from "./CarrieAnnLee";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -75,4 +76,5 @@ export const liveSites = {
   "quality-marble-design": { name: "Quality Marble Design", Component: QualityMarbleDesign },
   "profitable-fundraising": { name: "Profitable Fundraising Ideas", Component: ProfitableFundraising },
   "sharon-b-wild": { name: "Sharon B Wild", Component: SharonBWild },
+  "carrieann-lee": { name: "CarrieAnn Lee", Component: CarrieAnnLee },
 };

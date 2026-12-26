@@ -3,6 +3,7 @@
 export const designs = [
   { slug: "optimal-living", name: "Optimal Living", tag: "Care & support services", src: "/work/designs/optimal-living.jpg", h: 3265, live: "/live/optimal-living" },
   { slug: "algosol", name: "ALGOSOL", tag: "AI automation agency", src: "/work/designs/algosol.jpg", h: 5475, live: "/live/algosol" },
+  { slug: "carrieann-lee", name: "CarrieAnn Lee", tag: "Author", src: "/work/designs/carrieann-lee.jpg", h: 3113, live: "/live/carrieann-lee" },
   { slug: "sharon-b-wild", name: "Sharon B Wild", tag: "Author", src: "/work/designs/sharon-b-wild.jpg", h: 4425, live: "/live/sharon-b-wild" },
   { slug: "profitable-fundraising", name: "Profitable Fundraising Ideas", tag: "Fundraising", src: "/work/designs/profitable-fundraising.jpg", h: 3693, live: "/live/profitable-fundraising" },
   { slug: "quality-marble-design", name: "Quality Marble Design", tag: "Interior", src: "/work/designs/quality-marble-design.jpg", h: 3488, live: "/live/quality-marble-design" },

@@ -46,6 +46,7 @@ import LifeIsHard from "./LifeIsHard";
 import TakeOffYachts from "./TakeOffYachts";
 import Staycoin from "./Staycoin";
 import Thonglana from "./Thonglana";
+import Flux from "./Flux";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -97,4 +98,5 @@ export const liveSites = {
   "take-off-yachts": { name: "Take Off Yachts", Component: TakeOffYachts },
   "staycoin": { name: "Staycoin", Component: Staycoin },
   "thonglana": { name: "Thonglana", Component: Thonglana },
+  "flux": { name: "Flux", Component: Flux },
 };

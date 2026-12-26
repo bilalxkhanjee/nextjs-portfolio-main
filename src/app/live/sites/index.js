@@ -40,6 +40,7 @@ import DueDiligence from "./DueDiligence";
 import MartinezCart from "./MartinezCart";
 import Northvale from "./Northvale";
 import MyDailyDay from "./MyDailyDay";
+import Cyfersoft from "./Cyfersoft";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -85,4 +86,5 @@ export const liveSites = {
   "martinez-cart": { name: "Martinez Cart Inc", Component: MartinezCart },
   "northvale": { name: "Northvale }; Co", Component: Northvale },
   "my-daily-day": { name: "My Daily Day", Component: MyDailyDay },
+  "cyfersoft": { name: "Cyfersoft", Component: Cyfersoft },
 };

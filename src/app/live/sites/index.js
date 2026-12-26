@@ -31,6 +31,7 @@ import CortezVillas from "./CortezVillas";
 import GrievingInPlainSight from "./GrievingInPlainSight";
 import NachshonYisrael from "./NachshonYisrael";
 import AccudynamicsGroup from "./AccudynamicsGroup";
+import Toysion from "./Toysion";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -67,4 +68,5 @@ export const liveSites = {
   "grieving-in-plain-sight": { name: "Grieving In Plain Sight", Component: GrievingInPlainSight },
   "nachshon-yisrael": { name: "Nachshon Yisrael", Component: NachshonYisrael },
   "accudynamics-group": { name: "Accudynamics Group", Component: AccudynamicsGroup },
+  "toysion": { name: "Toysion", Component: Toysion },
 };

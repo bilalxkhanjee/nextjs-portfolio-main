@@ -3,6 +3,7 @@
 export const designs = [
   { slug: "optimal-living", name: "Optimal Living", tag: "Care & support services", src: "/work/designs/optimal-living.jpg", h: 3265, live: "/live/optimal-living" },
   { slug: "algosol", name: "ALGOSOL", tag: "AI automation agency", src: "/work/designs/algosol.jpg", h: 5475, live: "/live/algosol" },
+  { slug: "toysion", name: "Toysion", tag: "E-commerce", src: "/work/designs/toysion.jpg", h: 3069, live: "/live/toysion" },
   { slug: "accudynamics-group", name: "Accudynamics Group", tag: "Manufacturing", src: "/work/designs/accudynamics-group.jpg", h: 2143, live: "/live/accudynamics-group" },
   { slug: "nachshon-yisrael", name: "Nachshon Yisrael", tag: "Author", src: "/work/designs/nachshon-yisrael.jpg", h: 2229, live: "/live/nachshon-yisrael" },
   { slug: "grieving-in-plain-sight", name: "Grieving In Plain Sight", tag: "Author", src: "/work/designs/grieving-in-plain-sight.jpg", h: 2912, live: "/live/grieving-in-plain-sight" },

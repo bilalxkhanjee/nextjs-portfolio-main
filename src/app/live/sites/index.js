@@ -9,6 +9,7 @@ import LeoJackson from "./LeoJackson";
 import Eleanor from "./Eleanor";
 import SmileCraft from "./SmileCraft";
 import ThermalAir from "./ThermalAir";
+import Cteks from "./Cteks";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -17,6 +18,7 @@ export const liveSites = {
   eleanor: { name: "Eleanor", Component: Eleanor },
   smilecraft: { name: "SmileCraft", Component: SmileCraft },
   "thermal-air": { name: "Thermal Air", Component: ThermalAir },
+  cteks: { name: "CTEKS", Component: Cteks },
   "leo-jackson": { name: "Leo Jackson", Component: LeoJackson },
   "grip-n-rip": { name: "Grip-n-Rip", Component: GripNRip },
   "event-sahulat": { name: "Event Sahulat", Component: EventSahulat },

@@ -12,6 +12,7 @@ import ThermalAir from "./ThermalAir";
 import Cteks from "./Cteks";
 import Vaultline from "./Vaultline";
 import LoriRehfeldt from "./LoriRehfeldt";
+import RichardSimmons from "./RichardSimmons";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -23,6 +24,7 @@ export const liveSites = {
   cteks: { name: "CTEKS", Component: Cteks },
   vaultline: { name: "Vaultline", Component: Vaultline },
   "lori-rehfeldt": { name: "Lori Rehfeldt", Component: LoriRehfeldt },
+  "richard-simmons": { name: "Richard Simmons", Component: RichardSimmons },
   "leo-jackson": { name: "Leo Jackson", Component: LeoJackson },
   "grip-n-rip": { name: "Grip-n-Rip", Component: GripNRip },
   "event-sahulat": { name: "Event Sahulat", Component: EventSahulat },

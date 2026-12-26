@@ -48,6 +48,7 @@ import Staycoin from "./Staycoin";
 import Thonglana from "./Thonglana";
 import Flux from "./Flux";
 import ElderWatch from "./ElderWatch";
+import SimplySouthernPups from "./SimplySouthernPups";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -101,4 +102,5 @@ export const liveSites = {
   "thonglana": { name: "Thonglana", Component: Thonglana },
   "flux": { name: "Flux", Component: Flux },
   "elder-watch": { name: "Elder Watch", Component: ElderWatch },
+  "simply-southern-pups": { name: "Simply Southern Pups", Component: SimplySouthernPups },
 };

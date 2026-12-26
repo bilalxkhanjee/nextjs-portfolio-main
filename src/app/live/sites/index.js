@@ -50,6 +50,7 @@ import Flux from "./Flux";
 import ElderWatch from "./ElderWatch";
 import SimplySouthernPups from "./SimplySouthernPups";
 import PsychologyConnection from "./PsychologyConnection";
+import MangoMan from "./MangoMan";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -105,4 +106,5 @@ export const liveSites = {
   "elder-watch": { name: "Elder Watch", Component: ElderWatch },
   "simply-southern-pups": { name: "Simply Southern Pups", Component: SimplySouthernPups },
   "psychology-connection": { name: "Psychology Connection", Component: PsychologyConnection },
+  "mangoman": { name: "MangoMan", Component: MangoMan },
 };

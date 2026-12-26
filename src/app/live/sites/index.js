@@ -26,6 +26,7 @@ import ProfFiler from "./ProfFiler";
 import TrueToYou from "./TrueToYou";
 import BrendaEaganJohnson from "./BrendaEaganJohnson";
 import DupagePsychiatric from "./DupagePsychiatric";
+import JacobBlanchard from "./JacobBlanchard";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -57,4 +58,5 @@ export const liveSites = {
   "true-to-you": { name: "True To You Transitions", Component: TrueToYou },
   "brenda-eagan-johnson": { name: "Brenda Eagan-Johnson", Component: BrendaEaganJohnson },
   "dupage-psychiatric": { name: "DuPage Psychiatric Care", Component: DupagePsychiatric },
+  "jacob-blanchard": { name: "Jacob Blanchard", Component: JacobBlanchard },
 };

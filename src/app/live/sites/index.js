@@ -14,6 +14,7 @@ import Vaultline from "./Vaultline";
 import LoriRehfeldt from "./LoriRehfeldt";
 import RichardSimmons from "./RichardSimmons";
 import SoccerZone from "./SoccerZone";
+import CharlesReeves from "./CharlesReeves";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -27,6 +28,7 @@ export const liveSites = {
   "lori-rehfeldt": { name: "Lori Rehfeldt", Component: LoriRehfeldt },
   "richard-simmons": { name: "Richard Simmons", Component: RichardSimmons },
   "soccer-zone": { name: "Africa Soccer Zone", Component: SoccerZone },
+  "charles-reeves": { name: "Charles N. Reeves", Component: CharlesReeves },
   "leo-jackson": { name: "Leo Jackson", Component: LeoJackson },
   "grip-n-rip": { name: "Grip-n-Rip", Component: GripNRip },
   "event-sahulat": { name: "Event Sahulat", Component: EventSahulat },

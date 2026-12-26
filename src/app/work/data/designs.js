@@ -3,6 +3,7 @@
 export const designs = [
   { slug: "optimal-living", name: "Optimal Living", tag: "Care & support services", src: "/work/designs/optimal-living.jpg", h: 3265, live: "/live/optimal-living" },
   { slug: "algosol", name: "ALGOSOL", tag: "AI automation agency", src: "/work/designs/algosol.jpg", h: 5475, live: "/live/algosol" },
+  { slug: "charles-reeves", name: "Charles N. Reeves", tag: "Children’s book author website", src: "/work/designs/charles-reeves.jpg", h: 2779, live: "/live/charles-reeves" },
   { slug: "soccer-zone", name: "Africa Soccer Zone", tag: "Football stats, fixtures & news portal", src: "/work/designs/soccer-zone.jpg", h: 2691, live: "/live/soccer-zone" },
   { slug: "richard-simmons", name: "Richard Simmons", tag: "Author website — redemption story, books & podcast", src: "/work/designs/richard-simmons.jpg", h: 2944, live: "/live/richard-simmons" },
   { slug: "lori-rehfeldt", name: "Lori Rehfeldt", tag: "Author website with shop, podcast & press", src: "/work/designs/lori-rehfeldt.jpg", h: 3973, live: "/live/lori-rehfeldt" },

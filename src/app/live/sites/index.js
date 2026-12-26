@@ -8,6 +8,7 @@ import GripNRip from "./GripNRip";
 import LeoJackson from "./LeoJackson";
 import Eleanor from "./Eleanor";
 import SmileCraft from "./SmileCraft";
+import ThermalAir from "./ThermalAir";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -15,6 +16,7 @@ export const liveSites = {
   "inciter-sigma": { name: "Inciter Sigma", Component: InciterSigma },
   eleanor: { name: "Eleanor", Component: Eleanor },
   smilecraft: { name: "SmileCraft", Component: SmileCraft },
+  "thermal-air": { name: "Thermal Air", Component: ThermalAir },
   "leo-jackson": { name: "Leo Jackson", Component: LeoJackson },
   "grip-n-rip": { name: "Grip-n-Rip", Component: GripNRip },
   "event-sahulat": { name: "Event Sahulat", Component: EventSahulat },

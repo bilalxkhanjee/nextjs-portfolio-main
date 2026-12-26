@@ -45,6 +45,7 @@ import Netra from "./Netra";
 import LifeIsHard from "./LifeIsHard";
 import TakeOffYachts from "./TakeOffYachts";
 import Staycoin from "./Staycoin";
+import Thonglana from "./Thonglana";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -95,4 +96,5 @@ export const liveSites = {
   "life-is-hard": { name: "Life is Hard: Marriage is Easy", Component: LifeIsHard },
   "take-off-yachts": { name: "Take Off Yachts", Component: TakeOffYachts },
   "staycoin": { name: "Staycoin", Component: Staycoin },
+  "thonglana": { name: "Thonglana", Component: Thonglana },
 };

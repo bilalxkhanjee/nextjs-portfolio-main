@@ -32,6 +32,7 @@ import GrievingInPlainSight from "./GrievingInPlainSight";
 import NachshonYisrael from "./NachshonYisrael";
 import AccudynamicsGroup from "./AccudynamicsGroup";
 import Toysion from "./Toysion";
+import QualityMarbleDesign from "./QualityMarbleDesign";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -69,4 +70,5 @@ export const liveSites = {
   "nachshon-yisrael": { name: "Nachshon Yisrael", Component: NachshonYisrael },
   "accudynamics-group": { name: "Accudynamics Group", Component: AccudynamicsGroup },
   "toysion": { name: "Toysion", Component: Toysion },
+  "quality-marble-design": { name: "Quality Marble Design", Component: QualityMarbleDesign },
 };

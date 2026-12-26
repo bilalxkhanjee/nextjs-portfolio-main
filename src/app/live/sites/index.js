@@ -17,6 +17,7 @@ import SoccerZone from "./SoccerZone";
 import CharlesReeves from "./CharlesReeves";
 import JamesCharles from "./JamesCharles";
 import CoralHaven from "./CoralHaven";
+import HollieBenyosef from "./HollieBenyosef";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -39,4 +40,5 @@ export const liveSites = {
   algosol: { name: "ALGOSOL", Component: Algosol },
   "james-charles": { name: "James Charles", Component: JamesCharles },
   "coral-haven": { name: "Coral Haven", Component: CoralHaven },
+  "hollie-benyosef": { name: "Hollie Benyosef", Component: HollieBenyosef },
 };

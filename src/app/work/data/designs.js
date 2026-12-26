@@ -3,6 +3,7 @@
 export const designs = [
   { slug: "optimal-living", name: "Optimal Living", tag: "Care & support services", src: "/work/designs/optimal-living.jpg", h: 3265, live: "/live/optimal-living" },
   { slug: "algosol", name: "ALGOSOL", tag: "AI automation agency", src: "/work/designs/algosol.jpg", h: 5475, live: "/live/algosol" },
+  { slug: "vaultline", name: "Vaultline", tag: "Managed IT & cybersecurity website (CTEKS variant, completed)", src: "/work/designs/vaultline.jpg", h: 3055, live: "/live/vaultline" },
   { slug: "cteks", name: "CTEKS", tag: "Managed IT & cybersecurity website", src: "/work/designs/cteks.jpg", h: 2842, live: "/live/cteks" },
   { slug: "thermal-air", name: "Thermal Air", tag: "HVAC mechanical contractor website", src: "/work/designs/thermal-air.jpg", h: 2002, live: "/live/thermal-air" },
   { slug: "smilecraft", name: "SmileCraft", tag: "Dentures & implants clinic website", src: "/work/designs/smilecraft.jpg", h: 3146, live: "/live/smilecraft" },

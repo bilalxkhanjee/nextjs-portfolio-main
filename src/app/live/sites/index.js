@@ -10,6 +10,7 @@ import Eleanor from "./Eleanor";
 import SmileCraft from "./SmileCraft";
 import ThermalAir from "./ThermalAir";
 import Cteks from "./Cteks";
+import Vaultline from "./Vaultline";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -19,6 +20,7 @@ export const liveSites = {
   smilecraft: { name: "SmileCraft", Component: SmileCraft },
   "thermal-air": { name: "Thermal Air", Component: ThermalAir },
   cteks: { name: "CTEKS", Component: Cteks },
+  vaultline: { name: "Vaultline", Component: Vaultline },
   "leo-jackson": { name: "Leo Jackson", Component: LeoJackson },
   "grip-n-rip": { name: "Grip-n-Rip", Component: GripNRip },
   "event-sahulat": { name: "Event Sahulat", Component: EventSahulat },

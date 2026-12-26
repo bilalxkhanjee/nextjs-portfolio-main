@@ -27,6 +27,7 @@ import TrueToYou from "./TrueToYou";
 import BrendaEaganJohnson from "./BrendaEaganJohnson";
 import DupagePsychiatric from "./DupagePsychiatric";
 import JacobBlanchard from "./JacobBlanchard";
+import CortezVillas from "./CortezVillas";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -59,4 +60,5 @@ export const liveSites = {
   "brenda-eagan-johnson": { name: "Brenda Eagan-Johnson", Component: BrendaEaganJohnson },
   "dupage-psychiatric": { name: "DuPage Psychiatric Care", Component: DupagePsychiatric },
   "jacob-blanchard": { name: "Jacob Blanchard", Component: JacobBlanchard },
+  "cortez-villas": { name: "Cortez Villas", Component: CortezVillas },
 };

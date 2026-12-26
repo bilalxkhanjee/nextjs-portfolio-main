@@ -3,6 +3,7 @@
 export const designs = [
   { slug: "optimal-living", name: "Optimal Living", tag: "Care & support services", src: "/work/designs/optimal-living.jpg", h: 3265, live: "/live/optimal-living" },
   { slug: "algosol", name: "ALGOSOL", tag: "AI automation agency", src: "/work/designs/algosol.jpg", h: 5475, live: "/live/algosol" },
+  { slug: "cortez-villas", name: "Cortez Villas", tag: "Community", src: "/work/designs/cortez-villas.jpg", h: 1869, live: "/live/cortez-villas" },
   { slug: "jacob-blanchard", name: "Jacob Blanchard", tag: "Author", src: "/work/designs/jacob-blanchard.jpg", h: 1858, live: "/live/jacob-blanchard" },
   { slug: "dupage-psychiatric", name: "DuPage Psychiatric Care", tag: "Healthcare", src: "/work/designs/dupage-psychiatric.jpg", h: 4013, live: "/live/dupage-psychiatric" },
   { slug: "brenda-eagan-johnson", name: "Brenda Eagan-Johnson", tag: "Brain injury neurodevelopment consulting", src: "/work/designs/brenda-eagan-johnson.jpg", h: 3174, live: "/live/brenda-eagan-johnson" },

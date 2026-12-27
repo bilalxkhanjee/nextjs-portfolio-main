@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Team Stange Racing</title>
+<meta name="claude:search" content="Concept website for a small racing team with sponsor packages, gallery, team gear and schedule. Dark page with light blue accents, a big ghost headline word, race car photos and pill buttons. Looks like a motorsport team or car detailing landing page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0d1012;--line:#1f2528;--fg:#fff;--mute:#a3acb1;--a:#65bfd9;--ink:#04141a;--ok:#4bd18b;--head:'Instrument Sans',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:clip}
+a{color:inherit;text-decoration:none}svg,img{display:block;max-width:100%}
+.banner{background:var(--a);color:var(--ink);font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.pill{display:inline-flex;align-items:center;justify-content:center;padding:13px 28px;border-radius:999px;font-weight:700;font-size:14px;background:var(--a);color:#fff;border:0;cursor:pointer;font-family:inherit;box-shadow:0 8px 26px rgba(101,191,217,.3)}
+.pill:hover{filter:brightness(1.1)}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+.logo b{color:var(--a);font-weight:600}
+.navp{display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:500;flex-wrap:wrap;justify-content:center}
+.navp a{padding:9px 20px;border-radius:999px;color:#fff}.navp a.on{background:#fff;color:#111}.navp a:hover:not(.on){background:rgba(255,255,255,.1)}
+.top .r{justify-self:end}
+@media(max-width:900px){.top{grid-template-columns:1fr}.top .r,.navp{justify-self:start}}
+.hero{position:relative;min-height:620px;display:flex;align-items:flex-end;padding:40px 0 52px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 62% 45%,rgba(101,191,217,.2),transparent 70%)}
+.ghost{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-family:var(--head);font-weight:600;font-size:clamp(90px,25vw,320px);letter-spacing:-.03em;color:rgba(101,191,217,.16);line-height:1;pointer-events:none;white-space:nowrap}
+.hero .car{position:absolute;right:-1%;top:120px;width:min(820px,90%);height:auto;filter:drop-shadow(0 34px 40px rgba(0,0,0,.7))}
+.hc{position:relative;max-width:520px}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(42px,7vw,80px);line-height:1.02;letter-spacing:-.02em}
+h1 b{display:block;color:var(--a);font-weight:600}
+.lead{color:#cdd3d6;margin:16px 0 22px;max-width:44ch;font-size:15px}
+.hstats{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+.hstats div{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#fff}.hstats b{display:block;font-family:var(--head);font-size:36px;font-weight:600;letter-spacing:0}
+.play{position:absolute;right:2%;bottom:48px;width:140px;height:140px;border-radius:50%;overflow:hidden;border:3px solid #2b3236;background:#14191c;display:grid;place-items:center}
+.play img{position:absolute;left:50%;top:50%;width:150%;max-width:none;transform:translate(-50%,-50%)}
+.play span{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative}
+@media(max-width:760px){.hero{min-height:0;flex-direction:column;align-items:stretch;padding-top:230px}.hero .car{top:50px;right:-4%;width:104%}.play{display:none}.ghost{top:0}}
+.rail{position:fixed;left:max(10px,env(safe-area-inset-left,0px));top:42%;display:flex;flex-direction:column;gap:10px;z-index:5}
+.rail a{width:34px;height:34px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:12px;font-weight:700}
+@media(max-width:1300px){.rail{display:none}}
+section{padding:72px 0}
+.eyebrow{font-size:14px;color:var(--mute);margin-bottom:6px}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(32px,5vw,54px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin-bottom:14px}
+p.t{color:#cdd3d6;max-width:58ch;margin-bottom:14px;font-size:15px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.about .img{border-radius:12px;overflow:hidden;background:radial-gradient(70% 70% at 50% 55%,rgba(101,191,217,.28),#0a1013 75%);padding:40px 16px}
+.nums{display:flex;gap:40px;flex-wrap:wrap;margin:22px 0 26px}.nums b{display:block;font-family:var(--head);font-size:56px;line-height:1;font-weight:500}.nums span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-top:6px;max-width:14ch;color:#fff}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.card{flex:0 0 min(300px,82%);scroll-snap-align:start;border-radius:22px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;min-width:0;border:1px solid var(--line)}
+.card .ph{aspect-ratio:400/230;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 55%,rgba(101,191,217,.22),#0b1114 78%);padding:14px}
+.card .ph img{width:100%;height:auto;max-height:100%;object-fit:contain}
+.card .c{padding:16px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1;text-align:center;align-items:center}
+.card h3{font-family:var(--head);font-size:21px;font-weight:500}.card p{color:var(--mute);font-size:14px}
+.card .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--a);font-weight:600}
+.card .pill{margin-top:auto;padding:10px 24px;font-size:13px}
+.arrows{display:flex;gap:10px;justify-content:flex-end;margin-bottom:14px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:18px;cursor:pointer}
+.team{background:var(--a);color:#fff;border-radius:28px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.team h2{color:#fff}.team p{color:#eaf8fc;max-width:46ch;font-size:15px}.team .eyebrow{color:#dff4fa}
+.team .img{border-radius:20px;background:#06161b;overflow:hidden}
+.cnt{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:13px}.cnt i{flex:1;height:3px;background:rgba(255,255,255,.35);position:relative}.cnt i::after{content:"";position:absolute;left:0;top:0;height:100%;width:33%;background:#fff}
+@media(max-width:800px){.team{grid-template-columns:1fr}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:22px;margin-top:26px}
+.how div{border-top:2px solid var(--a);padding-top:12px;min-width:0}.how b{font-family:var(--head);font-size:18px;display:block;font-weight:500}.how p{color:var(--mute);font-size:15px}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin-top:26px}
+.wall div{border:1px dashed #36424a;border-radius:14px;padding:24px 10px;text-align:center;color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:18px}
+table{width:100%;border-collapse:collapse;min-width:520px}th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);background:var(--panel)}tr:last-child td{border-bottom:0}
+.st{display:inline-block;padding:2px 12px;border-radius:99px;font-size:12px;font-weight:600;background:var(--line)}.st.n{background:var(--a);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-family:var(--head);font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::after{content:"+";color:var(--a);font-size:22px;line-height:1}details[open] summary::after{content:"\2212"}details p{color:var(--mute);margin-top:8px;max-width:56ch;font-size:15px}
+form.f{display:grid;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;align-content:start}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit}
+.note{font-size:13px;color:var(--mute)}.ok{display:none;color:var(--ok);font-weight:500}
+footer{padding:36px 0 56px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}footer a{color:#fff;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fdcf2"/><stop offset="1" stop-color="#2f86a3"/></linearGradient>
+<symbol id="car" viewBox="0 0 400 170"><path d="M130 96 L150 60 M250 100 L226 62" stroke="#8d949b" stroke-width="4"/><path d="M104 22 L262 16 L266 60 L108 66 Z" fill="url(#sh)"/><path d="M104 22 L262 16 L262 24 L104 30 Z" fill="#e2f6fc"/><path d="M86 66 L96 54 L108 66" fill="#65bfd9"/><path d="M250 12 v52" stroke="#04141a" stroke-width="3"/><text x="180" y="52" text-anchor="middle" font-family="Instrument Sans,Arial" font-weight="700" font-size="30" fill="#04141a">00</text><path d="M58 120 L88 92 L186 84 L262 98 L356 120 L356 134 L58 134 Z" fill="#f4f7f8"/><path d="M58 120 L88 92 L186 84 L262 98 L356 120 Z" fill="url(#sh)"/><path d="M150 112 L260 118 L340 126" stroke="#04141a" stroke-width="3" fill="none"/><circle cx="196" cy="80" r="13" fill="#f4f7f8"/><path d="M186 78 h22 v8 h-22z" fill="#04141a"/><path d="M356 120 L388 124 L388 134 L356 134Z" fill="#8d949b"/><circle cx="112" cy="128" r="38" fill="#101315"/><circle cx="112" cy="128" r="20" fill="#6a747b"/><circle cx="112" cy="128" r="6" fill="#101315"/><circle cx="326" cy="136" r="26" fill="#101315"/><circle cx="326" cy="136" r="13" fill="#6a747b"/><circle cx="326" cy="136" r="4" fill="#101315"/></symbol>
+<symbol id="helmet" viewBox="0 0 200 200"><path d="M40 120 C40 60 80 30 118 34 C160 38 172 80 168 120 L168 150 L100 160 L60 150 Z" fill="url(#sh)"/><path d="M96 100 C112 92 150 92 168 104 L168 132 C140 140 112 140 96 132 Z" fill="#04141a"/><path d="M96 100 C112 92 150 92 168 104" stroke="#fff" stroke-width="3" fill="none"/><path d="M50 70 C70 44 100 36 118 36 L112 52 C90 54 68 66 56 90 Z" fill="#f4f7f8"/><path d="M40 120 L96 134 L100 160 L60 150 Z" fill="#3f97b3"/><g fill="#f4f7f8"><rect x="128" y="44" width="10" height="10"/><rect x="148" y="44" width="10" height="10"/><rect x="138" y="54" width="10" height="10"/><rect x="158" y="54" width="10" height="10"/></g></symbol>
+<symbol id="trophy" viewBox="0 0 200 200"><path d="M60 40 h80 v40 c0 30-18 48-40 48 s-40-18-40-48z" fill="#e8c36a"/><path d="M60 50 c-26 0-30 36 0 44 M140 50 c26 0 30 36 0 44" stroke="#e8c36a" stroke-width="8" fill="none"/><rect x="92" y="126" width="16" height="26" fill="#c19a3d"/><rect x="64" y="152" width="72" height="16" rx="3" fill="#04141a"/><rect x="64" y="152" width="72" height="5" fill="#65bfd9"/><path d="M80 54 v34" stroke="#fff6dc" stroke-width="6" opacity=".6"/></symbol>
+</defs></svg>
+
+<div class="banner">Concept preview built by Zynter Soft for Team Stange Racing. Names, numbers, dates and prices are sample content. Car photos are placeholders and show other teams' cars.</div>
+<nav class="rail" aria-label="Social links (demo)"><a href="#contact" aria-label="Facebook">f</a><a href="#contact" aria-label="Instagram">in</a><a href="#contact" aria-label="TikTok">tk</a><a href="#contact" aria-label="YouTube">yt</a></nav>
+
+<div class="wrap">
+<div class="top">
+<div class="logo"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#65bfd9"/><path d="M5 20 L12 8 H23 L18 20Z" fill="#04141a"/></svg><span>Team <b>Stange</b> Racing</span></div>
+<div class="navp"><a class="on" href="#top">Home</a><a href="#about">About Us</a><a href="#sponsors">Sponsors</a><a href="#shop">Gear</a><a href="#contact">Contact Us</a></div>
+<div class="r"><a class="pill" href="#contact">Become a Sponsor</a></div>
+</div>
+
+<header class="hero" id="top">
+<div class="ghost" aria-hidden="true">RACING</div>
+<img class="car" src="nas.webp" width="700" height="284" alt="Race car on track (placeholder photo)">
+<div class="hc">
+<h1>Race day,<b>sponsor-ready.</b></h1>
+<p class="lead">One site for sponsors to find the team, fans to back it, and every enquiry to get an answer before the engines cool.</p>
+<a class="pill" href="#sponsors">See sponsor packages</a>
+<div class="hstats"><div><b>00</b>Car number</div><div><b>0</b>Wins (sample)</div><div><b>0</b>Events (sample)</div></div>
+</div>
+<a class="play" href="#gallery" aria-label="Watch the team video (demo)"><img src="bmw.webp" alt=""><span><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 3l10 6-10 6z" fill="#65bfd9"/></svg></span></a>
+</header>
+
+<section id="about">
+<div class="about">
+<div class="img"><img src="bmw.webp" width="480" height="231" alt="Race car in three-quarter view (placeholder photo)"></div>
+<div>
+<div class="eyebrow">About Us</div>
+<h2>Built In The Shop, Proven On The Track</h2>
+<p class="t">Driver and team story goes here: where they race, how they got started and what the season looks like. Sample text for this preview, to be replaced with the team's own words.</p>
+<div class="nums"><div><b>3</b><span>Series raced (sample)</span></div><div><b>10</b><span>Years racing (sample)</span></div><div><b>6</b><span>Partner slots (sample)</span></div></div>
+<a class="pill" href="#sponsors">Read More</a>
+</div>
+</div>
+</section>
+
+<section id="sponsors" style="padding-top:24px">
+<div class="eyebrow">Sponsorship</div>
+<h2>Your Brand, On The Car And In Front Of The Fans</h2>
+<p class="t">Clear packages and a live page that shows how each partnership works, so sponsors see more than a logo.</p>
+<div class="arrows"><button type="button" id="pv" aria-label="Previous">&#8592;</button><button type="button" id="nx" aria-label="Next">&#8594;</button></div>
+<div class="scroller" id="sc">
+<div class="card"><div class="ph"><img src="nas.webp" alt="Hood placement example (placeholder photo)"></div><div class="c"><span class="tag">Primary</span><h3>Hood Partner</h3><p>Largest placement on the car, logo on the site and race-day posts, and a dedicated sponsor page.</p><span class="pill">Details on request</span></div></div>
+<div class="card"><div class="ph"><img src="bmw.webp" alt="Quarter panel example (placeholder photo)"></div><div class="c"><span class="tag">Associate</span><h3>Quarter Panel</h3><p>Placement on both sides of the car, a spot on the sponsor wall and mentions in fan updates.</p><span class="pill">Details on request</span></div></div>
+<div class="card"><svg viewBox="0 0 400 230" aria-hidden="true"><rect width="400" height="230" fill="#0b1114"/><rect x="40" y="64" width="320" height="100" rx="6" fill="#f4f7f8"/><rect x="40" y="64" width="320" height="18" fill="#65bfd9"/><circle cx="110" cy="174" r="20" fill="#101315"/><circle cx="290" cy="174" r="20" fill="#101315"/><text x="200" y="130" text-anchor="middle" font-family="Instrument Sans,Arial" font-weight="700" font-size="26" fill="#04141a">TEAM TRAILER</text></svg><div class="c"><span class="tag">Supporter</span><h3>Contingency Partner</h3><p>Decal on the car and trailer, a place on the sponsor wall and thanks after race weekends.</p><span class="pill">Details on request</span></div></div>
+<div class="card"><div class="ph"><img src="trophy.webp" alt="Trophy (placeholder photo)" loading="lazy"></div><div class="c"><span class="tag">Custom</span><h3>Race-Day Activation</h3><p>Fan giveaways, car shows and content built around your brand and your customers.</p><span class="pill">Let's talk</span></div></div>
+</div>
+<div class="how">
+<div><b>Content with your brand</b><p>Short race-day clips and posts that feature each partner.</p></div>
+<div><b>Appearances</b><p>Car shows and visits to a sponsor's location, listed with the schedule.</p></div>
+<div><b>One enquiry list</b><p>Every sponsor enquiry is logged and answered on the spot.</p></div>
+</div>
+<div class="wall" aria-label="Sponsor wall placeholders"><div>Your logo</div><div>Your logo</div><div>Your logo</div><div>Your logo</div><div>Your logo</div></div>
+</section>
+
+<section style="padding-top:0">
+<div class="team">
+<div><div class="eyebrow">Our Team</div><h2>A Small Crew That Shows Up Every Race Weekend</h2><p>Driver, crew chief and volunteers get their own profiles with photos, roles and race history, once the team supplies them. Sample text for this preview.</p><div class="cnt"><span>1/3</span><i></i><span>Driver, crew, owner</span></div></div>
+<div class="img"><img src="helmet.webp" alt="Driver helmet (placeholder photo)" style="width:min(300px,70%);margin:24px auto" loading="lazy"></div>
+</div>
+</section>
+
+<section id="gallery" style="padding-top:24px">
+<div class="eyebrow">Gallery</div>
+<h2>Action Shots, Pit Moments And Trophies</h2>
+<p class="t">Placeholder photos and illustrations standing in for the team's own pictures, which drop in here once supplied.</p>
+<div class="scroller">
+<div class="card"><div class="ph"><img src="nas.webp" alt="Heat race (placeholder photo)"></div><div class="c"><h3>Heat Race</h3><p>Sample shot</p></div></div>
+<div class="card"><div class="ph"><img src="trophy.webp" alt="Victory lane trophy (placeholder photo)" loading="lazy"></div><div class="c"><h3>Victory Lane</h3><p>Sample shot</p></div></div>
+<div class="card"><div class="ph"><img src="bmw.webp" alt="Race day (placeholder photo)"></div><div class="c"><h3>Race Day</h3><p>Sample shot</p></div></div>
+<div class="card"><div class="ph"><img src="helmet.webp" alt="Driver helmet (placeholder photo)" loading="lazy"></div><div class="c"><h3>Driver Portrait</h3><p>Sample shot</p></div></div>
+</div>
+</section>
+
+<section id="shop" style="padding-top:24px">
+<div class="eyebrow">Team Gear</div>
+<h2>Fans Wear The Team</h2>
+<p class="t">A simple store with stock tracking and order alerts, built around race weekends and limited drops.</p>
+<div class="scroller">
+<div class="card"><div class="ph"><img src="tee.webp" alt="Black team tee (placeholder photo)" loading="lazy"></div><div class="c"><h3>Team Tee</h3><p>Sample item</p></div></div>
+<div class="card"><div class="ph"><img src="cap.webp" alt="Team cap (placeholder photo)" loading="lazy"></div><div class="c"><h3>Car Number Hat</h3><p>Sample item</p></div></div>
+<div class="card"><div class="ph"><img src="nas.webp" alt="Signed print (placeholder photo)" loading="lazy"></div><div class="c"><h3>Signed Print</h3><p>Sample item, limited drop</p></div></div>
+<div class="card"><div class="ph"><img src="flag.webp" alt="Checkered flag (placeholder photo)" loading="lazy"></div><div class="c"><h3>Team Flag</h3><p>Sample item</p></div></div>
+</div>
+</section>
+
+<section id="races" style="padding-top:24px">
+<div class="eyebrow">Schedule</div>
+<h2>Where To Find The Car Next</h2>
+<div class="tbl"><table><thead><tr><th>Date</th><th>Event</th><th>Location</th><th>Status</th></tr></thead><tbody>
+<tr><td>Sample date</td><td>Sample race one</td><td>Sample track</td><td><span class="st n">Next up</span></td></tr>
+<tr><td>Sample date</td><td>Sample race two</td><td>Sample track</td><td><span class="st">Upcoming</span></td></tr>
+<tr><td>Sample date</td><td>Sample race three</td><td>Sample track</td><td><span class="st">Upcoming</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="contact" style="padding-top:24px">
+<div class="two">
+<div>
+<div class="eyebrow">FAQ</div>
+<h2>We Already Know What You Want To Ask</h2>
+<details><summary>What does a sponsorship include?</summary><p>Each package lists car placement, site and social exposure and any appearances. The final details come from the team.</p></details>
+<details><summary>Can I get a media kit?</summary><p>Yes. The live site sends the kit with team story, photos, logos and reach as soon as you ask.</p></details>
+<details><summary>How fast will I hear back?</summary><p>Every enquiry gets an instant reply and lands in one list the team can follow up from.</p></details>
+</div>
+<form class="f" id="enq">
+<div><div class="eyebrow">Contact Us</div><h2 style="font-size:34px">Become A Sponsor</h2></div>
+<div><label for="n">Name</label><input id="n" required placeholder="Your name"></div>
+<div><label for="e">Email</label><input id="e" type="email" required placeholder="you@company.com"></div>
+<div><label for="t">Interested in</label><select id="t"><option>Hood partner</option><option>Quarter panel</option><option>Contingency partner</option><option>Race-day activation</option><option>Not sure yet</option></select></div>
+<div><label for="m">Message</label><textarea id="m" rows="3" placeholder="Tell the team about your business"></textarea></div>
+<div><button class="pill" type="submit">Send enquiry</button> <span class="note">Demo form. Nothing is sent.</span></div>
+<div class="ok" id="ok" role="status">Enquiry received (demo). The live version replies instantly and logs it for the team.</div>
+</form>
+</div>
+</section>
+
+<footer>Concept by <a href="https://zyntersoft.com">Zynter Soft</a>. Websites, apps and automation. Our services are premium and affordable.</footer>
+</div>
+<script>
+var sc=document.getElementById('sc');
+document.getElementById('nx').onclick=function(){sc.scrollBy({left:320,behavior:'smooth'})};
+document.getElementById('pv').onclick=function(){sc.scrollBy({left:-320,behavior:'smooth'})};
+document.getElementById('enq').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';});
+</script>
+
+</body></html>

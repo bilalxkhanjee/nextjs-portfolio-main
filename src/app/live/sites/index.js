@@ -51,6 +51,7 @@ import ElderWatch from "./ElderWatch";
 import SimplySouthernPups from "./SimplySouthernPups";
 import PsychologyConnection from "./PsychologyConnection";
 import MangoMan from "./MangoMan";
+import TeamStangeRacing from "./TeamStangeRacing";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -107,4 +108,5 @@ export const liveSites = {
   "simply-southern-pups": { name: "Simply Southern Pups", Component: SimplySouthernPups },
   "psychology-connection": { name: "Psychology Connection", Component: PsychologyConnection },
   "mangoman": { name: "MangoMan", Component: MangoMan },
+  "team-stange-racing": { name: "Team Stange Racing", Component: TeamStangeRacing },
 };

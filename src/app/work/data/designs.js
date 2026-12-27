@@ -3,6 +3,7 @@
 export const designs = [
   { slug: "optimal-living", name: "Optimal Living", tag: "Care & support services", src: "/work/designs/optimal-living.jpg", h: 3265, live: "/live/optimal-living" },
   { slug: "algosol", name: "ALGOSOL", tag: "AI automation agency", src: "/work/designs/algosol.jpg", h: 5475, live: "/live/algosol" },
+  { slug: "team-stange-racing", name: "Team Stange Racing", tag: "Motorsport", src: "/work/designs/team-stange-racing.jpg", h: 2106, live: "/live/team-stange-racing" },
   { slug: "mangoman", name: "MangoMan", tag: "Technology", src: "/work/designs/mangoman.jpg", h: 3012, live: "/live/mangoman" },
   { slug: "psychology-connection", name: "Psychology Connection", tag: "Healthcare", src: "/work/designs/psychology-connection.jpg", h: 2562, live: "/live/psychology-connection" },
   { slug: "simply-southern-pups", name: "Simply Southern Pups", tag: "Pets", src: "/work/designs/simply-southern-pups.jpg", h: 2846, live: "/live/simply-southern-pups" },

@@ -51,12 +51,13 @@ p.t{color:#cdd3d6;max-width:58ch;margin-bottom:14px;font-size:15px}
 @media(max-width:800px){.about{grid-template-columns:1fr}}
 .scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:#333 transparent}
 .card{flex:0 0 min(300px,82%);scroll-snap-align:start;border-radius:22px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;min-width:0;border:1px solid var(--line)}
-.card .ph{aspect-ratio:400/230;display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 55%,rgba(101,191,217,.22),#0b1114 78%);padding:14px}
-.card .ph img{width:100%;height:auto;max-height:100%;object-fit:contain}
-.card .c{padding:16px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1;text-align:center;align-items:center}
+.card .ph{flex:1;min-height:250px;display:flex;align-items:center;justify-content:center;background:radial-gradient(70% 70% at 50% 50%,rgba(101,191,217,.22),#0b1114 78%);padding:18px}
+.card .ph img,.card .ph svg{width:auto;height:auto;max-width:100%;max-height:220px;object-fit:contain}
+.card .ph svg{width:100%}
+.card .c{padding:16px 20px 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;text-align:center;align-items:center}
 .card h3{font-family:var(--head);font-size:21px;font-weight:500}.card p{color:var(--mute);font-size:14px}
 .card .tag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--a);font-weight:600}
-.card .pill{margin-top:auto;padding:10px 24px;font-size:13px}
+.card .pill{margin-top:8px;padding:10px 24px;font-size:13px}
 .arrows{display:flex;gap:10px;justify-content:flex-end;margin-bottom:14px}
 .arrows button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:18px;cursor:pointer}
 .team{background:var(--a);color:#fff;border-radius:28px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
@@ -133,7 +134,7 @@ footer{padding:36px 0 56px;color:var(--mute);font-size:14px;border-top:1px solid
 <div class="scroller" id="sc">
 <div class="card"><div class="ph"><img src="nas.webp" alt="Hood placement example (placeholder photo)"></div><div class="c"><span class="tag">Primary</span><h3>Hood Partner</h3><p>Largest placement on the car, logo on the site and race-day posts, and a dedicated sponsor page.</p><span class="pill">Details on request</span></div></div>
 <div class="card"><div class="ph"><img src="bmw.webp" alt="Quarter panel example (placeholder photo)"></div><div class="c"><span class="tag">Associate</span><h3>Quarter Panel</h3><p>Placement on both sides of the car, a spot on the sponsor wall and mentions in fan updates.</p><span class="pill">Details on request</span></div></div>
-<div class="card"><svg viewBox="0 0 400 230" aria-hidden="true"><rect width="400" height="230" fill="#0b1114"/><rect x="40" y="64" width="320" height="100" rx="6" fill="#f4f7f8"/><rect x="40" y="64" width="320" height="18" fill="#65bfd9"/><circle cx="110" cy="174" r="20" fill="#101315"/><circle cx="290" cy="174" r="20" fill="#101315"/><text x="200" y="130" text-anchor="middle" font-family="Instrument Sans,Arial" font-weight="700" font-size="26" fill="#04141a">TEAM TRAILER</text></svg><div class="c"><span class="tag">Supporter</span><h3>Contingency Partner</h3><p>Decal on the car and trailer, a place on the sponsor wall and thanks after race weekends.</p><span class="pill">Details on request</span></div></div>
+<div class="card"><div class="ph"><svg viewBox="0 0 400 230" aria-hidden="true"><rect width="400" height="230" fill="#0b1114"/><rect x="40" y="64" width="320" height="100" rx="6" fill="#f4f7f8"/><rect x="40" y="64" width="320" height="18" fill="#65bfd9"/><circle cx="110" cy="174" r="20" fill="#101315"/><circle cx="290" cy="174" r="20" fill="#101315"/><text x="200" y="130" text-anchor="middle" font-family="Instrument Sans,Arial" font-weight="700" font-size="26" fill="#04141a">TEAM TRAILER</text></svg></div><div class="c"><span class="tag">Supporter</span><h3>Contingency Partner</h3><p>Decal on the car and trailer, a place on the sponsor wall and thanks after race weekends.</p><span class="pill">Details on request</span></div></div>
 <div class="card"><div class="ph"><img src="trophy.webp" alt="Trophy (placeholder photo)" loading="lazy"></div><div class="c"><span class="tag">Custom</span><h3>Race-Day Activation</h3><p>Fan giveaways, car shows and content built around your brand and your customers.</p><span class="pill">Let's talk</span></div></div>
 </div>
 <div class="how">

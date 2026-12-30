@@ -53,6 +53,7 @@ import PsychologyConnection from "./PsychologyConnection";
 import MangoMan from "./MangoMan";
 import TeamStangeRacing from "./TeamStangeRacing";
 import TechYoung from "./TechYoung";
+import Itk from "./Itk";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -111,4 +112,5 @@ export const liveSites = {
   "mangoman": { name: "MangoMan", Component: MangoMan },
   "team-stange-racing": { name: "Team Stange Racing", Component: TeamStangeRacing },
   "tech-young": { name: "TechYoung", Component: TechYoung },
+  "itk": { name: "ITK", Component: Itk },
 };

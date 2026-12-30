@@ -54,6 +54,7 @@ import MangoMan from "./MangoMan";
 import TeamStangeRacing from "./TeamStangeRacing";
 import TechYoung from "./TechYoung";
 import Itk from "./Itk";
+import JmtGlobal from "./JmtGlobal";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -113,4 +114,5 @@ export const liveSites = {
   "team-stange-racing": { name: "Team Stange Racing", Component: TeamStangeRacing },
   "tech-young": { name: "TechYoung", Component: TechYoung },
   "itk": { name: "ITK", Component: Itk },
+  "jmt-global": { name: "JMT Global", Component: JmtGlobal },
 };

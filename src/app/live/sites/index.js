@@ -56,6 +56,7 @@ import TechYoung from "./TechYoung";
 import Itk from "./Itk";
 import JmtGlobal from "./JmtGlobal";
 import BritishVanity from "./BritishVanity";
+import Evolve3 from "./Evolve3";
 
 // Coded builds of the Figma client designs, served at /live/<slug>.
 export const liveSites = {
@@ -117,4 +118,5 @@ export const liveSites = {
   "itk": { name: "ITK", Component: Itk },
   "jmt-global": { name: "JMT Global", Component: JmtGlobal },
   "british-vanity": { name: "The British Vanity", Component: BritishVanity },
+  "evolve3": { name: "Evolve3", Component: Evolve3 },
 };
